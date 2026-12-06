@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Electronics & Communication Engineering (ECE) — the nervous system of modern civilization. Discover what ECE is, its subjects, scope, and how it makes life simpler, safer, and more possible.">
+  <title>ECE — The Nervous System of Modern Civilization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-ece">
+  <!-- Ambient background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="#about-ece">What is ECE</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#scope">Scope</a>
+      <a href="#impact">Impact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="#about-ece">What is ECE</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#scope">Scope</a>
+    <a href="#impact">Impact</a>
+  </nav>
+
+  <main id="top">
+    <!-- ECE HERO -->
+    <section class="hero hero--ece" aria-label="ECE introduction">
+      <div class="hero-inner">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>Electronics &amp; Communication Engineering</span>
+        </p>
+        <h1 class="hero-title hero-title--ece">
+          <span class="hero-title-line">The nervous system</span>
+          <span class="hero-title-line hero-title-line--accent">of modern civilization.</span>
+        </h1>
+        <p class="hero-lead">
+          ECE is the art of making the invisible <em>useful</em>. It takes electrons, waves,
+          and signals &mdash; the quietest forces of nature &mdash; and turns them into the systems
+          that let the world sense, think, connect, and care.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#about-ece">
+            <span>What is ECE?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="index.html">&larr; Back to Engineering</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">sense</span>
+            <span class="stat-label">the physical world</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-value">think</span>
+            <span class="stat-label">in signals &amp; logic</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-value">connect</span>
+            <span class="stat-label">all of humanity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual hero-visual--ece" aria-hidden="true">
+        <div class="nerve-system">
+          <div class="nerve-ring nerve-ring--outer"></div>
+          <div class="nerve-ring nerve-ring--mid"></div>
+          <div class="nerve-ring nerve-ring--inner"></div>
+          <div class="nerve-core">
+            <div class="nerve-core-inner">
+              <span class="nerve-core-label">ECE</span>
+            </div>
+          </div>
+          <div class="nerve-node nerve-node--a"><span class="node-dot"></span><span class="node-label">Sensing</span></div>
+          <div class="nerve-node nerve-node--b"><span class="node-dot"></span><span class="node-label">Computing</span></div>
+          <div class="nerve-node nerve-node--c"><span class="node-dot"></span><span class="node-label">Communicating</span></div>
+          <div class="nerve-node nerve-node--d"><span class="node-dot"></span><span class="node-label">Controlling</span></div>
+          <svg class="orbit-lines" viewBox="0 0 520 520" fill="none">
+            <circle cx="260" cy="260" r="110" stroke="url(#lineGrad2)" stroke-width="1" stroke-dasharray="4 8" opacity="0.6"/>
+            <circle cx="260" cy="260" r="185" stroke="url(#lineGrad2)" stroke-width="1" stroke-dasharray="2 10" opacity="0.35"/>
+            <path d="M260 75 L260 150 M260 370 L260 445 M75 260 L150 260 M370 260 L445 260" stroke="url(#lineGrad2)" stroke-width="1" opacity="0.5"/>
+            <path d="M130 130 L182 182 M338 338 L390 390 M390 130 L338 182 M182 338 L130 390" stroke="url(#lineGrad2)" stroke-width="0.8" opacity="0.3"/>
+            <defs>
+              <linearGradient id="lineGrad2" x1="0" y1="0" x2="520" y2="520" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7DD3E0" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#F0A45C" stop-opacity="0.3"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="visual-caption">
+          <span class="caption-dot" aria-hidden="true"></span>
+          signals in, meaning out, world connected
+        </p>
+      </div>
+    </section>
+
+    <!-- WHAT IS ECE -->
+    <section class="section section--essence" id="about-ece" aria-labelledby="about-ece-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>What is ECE?</span></p>
+          <h2 class="section-title" id="about-ece-heading">The science of signals.<br><span class="text-accent">The craft of connection.</span></h2>
+          <p class="section-lead">
+            Electronics and Communication Engineering is the branch of engineering that deals with
+            electronic devices, circuits, communication systems, and the signals that carry information.
+            It blends physics, mathematics, and computing to build the systems that sense the world,
+            process information, and connect people &mdash; across a room or across a planet.
+          </p>
+        </div>
+
+        <div class="nervous-layout">
+          <div class="nervous-text reveal">
+            <h3 class="nervous-heading">Why the "nervous system" of civilization?</h3>
+            <p>
+              Think about the human body. Your nervous system senses the world, carries signals,
+              processes information, and tells every part of you how to respond &mdash; instantly,
+              reliably, silently. Without it, nothing works together.
+            </p>
+            <p>
+              <strong class="text-soft">ECE does the same for modern civilization.</strong>
+              Sensors are its senses. Circuits and processors are its thinking. Communication networks
+              are its nerves. Control systems are its reflexes. Together, they let our world feel,
+              decide, act, and stay connected.
+            </p>
+            <p>
+              Every time you make a call, use GPS, stream a song, get a medical scan, or rely on
+              a power grid that just <em>works</em> &mdash; you are living inside the quiet brilliance of ECE.
+            </p>
+          </div>
+          <div class="nervous-analogy reveal" aria-label="Analogy between the human nervous system and ECE">
+            <div class="analogy-row">
+              <div class="analogy-human">
+                <span class="analogy-label">Human body</span>
+                <span class="analogy-value">Eyes &amp; ears</span>
+              </div>
+              <div class="analogy-bridge" aria-hidden="true"><span class="analogy-line"></span><span class="analogy-dot"></span><span class="analogy-line"></span></div>
+              <div class="analogy-ece">
+                <span class="analogy-label">ECE</span>
+                <span class="analogy-value">Sensors &amp; receivers</span>
+              </div>
+            </div>
+            <div class="analogy-row">
+              <div class="analogy-human">
+                <span class="analogy-label">Human body</span>
+                <span class="analogy-value">Nerves</span>
+              </div>
+              <div class="analogy-bridge" aria-hidden="true"><span class="analogy-line"></span><span class="analogy-dot"></span><span class="analogy-line"></span></div>
+              <div class="analogy-ece">
+                <span class="analogy-label">ECE</span>
+                <span class="analogy-value">Communication networks</span>
+              </div>
+            </div>
+            <div class="analogy-row">
+              <div class="analogy-human">
+                <span class="analogy-label">Human body</span>
+                <span class="analogy-value">Brain</span>
+              </div>
+              <div class="analogy-bridge" aria-hidden="true"><span class="analogy-line"></span><span class="analogy-dot"></span><span class="analogy-line"></span></div>
+              <div class="analogy-ece">
+                <span class="analogy-label">ECE</span>
+                <span class="analogy-value">Processors &amp; embedded systems</span>
+              </div>
+            </div>
+            <div class="analogy-row">
+              <div class="analogy-human">
+                <span class="analogy-label">Human body</span>
+                <span class="analogy-value">Reflexes</span>
+              </div>
+              <div class="analogy-bridge" aria-hidden="true"><span class="analogy-line"></span><span class="analogy-dot"></span><span class="analogy-line"></span></div>
+              <div class="analogy-ece">
+                <span class="analogy-label">ECE</span>
+                <span class="analogy-value">Control &amp; automation</span>
+              </div>
+            </div>
+            <div class="analogy-row">
+              <div class="analogy-human">
+                <span class="analogy-label">Human body</span>
+                <span class="analogy-value">Memory</span>
+              </div>
+              <div class="analogy-bridge" aria-hidden="true"><span class="analogy-line"></span><span class="analogy-dot"></span><span class="analogy-line"></span></div>
+              <div class="analogy-ece">
+                <span class="analogy-label">ECE</span>
+                <span class="analogy-value">Chips &amp; data systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILLARS / WHAT ECE BUILDS -->
+    <section class="section section--pillars" aria-labelledby="pillars-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The building blocks</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="pillars-heading">What ECE is made of.<br><span class="text-accent">Four powers, one field.</span></h2>
+          <p class="section-lead">
+            At its heart, ECE gives us four abilities that shape almost everything modern life depends on.
+          </p>
+        </div>
+        <div class="pillar-grid">
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Sense</h3>
+            <p>Turn light, sound, heat, motion, and pressure into electrical signals &mdash; so machines can perceive the world the way we do, and sometimes better.</p>
+          </article>
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M4 7h3v10H4zM10 4h3v16h-3zM17 9h3v8h-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Process</h3>
+            <p>Filter noise, extract meaning, compute decisions. ECE turns raw signals into information, and information into intelligence.</p>
+          </article>
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M5 12.5a7 7 0 0 1 10 0M2.5 9a11 11 0 0 1 15 0M8 16a2.5 2.5 0 0 1 4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="19" r="1" fill="currentColor"/></svg>
+            </div>
+            <h3>Communicate</h3>
+            <p>Carry a voice, a video, a message, or a heartbeat across wires, air, fiber, and space &mdash; connecting humans in real time.</p>
+          </article>
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Control</h3>
+            <p>Make systems respond safely and precisely. From a thermostat to an aircraft autopilot, ECE keeps the modern world steady.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="section section--subjects" id="subjects" aria-labelledby="subjects-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>The subjects</span></p>
+            <h2 class="section-title" id="subjects-heading">What you learn in ECE.<br><span class="text-accent">And why it feels like magic.</span></h2>
+          </div>
+          <p class="section-lead section-lead--side">
+            Each subject is a new lens on reality. Together, they teach you how the modern world
+            is actually built &mdash; from electrons to global networks.
+          </p>
+        </div>
+
+        <div class="subjects-grid">
+          <article class="subject-card reveal">
+            <span class="subject-tag">Foundation</span>
+            <h3>Electronic Devices &amp; Circuits</h3>
+            <p>The building blocks. You learn how diodes, transistors, and amplifiers shape electricity &mdash; the tiny decisions that make every device possible.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Foundation</span>
+            <h3>Digital Electronics &amp; Logic Design</h3>
+            <p>How 0s and 1s become thought. Logic gates, flip-flops, and digital systems turn simple rules into powerful computation.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Core</span>
+            <h3>Signals &amp; Systems</h3>
+            <p>The language of change. You learn how to describe, transform, and understand signals &mdash; the heartbeat of sound, images, data, and nature itself.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Core</span>
+            <h3>Communication Systems</h3>
+            <p>How information travels. From modulation to antennas, you learn how a message survives noise and distance to reach another human being.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Core</span>
+            <h3>Electromagnetic Fields &amp; Waves</h3>
+            <p>The invisible highways. You explore how waves propagate through space &mdash; the physics behind radio, Wi‑Fi, radar, and light.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Core</span>
+            <h3>Microprocessors &amp; Embedded Systems</h3>
+            <p>Giving machines a mind. You learn to program tiny computers that live inside cars, appliances, medical devices, and robots.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Core</span>
+            <h3>VLSI &amp; Chip Design</h3>
+            <p>Building universes on silicon. You discover how millions (and billions) of transistors are designed into chips that power the digital age.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Core</span>
+            <h3>Control Systems</h3>
+            <p>The art of stability. You learn how systems sense their own behavior and correct themselves &mdash; keeping planes steady and robots precise.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Applied</span>
+            <h3>Digital Signal Processing</h3>
+            <p>Teaching machines to listen and see. DSP cleans noise, compresses music, sharpens images, and helps devices understand the real world.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Applied</span>
+            <h3>Computer Networks</h3>
+            <p>The fabric of connection. You learn how data moves across the internet &mdash; reliably, securely, and at breathtaking scale.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Applied</span>
+            <h3>Power Electronics</h3>
+            <p>Energy, shaped with precision. You learn how to convert and control electrical power efficiently &mdash; from chargers to electric vehicles to grids.</p>
+          </article>
+          <article class="subject-card reveal">
+            <span class="subject-tag">Frontier</span>
+            <h3>IoT, Robotics &amp; Intelligent Systems</h3>
+            <p>Where everything comes together. Sensors, chips, code, and networks combine to create smart systems that sense, decide, and act in the real world.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCOPE -->
+    <section class="section section--scope" id="scope" aria-labelledby="scope-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The scope</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="scope-heading">Where ECE takes you.<br><span class="text-accent">Almost everywhere.</span></h2>
+          <p class="section-lead">
+            Because the modern world runs on signals, chips, and connections, ECE opens doors across
+            nearly every industry that shapes the future.
+          </p>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Chip &amp; Semiconductor</h3>
+            <p>Design the processors and circuits that sit at the heart of every smart device.</p>
+          </article>
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M5 12.5a7 7 0 0 1 10 0M2.5 9a11 11 0 0 1 15 0M8 16a2.5 2.5 0 0 1 4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="19" r="1" fill="currentColor"/></svg>
+            </div>
+            <h3>Telecom &amp; 5G/6G</h3>
+            <p>Build the networks that carry voices, video, and data across the globe in an instant.</p>
+          </article>
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 2v4M7 6h10M7 6l-2 5a3 3 0 1 0 6 0L9 6M15 6l-2 5a3 3 0 1 0 6 0l-2-5M12 10v10M8 22h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Robotics &amp; Automation</h3>
+            <p>Create machines that sense, decide, and act &mdash; from factory floors to distant planets.</p>
+          </article>
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M3 7h11v8H3zM14 10h3l3 3v2h-6v-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="18" r="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Automotive &amp; EVs</h3>
+            <p>Power the electronics behind electric vehicles, safety systems, and self-driving intelligence.</p>
+          </article>
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 21s-7-4.4-7-10.2a4.2 4.2 0 0 1 7-2.8 4.2 4.2 0 0 1 7 2.8C19 16.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12h2l1 2 2-4 1 2h1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Healthcare &amp; MedTech</h3>
+            <p>Build devices that monitor, diagnose, and save lives &mdash; where precision truly matters.</p>
+          </article>
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 3 20 7l-8 4-8-4 8-4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m4 12 8 4 8-4M4 17l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>IoT &amp; Smart Systems</h3>
+            <p>Connect everyday objects into intelligent networks that make homes, cities, and farms smarter.</p>
+          </article>
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 3v3M12 18v3M4.5 12H3M21 12h-1.5M6.2 6.2 5 5M19 19l-1.2-1.2M17.8 6.2 19 5M5 19l1.2-1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 15a4 4 0 1 1 8 0" stroke="currentColor" stroke-width="1.5"/><path d="M8 15h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Space &amp; Defence</h3>
+            <p>Engineer radar, satellites, and secure systems that protect nations and explore the unknown.</p>
+          </article>
+          <article class="scope-card reveal">
+            <div class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M4 5h16v10H4zM8 19h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m9 9 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Research &amp; Innovation</h3>
+            <p>Push the boundaries of what's possible &mdash; from quantum electronics to next-generation communication.</p>
+          </article>
+        </div>
+
+        <p class="scope-note reveal">The beauty of ECE is its reach: <span class="text-accent">the same fundamentals power a hearing aid, a smartphone, and a spacecraft.</span></p>
+      </div>
+    </section>
+
+    <!-- IMPACT / BEAUTY -->
+    <section class="section section--impact" id="impact" aria-labelledby="impact-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>The beauty of ECE</span></p>
+            <h2 class="section-title" id="impact-heading">It makes life<br><span class="text-accent">simpler, safer, and more possible.</span></h2>
+          </div>
+          <p class="section-lead section-lead--side">
+            The greatest gift of ECE is quiet. It works in the background, so human life can
+            happen in the foreground.
+          </p>
+        </div>
+
+        <div class="impact-grid">
+          <article class="impact-card reveal">
+            <div class="impact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <div>
+              <h3>Simpler</h3>
+              <p>ECE hides complexity behind ease. A tap to pay, a map that guides you, a voice that reaches home &mdash; millions of circuits work in silence so your life feels effortless.</p>
+            </div>
+          </article>
+          <article class="impact-card reveal">
+            <div class="impact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 3 19 6v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h3>Safer</h3>
+              <p>From airbags and aircraft navigation to early-warning systems and medical monitors, ECE stands guard. It senses danger, reacts in milliseconds, and protects lives you may never see.</p>
+            </div>
+          </article>
+          <article class="impact-card reveal">
+            <div class="impact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3>More possible</h3>
+              <p>ECE turns "impossible" into everyday. It puts a classroom in a remote village, a doctor on a video call, a rover on Mars, and the sum of human knowledge in your pocket.</p>
+            </div>
+          </article>
+          <article class="impact-card reveal">
+            <div class="impact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M3 12c2.5-4 5.5-6 9-6s6.5 2 9 6c-2.5 4-5.5 6-9 6s-6.5-2-9-6Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3>More human</h3>
+              <p>At its best, ECE brings people closer. It carries a grandmother's voice across oceans, helps the deaf hear, and gives the voiceless a way to speak. Technology, in service of humanity.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECE MANIFESTO -->
+    <section class="manifesto" aria-label="ECE manifesto">
+      <div class="manifesto-inner reveal">
+        <div class="manifesto-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+            <path d="M8 8h48v48H8z" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+            <path d="M20 38c0-6 2-10 8-12l1 3c-3 1-4 3-4 5h4v8h-9v-4Zm16 0c0-6 2-10 8-12l1 3c-3 1-4 3-4 5h4v8h-9v-4Z" fill="currentColor" opacity="0.9"/>
+          </svg>
+        </div>
+        <blockquote class="manifesto-quote">
+          <p>ECE is the quiet miracle that lets a thought become a signal, a signal become a connection, and a connection become <span class="text-accent">a better life for someone you've never met.</span></p>
+        </blockquote>
+        <p class="manifesto-caption">That is the beauty of Electronics &amp; Communication Engineering.</p>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing" aria-labelledby="closing-heading">
+      <div class="closing-inner reveal">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Keep exploring</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+        <h2 class="closing-title" id="closing-heading">
+          The world runs on signals.<br><span class="text-accent">Learn to shape them.</span>
+        </h2>
+        <p class="closing-lead">
+          Behind every "simple" modern moment is an elegant chain of electronics, logic, and
+          communication. To study ECE is to understand that chain &mdash; and to gain the power
+          to build the next one.
+        </p>
+        <div class="closing-actions">
+          <a class="btn btn--primary" href="index.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Back to Engineering</span>
+          </a>
+          <a class="btn btn--ghost" href="#top">Back to top</a>
+        </div>
+        <p class="closing-sign">Built with curiosity.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">Engineering</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">A small tribute to the makers, tinkerers, and curious minds. <a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
