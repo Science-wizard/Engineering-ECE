@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Engineering: the art of turning curiosity into reality. Discover why engineering is one of humanity's most extraordinary expressions of intelligence.">
+  <title>Engineering — Wonder Made Real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#essence">The Essence</a>
+      <a href="#journey">The Journey</a>
+      <a href="#hobby">As a Hobby</a>
+      <a href="#wonder">The Wonder</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#essence">The Essence</a>
+    <a href="#journey">The Journey</a>
+    <a href="#hobby">As a Hobby</a>
+    <a href="#wonder">The Wonder</a>
+  </nav>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-inner">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>The most human thing we do</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Wonder,</span>
+          <span class="hero-title-line hero-title-line--accent">made real.</span>
+        </h1>
+        <p class="hero-lead">
+          Engineering is what happens when a curious mind looks at the universe,
+          understands its rules, and builds something that <em>never existed before</em>.
+          It is the bridge between imagination and reality &mdash; and it changes lives.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#journey">
+            <span>See the journey</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#essence">What is engineering?</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">1</span>
+            <span class="stat-label">curious mind</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-value">&infin;</span>
+            <span class="stat-label">possibilities</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-value">millions</span>
+            <span class="stat-label">of lives changed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit-system">
+          <div class="orbit-ring orbit-ring--outer"></div>
+          <div class="orbit-ring orbit-ring--mid"></div>
+          <div class="orbit-ring orbit-ring--inner"></div>
+          <div class="orbit-core">
+            <div class="orbit-core-inner">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="none">
+                <path d="M12 3v2.5M12 18.5V21M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M3 12h2.5M18.5 12H21M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Orbiting nodes -->
+          <div class="orbit-node orbit-node--a">
+            <span class="node-dot"></span>
+            <span class="node-label">Observe</span>
+          </div>
+          <div class="orbit-node orbit-node--b">
+            <span class="node-dot"></span>
+            <span class="node-label">Understand</span>
+          </div>
+          <div class="orbit-node orbit-node--c">
+            <span class="node-dot"></span>
+            <span class="node-label">Build</span>
+          </div>
+          <div class="orbit-node orbit-node--d">
+            <span class="node-dot"></span>
+            <span class="node-label">Impact</span>
+          </div>
+          <!-- Connection lines (decorative svg) -->
+          <svg class="orbit-lines" viewBox="0 0 520 520" fill="none">
+            <circle cx="260" cy="260" r="110" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4 8" opacity="0.6"/>
+            <circle cx="260" cy="260" r="185" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="2 10" opacity="0.35"/>
+            <path d="M260 75 L260 150 M260 370 L260 445 M75 260 L150 260 M370 260 L445 260" stroke="url(#lineGrad)" stroke-width="1" opacity="0.4"/>
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="520" y2="520" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F0A45C" stop-opacity="0.8"/>
+                <stop offset="1" stop-color="#7DD3E0" stop-opacity="0.3"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="visual-caption">
+          <span class="caption-dot" aria-hidden="true"></span>
+          from curiosity to creation
+        </p>
+      </div>
+    </section>
+
+    <!-- ESSENCE -->
+    <section class="section section--essence" id="essence" aria-labelledby="essence-heading">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>The essence</span></p>
+          <h2 class="section-title" id="essence-heading">More than a profession.<br><span class="text-accent">A way of thinking.</span></h2>
+          <p class="section-lead">
+            Engineering is one of the most extraordinary expressions of human intelligence.
+            It takes the abstract &mdash; a law of nature, a mathematical truth &mdash; and turns it
+            into something real, useful, and beautiful.
+          </p>
+        </div>
+
+        <div class="essence-grid">
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M12 3c-4.5 0-7 3.5-7 7 0 2.5 1.2 4.5 3 5.7V18h8v-2.3c1.8-1.2 3-3.2 3-5.7 0-3.5-2.5-7-7-7Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 21h6M10 18v3M14 18v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Scientific knowledge</h3>
+            <p>It begins with wonder. An engineer looks at the world and asks <em>why</em> &mdash; then listens carefully to nature's answer.</p>
+          </article>
+
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M4 7h6M4 12h4M4 17h6M16 6l2 2 3-3M16 12l2 2 3-3M16 18l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Mathematical precision</h3>
+            <p>Intuition becomes language. Mathematics gives shape to ideas, turning a hunch into something you can trust, test, and build upon.</p>
+          </article>
+
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3>Creative thinking</h3>
+            <p>Constraints don't limit an engineer &mdash; they inspire them. Creativity is how the impossible quietly becomes the inevitable.</p>
+          </article>
+
+          <article class="essence-card reveal">
+            <div class="essence-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M3 12h4l2 7 4-14 2 7h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Real human impact</h3>
+            <p>The point was never just to understand. It's to solve, to help, to build things that make life better for millions of people.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE JOURNEY -->
+    <section class="section section--journey" id="journey" aria-labelledby="journey-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>The journey</span></p>
+            <h2 class="section-title" id="journey-heading">From a question<br><span class="text-accent">to a breakthrough.</span></h2>
+          </div>
+          <p class="section-lead section-lead--side">
+            Every great creation follows the same beautiful arc. It starts with a human being
+            paying attention &mdash; and ends with something that changes the world.
+          </p>
+        </div>
+
+        <div class="journey-track">
+          <article class="journey-step reveal">
+            <div class="step-marker">
+              <span class="step-num">01</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <div class="step-body">
+              <p class="step-kicker">Look closely</p>
+              <h3>Observe nature</h3>
+              <p>A human being looks at the world with honest curiosity. A falling apple, a flowing river, a beam of light &mdash; nature is always speaking.</p>
+            </div>
+          </article>
+
+          <article class="journey-step reveal">
+            <div class="step-marker">
+              <span class="step-num">02</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <div class="step-body">
+              <p class="step-kicker">Find the pattern</p>
+              <h3>Discover a principle</h3>
+              <p>Behind the chaos, there's a rule. The curious mind uncovers it &mdash; a principle that explains <em>how</em> and <em>why</em> things behave the way they do.</p>
+            </div>
+          </article>
+
+          <article class="journey-step reveal">
+            <div class="step-marker">
+              <span class="step-num">03</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <div class="step-body">
+              <p class="step-kicker">Speak its language</p>
+              <h3>Translate into mathematics</h3>
+              <p>The principle finds its voice in numbers and equations. Mathematics makes the invisible visible, and the uncertain predictable.</p>
+            </div>
+          </article>
+
+          <article class="journey-step reveal">
+            <div class="step-marker">
+              <span class="step-num">04</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <div class="step-body">
+              <p class="step-kicker">Shape the idea</p>
+              <h3>Engineer a solution</h3>
+              <p>With a pencil, a curious mind, and the laws of nature, maths becomes design. Design becomes something you can hold, use, and trust.</p>
+            </div>
+          </article>
+
+          <article class="journey-step reveal">
+            <div class="step-marker">
+              <span class="step-num">05</span>
+            </div>
+            <div class="step-body">
+              <p class="step-kicker">Change the world</p>
+              <h3>Transform millions of lives</h3>
+              <p>What began as a question becomes a bridge, a medicine, a chip, a clean energy source. Something that didn't exist &mdash; now helping millions.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PULL QUOTE / MANIFESTO -->
+    <section class="manifesto" aria-label="Manifesto">
+      <div class="manifesto-inner reveal">
+        <div class="manifesto-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+            <path d="M8 8h48v48H8z" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+            <path d="M20 38c0-6 2-10 8-12l1 3c-3 1-4 3-4 5h4v8h-9v-4Zm16 0c0-6 2-10 8-12l1 3c-3 1-4 3-4 5h4v8h-9v-4Z" fill="currentColor" opacity="0.9"/>
+          </svg>
+        </div>
+        <blockquote class="manifesto-quote">
+          <p>A human being looks at nature, discovers a principle, translates that principle into maths, and transforms maths into something that <span class="text-accent">changes the lives of millions.</span></p>
+        </blockquote>
+        <p class="manifesto-caption">That is engineering. That is worth doing.</p>
+      </div>
+    </section>
+
+    <!-- AS A HOBBY -->
+    <section class="section section--hobby" id="hobby" aria-labelledby="hobby-heading">
+      <div class="section-inner hobby-layout">
+        <div class="hobby-visual reveal" aria-hidden="true">
+          <div class="blueprint-card">
+            <div class="blueprint-top">
+              <span class="blueprint-dot"></span>
+              <span class="blueprint-dot"></span>
+              <span class="blueprint-dot"></span>
+              <span class="blueprint-title">the_makers_mind.txt</span>
+            </div>
+            <div class="blueprint-body">
+              <pre class="blueprint-code"><code><span class="code-dim">// what you really need</span>
+<span class="code-key">const</span> engineer = {
+  mind:     <span class="code-str">"curious"</span>,
+  tool:     <span class="code-str">"a pencil"</span>,
+  guide:    <span class="code-str">"laws of nature"</span>,
+  limit:    <span class="code-val">null</span>,
+};
+
+<span class="code-key">function</span> <span class="code-fn">build</span>(wonder) {
+  <span class="code-key">const</span> idea = observe(wonder);
+  <span class="code-key">const</span> truth = understand(idea);
+  <span class="code-key">return</span> create(truth);
+  <span class="code-dim">// something that never existed</span>
+}
+
+<span class="code-fn">build</span>(<span class="code-str">"the world around you"</span>);
+<span class="code-cursor">_</span></code></pre>
+            </div>
+          </div>
+          <div class="floating-note floating-note--a">
+            <span class="note-icon">&#9998;</span>
+            <span>start small</span>
+          </div>
+          <div class="floating-note floating-note--b">
+            <span class="note-icon">&#9881;</span>
+            <span>keep tinkering</span>
+          </div>
+        </div>
+
+        <div class="hobby-content">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Engineering as a hobby</span></p>
+          <h2 class="section-title" id="hobby-heading">You don't need permission<br><span class="text-accent">to build something.</span></h2>
+          <p class="section-lead">
+            Engineering isn't locked behind a degree or a lab. It belongs to anyone who
+            has ever wondered <em>"how does this work?"</em> and felt the urge to find out.
+          </p>
+          <ul class="hobby-list">
+            <li class="hobby-item reveal">
+              <span class="hobby-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <h3>Fueled by curiosity</h3>
+                <p>The only real prerequisite is the desire to understand. Every great engineer started by taking something apart &mdash; or wondering how to put something together.</p>
+              </div>
+            </li>
+            <li class="hobby-item reveal">
+              <span class="hobby-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M14.5 4.5 19.5 9.5 8 21H3v-5L14.5 4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m12 7 5 5" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+              <div>
+                <h3>Low barrier, infinite ceiling</h3>
+                <p>A pencil, some scrap, a free simulator, a microcontroller. You can start with almost nothing &mdash; and end up building something remarkable.</p>
+              </div>
+            </li>
+            <li class="hobby-item reveal">
+              <span class="hobby-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <h3>The joy of making</h3>
+                <p>There's a special kind of happiness in watching something you imagined come to life. It's play, it's craft, it's deeply satisfying.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE WONDER / FIELDS -->
+    <section class="section section--wonder" id="wonder" aria-labelledby="wonder-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The wonder</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="wonder-heading">One mindset.<br><span class="text-accent">Endless frontiers.</span></h2>
+          <p class="section-lead">
+            Wherever there's a problem worth solving, engineering shows up. It gives the human mind
+            the power to shape the world &mdash; across every scale, in every direction.
+          </p>
+        </div>
+
+        <div class="wonder-grid">
+          <article class="wonder-card reveal">
+            <div class="wonder-card-top">
+              <span class="wonder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M13 2 4 14h7l-1 8 10-12h-7l0 0Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="wonder-index">01</span>
+            </div>
+            <h3>Power &amp; Energy</h3>
+            <p>Harnessing the forces of nature to light up cities, power dreams, and build a sustainable future.</p>
+          </article>
+
+          <article class="wonder-card reveal">
+            <div class="wonder-card-top">
+              <span class="wonder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="wonder-index">02</span>
+            </div>
+            <h3>Electronics &amp; Computing</h3>
+            <p>Turning sand and logic into thinking machines that connect billions of minds across the planet.</p>
+          </article>
+
+          <article class="wonder-card reveal">
+            <div class="wonder-card-top">
+              <span class="wonder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M3 20h18M5 20V9l7-5 7 5v11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="wonder-index">03</span>
+            </div>
+            <h3>Civil &amp; Structures</h3>
+            <p>Shaping the spaces we live in &mdash; bridges, homes, and cities that stand as monuments to human ambition.</p>
+          </article>
+
+          <article class="wonder-card reveal">
+            <div class="wonder-card-top">
+              <span class="wonder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 3v3M12 18v3M5 12H2M22 12h-3M7.05 7.05 4.93 4.93M19.07 19.07l-2.12-2.12M16.95 7.05l2.12-2.12M4.93 19.07l2.12-2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+              <span class="wonder-index">04</span>
+            </div>
+            <h3>Machines &amp; Motion</h3>
+            <p>Giving ideas moving parts &mdash; from the tiniest mechanism to machines that carry us across the Earth and beyond.</p>
+          </article>
+
+          <article class="wonder-card reveal">
+            <div class="wonder-card-top">
+              <span class="wonder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M8 3 4 7l4 4M16 3l4 4-4 4M4 7h11a4 4 0 0 1 0 8H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="wonder-index">05</span>
+            </div>
+            <h3>Software &amp; Systems</h3>
+            <p>Building worlds out of pure logic. Instructions woven into systems that solve problems at unimaginable scale.</p>
+          </article>
+
+          <article class="wonder-card reveal">
+            <div class="wonder-card-top">
+              <span class="wonder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 21c-4.5-2.5-7-6-7-10a7 7 0 1 1 14 0c0 4-2.5 7.5-7 10Z" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 10.5c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5c0 1.8-2.5 3.5-2.5 3.5S9.5 12.3 9.5 10.5Z" stroke="currentColor" stroke-width="1.2"/></svg>
+              </span>
+              <span class="wonder-index">06</span>
+            </div>
+            <h3>For Humanity</h3>
+            <p>Clean water, medical devices, accessible tools &mdash; engineering at its best is an act of care for other people.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING / CALL TO WONDER -->
+    <section class="closing" aria-labelledby="closing-heading">
+      <div class="closing-inner reveal">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>An invitation</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+        <h2 class="closing-title" id="closing-heading">
+          The world is full of problems<br>waiting for <span class="text-accent">your kind of mind.</span>
+        </h2>
+        <p class="closing-lead">
+          You don't need to know everything. You just need to stay curious, pick up a pencil,
+          and trust the process. The universe has rules &mdash; and learning them gives you
+          the power to build things that matter.
+        </p>
+        <div class="closing-actions">
+          <a class="btn btn--primary" href="#top">
+            <span>Back to the top</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="closing-sign">Built with curiosity.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">Engineering</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">A small tribute to the makers, tinkerers, and curious minds.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
