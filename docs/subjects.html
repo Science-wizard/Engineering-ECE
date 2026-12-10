@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Every ECE subject on one site — twelve complete interactive courses, six units each, taught visually with live labs. Pick a subject and start learning.">
+  <title>Subjects — every ECE subject, one site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#grid">All subjects</a>
+      <a href="#path">Learning path</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home — the Engineering story</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+  </nav>
+
+  <main id="top">
+    <!-- SUBJECTS HERO -->
+    <section class="section subjects-page-top" aria-labelledby="subjects-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Every ECE subject · One site</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h1 class="section-title" id="subjects-heading">Pick a subject.<br><span class="text-accent">Start learning.</span></h1>
+          <p class="section-lead">
+            Twelve complete ECE courses — probability to networks, devices to antennas — each taught the same way:
+            concepts first, then things you can touch. Every subject has six units of labs, topics and self-checks.
+            One click takes you to its page.
+          </p>
+        </div>
+        <div class="hero-stats subjects-stats">
+          <div class="stat"><span class="stat-value">12</span><span class="stat-label">subjects live</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">72</span><span class="stat-label">units in all</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">1,005</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GATEWAY GRID -->
+    <section class="section section--subjects-gateway subjects-grid-section" id="grid" aria-labelledby="grid-heading">
+      <div class="section-inner">
+        <h2 class="sr-only" id="grid-heading">All subjects</h2>
+        <div class="subject-controls reveal">
+          <div class="subject-filters" role="group" aria-label="Filter subjects">
+            <button type="button" class="seg-btn is-on" data-subject-filter="all" style="--unit:#f0a45c">All subjects</button>
+            <button type="button" class="seg-btn" data-subject-filter="live" style="--unit:#7de0a3">Live now</button>
+          </div>
+          <label class="subject-search">
+            <span class="sr-only">Search subjects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="subjectSearch" type="search" placeholder="Search subjects… e.g. signal, probability, control" autocomplete="off">
+          </label>
+        </div>
+        <p class="subject-counts" id="subjectCounts"></p>
+        <div class="subject-grid-gateway" id="subjectGrid"></div>
+        <p class="subject-empty" id="subjectEmpty" hidden>No subject matches — try “signal” or “probability”.</p>
+      </div>
+    </section>
+
+    <!-- HOW EACH SUBJECT WORKS -->
+    <section class="section subjects-how" aria-labelledby="how-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Inside every subject</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="how-heading">Six units.<br><span class="text-accent">Always the same rhythm.</span></h2>
+        </div>
+        <div class="how-grid">
+          <article class="how-card reveal">
+            <span class="how-num">01</span>
+            <h3>Concepts, explained plainly</h3>
+            <p>Each unit opens with the idea in friendly language — why it exists, where it shows up, and the one formula that carries it. No wall of prerequisites.</p>
+          </article>
+          <article class="how-card reveal">
+            <span class="how-num">02</span>
+            <h3>Labs you can drive</h3>
+            <p>Drag sliders, flip inputs, step the clock: Bayes nets, root loci, constellations, clutches of cancelling waves — the concept becomes something you poke until it clicks.</p>
+          </article>
+          <article class="how-card reveal">
+            <span class="how-num">03</span>
+            <h3>Topics, ticked off</h3>
+            <p>Every syllabus topic is a card with a plain explanation and its key formula. Search any topic, tick what you've mastered, and quiz yourself — one question per unit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUGGESTED PATH -->
+    <section class="section subjects-path" id="path" aria-labelledby="path-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>New here?</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="path-heading">A gentle way through<br><span class="text-accent">all twelve.</span></h2>
+          <p class="section-lead">Subjects lean on each other in loops, not lines — but this order rarely argues with anyone: languages of signals first, then electronics, then the systems built on top.</p>
+        </div>
+        <ol class="path-list">
+          <li><a href="signals.html" style="--unit:#7dd3e0"><span>01</span>Signals &amp; Systems</a></li>
+          <li><a href="cvtt.html" style="--unit:#b49ae0"><span>02</span>Complex Variables</a></li>
+          <li><a href="ptsp.html" style="--unit:#f0a45c"><span>03</span>Probability &amp; Stochastic</a></li>
+          <li><a href="digital.html" style="--unit:#7de0a3"><span>04</span>Digital Electronics</a></li>
+          <li><a href="devices.html" style="--unit:#f08ac0"><span>05</span>Devices &amp; Circuits</a></li>
+          <li><a href="dsp.html" style="--unit:#7de0a3"><span>06</span>DSP</a></li>
+          <li><a href="control.html" style="--unit:#b49ae0"><span>07</span>Control Systems</a></li>
+          <li><a href="comms.html" style="--unit:#f08ac0"><span>08</span>Communication</a></li>
+          <li><a href="emwaves.html" style="--unit:#7dd3e0"><span>09</span>EM Waves &amp; Antennas</a></li>
+          <li><a href="embedded.html" style="--unit:#f0a45c"><span>10</span>Embedded Systems</a></li>
+          <li><a href="vlsi.html" style="--unit:#f08a5c"><span>11</span>VLSI &amp; Chip Design</a></li>
+          <li><a href="networks.html" style="--unit:#7dd3e0"><span>12</span>Computer Networks</a></li>
+        </ol>
+        <div class="path-actions">
+          <a class="btn btn--primary" href="ece.html"><span>Start with the ECE story</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="index.html">Back to the Engineering story &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Subjects<a class="footer-link" href="index.html">The story</a><a class="footer-link" href="ece.html">Explore ECE</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+</body>
+</html>
