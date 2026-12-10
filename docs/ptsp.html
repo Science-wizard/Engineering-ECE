@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Probability Theory & Stochastic Processes (PTSP) — an interactive visual guide to six units: probability, random variables, random vectors, random processes, stationarity & correlation, and linear systems with random inputs.">
+  <title>PTSP — Probability Theory &amp; Stochastic Processes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+</head>
+<body class="page-ptsp">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <a class="nav-link-ptsp" href="#top">PTSP</a>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <a class="mobile-nav-ptsp" href="#top">PTSP — Probability &amp; Stochastic Processes</a>
+    <a href="#u1">Unit 1 · Probability</a>
+    <a href="#u2">Unit 2 · Random Variables</a>
+    <a href="#u3">Unit 3 · Random Vectors</a>
+    <a href="#u4">Unit 4 · Random Processes</a>
+    <a href="#u5">Unit 5 · Stationarity &amp; Correlation</a>
+    <a href="#u6">Unit 6 · Linear Systems</a>
+  </nav>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="ptsp-hero" aria-label="PTSP introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Uncertainty,</span>
+          <span class="hero-title-line hero-title-line--accent">made measurable.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Probability Theory &amp; Stochastic Processes (PTSP)</strong> is the mathematics of
+          randomness in communication systems. Noise, fading, queues, errors — every signal EC engineers ship
+          lives inside uncertainty. This page turns all six units into things you can <em>touch</em>: drag a slider,
+          roll two thousand samples, watch a filter shape white noise.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">54</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">96</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · SAMPLES → DISTRIBUTION</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>move your pointer</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated histogram converging to a Gaussian distribution that follows your pointer"></canvas>
+          <p class="lab-note">Every dot is one random sample. The pointer steers the mean, its height steers the spread — probability is just <em>counting</em>, done carefully.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">One flowing story.</span></h2>
+          <p class="section-lead">An event becomes a variable, variables become vectors, vectors become processes over time, processes settle into stationarity — and finally pass through the filters real systems are made of. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u1">
+            <span class="rm-num">01</span><h3>Probability Theory</h3><p>Events, Bayes &amp; entropy — the rules of reasoning under uncertainty.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u2">
+            <span class="rm-num">02</span><h3>Random Variables</h3><p>PMFs, PDFs and the famous six distributions that model every channel.</p>
+            <span class="rm-meta">8 hrs · 18 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/18</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u3">
+            <span class="rm-num">03</span><h3>Random Vectors</h3><p>Joint laws, correlation, sums and the Central Limit Theorem.</p>
+            <span class="rm-meta">8 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u4">
+            <span class="rm-num">04</span><h3>Random Processes</h3><p>Randomness evolving in time: ensembles, sample paths, correlation.</p>
+            <span class="rm-meta">10 hrs · 16 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/16</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>Stationarity &amp; Correlation</h3><p>PSD, Wiener–Khinchin, ergodicity and probability of error.</p>
+            <span class="rm-meta">9 hrs · 20 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/20</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>Linear Systems with Random Inputs</h3><p>Filters fed by noise: convolution, output PSD, thermal &amp; shot noise.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky unit nav + search -->
+    <div class="ptsp-sticky" role="navigation" aria-label="PTSP units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Probability</a>
+          <a href="#u2" data-spy="2">U2 Variables</a>
+          <a href="#u3" data-spy="3">U3 Vectors</a>
+          <a href="#u4" data-spy="4">U4 Processes</a>
+          <a href="#u5" data-spy="5">U5 Stationarity</a>
+          <a href="#u6" data-spy="6">U6 Systems</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 96 topics… e.g. entropy, Poisson, ergodicity" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “Bayes”, “Gaussian” or “noise”.</p>
+    </div>
+
+    <!-- ================= UNIT 1 ================= -->
+    <section class="section unit-section" id="u1" style="--unit:#f0a45c" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Probability Theory<br><span class="text-accent">the logic of maybe.</span></h2>
+          <p class="section-lead">Everything starts with a sample space — the set of everything that could happen — and a disciplined way to assign it weights. From there: conditioning (“now that I know this…”), Bayes’ theorem (reversing an inference), independence, and finally Shannon’s great idea that information itself can be measured in bits.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--3">
+          <!-- Venn -->
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · VENN &amp; CONDITIONING</span></div>
+            <h3 class="lab-title">Two events, one overlap</h3>
+            <svg id="vennSvg" viewBox="0 0 340 190" class="venn" role="img" aria-label="Venn diagram of events A and B">
+              <circle id="vennA" cx="118" cy="95" r="72" fill="rgba(240,164,92,0.30)" stroke="#f0a45c" stroke-width="1.6"/>
+              <circle id="vennB" cx="200" cy="95" r="72" fill="rgba(125,211,224,0.28)" stroke="#7dd3e0" stroke-width="1.6"/>
+              <text x="84" y="100" class="venn-label" fill="#f2c089">A</text>
+              <text x="252" y="100" class="venn-label" fill="#a9dce5">B</text>
+              <text id="vennJointLabel" x="159" y="100" class="venn-label venn-label--mid" fill="#f6f1e8">A∩B</text>
+            </svg>
+            <div class="ctl"><label for="vennOverlap">P(A∩B) overlap <output id="vennOverlapVal">0.25</output></label>
+              <input type="range" id="vennOverlap" min="0" max="0.45" step="0.01" value="0.25"></div>
+            <div class="seg-row" role="group" aria-label="Highlight region">
+              <button type="button" class="seg-btn is-on" data-venn="A">A</button>
+              <button type="button" class="seg-btn is-on" data-venn="B">B</button>
+              <button type="button" class="seg-btn is-on" data-venn="AB">A∩B</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">P(A|B)</span><span class="readout-value" id="vennCondB">—</span></div>
+              <div class="readout"><span class="readout-label">P(B|A)</span><span class="readout-value" id="vennCondA">—</span></div>
+              <div class="readout"><span class="readout-label">Independent?</span><span class="readout-value readout-value--sm" id="vennVerdict">—</span></div>
+            </div>
+            <p class="lab-note">P(A)=0.55, P(B)=0.45 fixed. Independence means P(A∩B)=P(A)·P(B)=0.248 — drag the overlap there and watch the verdict flip.</p>
+          </article>
+
+          <!-- Bayes -->
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BAYES’ THEOREM</span></div>
+            <h3 class="lab-title">The false-positive paradox</h3>
+            <div class="ctl"><label for="bayesPrior">Prevalence P(D) <output id="bayesPriorVal">1%</output></label>
+              <input type="range" id="bayesPrior" min="0.001" max="0.5" step="0.001" value="0.01"></div>
+            <div class="ctl"><label for="bayesSens">Sensitivity P(+|D) <output id="bayesSensVal">99%</output></label>
+              <input type="range" id="bayesSens" min="0.5" max="0.999" step="0.001" value="0.99"></div>
+            <div class="ctl"><label for="bayesSpec">Specificity P(−|no D) <output id="bayesSpecVal">95%</output></label>
+              <input type="range" id="bayesSpec" min="0.5" max="0.999" step="0.001" value="0.95"></div>
+            <div class="bayes-hero">
+              <span class="bayes-hero-label">P(disease | positive test)</span>
+              <span class="bayes-hero-value" id="bayesPost">—</span>
+            </div>
+            <div class="freq-grid" aria-live="polite">
+              <div><span class="freq-num" id="bayesTP">—</span><span class="freq-label">true +</span></div>
+              <div><span class="freq-num is-bad" id="bayesFP">—</span><span class="freq-label">false +</span></div>
+              <div><span class="freq-num" id="bayesFN">—</span><span class="freq-label">missed</span></div>
+              <div><span class="freq-num" id="bayesTN">—</span><span class="freq-label">true −</span></div>
+            </div>
+            <p class="lab-note" id="bayesVerdict">Per 10,000 people tested. A “99% accurate” test can still be wrong most of the time when the condition is rare — that is Bayes, and it is also how a receiver decides what was <em>sent</em> given what it <em>heard</em>.</p>
+          </article>
+
+          <!-- Entropy -->
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ENTROPY &amp; CHANNEL CAPACITY</span></div>
+            <h3 class="lab-title">How much does a coin know?</h3>
+            <canvas id="entCv" class="cv cv--sm" aria-label="Entropy of a biased coin versus its probability, and binary symmetric channel capacity"></canvas>
+            <div class="ctl"><label for="entP">Crossover p <output id="entPVal">0.10</output></label>
+              <input type="range" id="entP" min="0" max="0.5" step="0.01" value="0.10"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">H(p) bits</span><span class="readout-value" id="entH">—</span></div>
+              <div class="readout"><span class="readout-label">Capacity 1−H(p)</span><span class="readout-value" id="entCap">—</span></div>
+            </div>
+            <p class="lab-note">A binary symmetric channel flips bits with probability p. Shannon: capacity <strong class="text-soft">C = 1 − H(p)</strong> bits/use. At p=0.5 the output is pure noise — capacity zero, however fast you shout.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">P(A|B) = P(A∩B) / P(B)</span>
+          <span class="formula-chip">P(A) = Σᵢ P(A|Bᵢ)·P(Bᵢ)</span>
+          <span class="formula-chip">P(Bᵢ|A) = P(A|Bᵢ)P(Bᵢ) / P(A)</span>
+          <span class="formula-chip">H(X) = −Σ p(x)·log₂p(x)</span>
+          <span class="formula-chip">I(X;Y) = H(X) − H(X|Y)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — Bayes in the channel:</strong> a decoder computes P(sent&nbsp;bit&nbsp;|&nbsp;received&nbsp;symbol) for every candidate codeword and picks the most probable. That posterior is Bayes’ theorem doing real work, and it is why capacity-achieving codes are really optimal Bayesian guesses.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- ================= UNIT 2 ================= -->
+    <section class="section unit-section" id="u2" style="--unit:#7dd3e0" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Random Variables<br><span class="text-accent">turning chance into a curve.</span></h2>
+          <p class="section-lead">A random variable is just a number attached to each outcome of an experiment. Describe it with a PMF (discrete) or PDF (continuous), summarise it with moments, recognise its shape among six famous distributions — then bend it with transformations and put it to work sizing real telecom queues.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · DISTRIBUTION PLAYGROUND</span>
+              <div class="seg-row seg-row--inline" role="group" aria-label="PDF or CDF">
+                <button type="button" class="seg-btn is-on" data-distmode="pdf">PDF/PMF</button>
+                <button type="button" class="seg-btn" data-distmode="cdf">CDF</button>
+              </div>
+            </div>
+            <div class="dist-tabs" role="tablist" aria-label="Choose a distribution">
+              <button type="button" class="seg-btn is-on" data-dist="gaussian">Gaussian</button>
+              <button type="button" class="seg-btn" data-dist="binomial">Binomial</button>
+              <button type="button" class="seg-btn" data-dist="poisson">Poisson</button>
+              <button type="button" class="seg-btn" data-dist="uniform">Uniform</button>
+              <button type="button" class="seg-btn" data-dist="exponential">Exponential</button>
+              <button type="button" class="seg-btn" data-dist="rayleigh">Rayleigh</button>
+            </div>
+            <canvas id="distCv" class="cv cv--med" aria-label="Probability density or cumulative distribution of the selected distribution"></canvas>
+            <div id="distParams"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Mean μ</span><span class="readout-value" id="distMean">—</span></div>
+              <div class="readout"><span class="readout-label">Variance σ²</span><span class="readout-value" id="distVar">—</span></div>
+              <div class="readout"><span class="readout-label">Peak / mode</span><span class="readout-value" id="distModeVal">—</span></div>
+              <div class="readout"><span class="readout-label">Empirical mean</span><span class="readout-value" id="distEmp">—</span></div>
+            </div>
+            <p class="lab-note" id="distFormula">—</p>
+            <button type="button" class="btn btn--primary btn--sm" id="sampleBtn">Draw 2,000 samples &amp; overlay histogram</button>
+          </article>
+
+          <div class="lab-stack">
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">LAB · TRANSFORMATIONS</span></div>
+              <h3 class="lab-title">Bend X, watch the density bunch up</h3>
+              <canvas id="transCv" class="cv cv--sm" aria-label="Sample points of X mapped through a nonlinear function Y equals g of X"></canvas>
+              <div class="seg-row" role="group" aria-label="Transformation">
+                <button type="button" class="seg-btn is-on" data-trans="id">Y = X</button>
+                <button type="button" class="seg-btn" data-trans="square">Y = X²</button>
+                <button type="button" class="seg-btn" data-trans="abs">Y = |X|</button>
+                <button type="button" class="seg-btn" data-trans="exp">Y = e<sup>X/2</sup></button>
+                <button type="button" class="seg-btn" data-trans="cube">Y = X³</button>
+              </div>
+              <p class="lab-note" id="transNote">Each dot is one sample: horizontally its X, vertically its Y. Where g is flat, samples pile up — that pile-up <em>is</em> the Jacobian factor 1/|g′(x)| reshaping the density.</p>
+            </article>
+
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">LAB · TELECOM QUEUES</span></div>
+              <h3 class="lab-title">Poisson arrivals, M/M/1 queue</h3>
+              <canvas id="qCv" class="cv cv--xs" aria-label="Poisson arrival instants generated from an exponential inter-arrival time"></canvas>
+              <div class="ctl"><label for="qLam">Arrival rate λ <output id="qLamVal">6 /s</output></label>
+                <input type="range" id="qLam" min="1" max="18" step="0.5" value="6"></div>
+              <div class="ctl"><label for="qMu">Service rate μ <output id="qMuVal">8 /s</output></label>
+                <input type="range" id="qMu" min="2" max="24" step="0.5" value="8"></div>
+              <div class="meter"><span>Utilisation ρ = λ/μ</span><span class="meter-track"><span id="qRhoBar" class="meter-fill"></span></span><strong id="qRho">—</strong></div>
+              <div class="readout-grid">
+                <div class="readout"><span class="readout-label">Mean in system L</span><span class="readout-value" id="qL">—</span></div>
+                <div class="readout"><span class="readout-label">Mean wait W</span><span class="readout-value" id="qW">—</span></div>
+              </div>
+              <p class="lab-note" id="qStatus">Calls arrive as a Poisson process (exponential gaps, memoryless). Push λ past μ and the queue explodes — sizing buffers and servers is exactly this arithmetic.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">F(x) = P(X ≤ x)</span>
+          <span class="formula-chip">E[g(X)] = Σ g(x)p(x) &nbsp;or&nbsp; ∫ g(x)f(x)dx</span>
+          <span class="formula-chip">φ(t) = E[e<sup>jtX</sup>]</span>
+          <span class="formula-chip">f<sub>Y</sub>(y) = f<sub>X</sub>(x)·|dx/dy|</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — designing telecom queues:</strong> packet arrivals in a short window are Binomial (n slots, probability p each); as slots shrink the count becomes Poisson with rate λ. λ vs service rate μ decides buffer sizes, delay budgets and dropped-call probability.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- ================= UNIT 3 ================= -->
+    <section class="section unit-section" id="u3" style="--unit:#b49ae0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Random Vectors<br><span class="text-accent">variables, together.</span></h2>
+          <p class="section-lead">Real signals have several components at once — an I and a Q, two antennas, a vector of sensor readings. Joint distributions describe them together; marginals and conditionals zoom in and out; sums of many components mysteriously become Gaussian. That miracle — the Central Limit Theorem — is why noise in your receiver looks Gaussian.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · JOINT GAUSSIAN &amp; CORRELATION</span></div>
+            <h3 class="lab-title">The shape of “together”</h3>
+            <canvas id="jointCv" class="cv cv--med" aria-label="Scatter plot of jointly Gaussian samples with adjustable correlation"></canvas>
+            <div class="ctl"><label for="corrSlider">Correlation ρ <output id="corrVal">0.60</output></label>
+              <input type="range" id="corrSlider" min="-0.95" max="0.95" step="0.05" value="0.60"></div>
+            <div class="seg-row">
+              <button type="button" class="seg-btn" id="indepBtn">Set ρ = 0 (independent)</button>
+              <button type="button" class="seg-btn" id="regenJoint">↻ Resample 900 points</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Empirical corr</span><span class="readout-value" id="jointCorr">—</span></div>
+              <div class="readout"><span class="readout-label">Covariance</span><span class="readout-value" id="jointCov">—</span></div>
+            </div>
+            <p class="lab-note">Y = ρX + √(1−ρ²)·Z. The ellipse is the 1-σ contour of the joint PDF; the histograms on the edges are the marginals. At ρ=0 the joint density factorises: f(x,y)=f(x)f(y) — independence.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · CENTRAL LIMIT THEOREM</span></div>
+            <h3 class="lab-title">Add many, become Gaussian</h3>
+            <canvas id="cltCv" class="cv cv--med" aria-label="Histogram of sample means converging to a Gaussian curve as sample size grows"></canvas>
+            <div class="ctl"><label for="cltDist">Base distribution</label>
+              <select id="cltDist" class="sel">
+                <option value="uniform">Uniform (−1, 1) — flat!</option>
+                <option value="exp">Exponential — skewed!</option>
+                <option value="bern">Bernoulli ±1 — two spikes!</option>
+              </select></div>
+            <div class="ctl"><label for="cltN">Averaged n = <output id="cltNVal">1</output> samples</label>
+              <input type="range" id="cltN" min="1" max="30" step="1" value="1"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Mean of mean</span><span class="readout-value" id="cltMean">—</span></div>
+              <div class="readout"><span class="readout-label">Var of mean</span><span class="readout-value" id="cltVar">—</span></div>
+            </div>
+            <p class="lab-note" id="cltNote">n=1: the raw distribution, whatever its shape. Raise n and the histogram melts into the Gaussian bell (amber), with variance shrinking as σ²/n. Proof not expected — <em>seeing</em> it is better.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">f<sub>X|Y</sub>(x|y) = f(x,y) / f<sub>Y</sub>(y)</span>
+          <span class="formula-chip">E[X<sup>m</sup>Y<sup>n</sup>] joint moments</span>
+          <span class="formula-chip">f<sub>Z</sub>(z) = ∫ f<sub>X</sub>(x)f<sub>Y</sub>(z−x)dx</span>
+          <span class="formula-chip">Z = g(X,Y) → Jacobian |J|</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — optimum filters:</strong> the Wiener filter needs only means and covariances of signal and noise vectors — E[XYᵀ] style joint moments from this unit. It computes the best linear estimate, the workhorse behind adaptive antennas and echo cancellers.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- ================= UNIT 4 ================= -->
+    <section class="section unit-section" id="u4" style="--unit:#7de0a3" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Random Processes<br><span class="text-accent">a variable, evolving.</span></h2>
+          <p class="section-lead">Let the random variable depend on time and you get a random process: an ensemble of sample paths, one per outcome ω, with statistics that may themselves change over time. Mean μ(t), autocorrelation R(t₁,t₂), cross-correlation between processes — the full vocabulary for “structured randomness”.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · THE ENSEMBLE</span>
+              <button type="button" class="seg-btn seg-btn--mini" id="procPlay">❚❚ Pause</button></div>
+            <h3 class="lab-title">One process, many possible worlds</h3>
+            <canvas id="procCv" class="cv cv--med" aria-label="Animated ensemble of sample paths of a random process"></canvas>
+            <div class="ctl"><label for="procType">Process</label>
+              <select id="procType" class="sel">
+                <option value="phase">Random-phase sinusoid — A·cos(ωt + φ)</option>
+                <option value="ar">Filtered noise (AR) — wiggly &amp; forgetful</option>
+                <option value="walk">Random walk — wanders forever</option>
+              </select></div>
+            <div class="seg-row"><button type="button" class="seg-btn" id="procHighlight">Highlight one path</button></div>
+            <p class="lab-note" id="procDesc">Each curve is one sample path X(t, ωᵢ). The ensemble (all ω) defines the statistics; a single path is all an engineer ever records. How the two relate is Unit 5’s question.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · AUTO- &amp; CROSS-CORRELATION</span></div>
+            <h3 class="lab-title">How much does it remember itself?</h3>
+            <canvas id="autoCv" class="cv cv--sm" aria-label="Empirical autocorrelation of an AR process versus the theoretical curve"></canvas>
+            <div class="ctl"><label for="autoLag">Lag τ <output id="autoLagVal">0</output></label>
+              <input type="range" id="autoLag" min="0" max="40" step="1" value="0"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">R(τ)/R(0) empirical</span><span class="readout-value" id="autoR">—</span></div>
+              <div class="readout"><span class="readout-label">Theory a<sup>τ</sup>, a=0.82</span><span class="readout-value" id="autoTheory">—</span></div>
+            </div>
+            <canvas id="crossCv" class="cv cv--xs" aria-label="Cross-correlation between two processes peaking at the delay between them"></canvas>
+            <div class="ctl"><label for="crossDelay">Y delayed by <output id="crossDelayVal">3</output> samples</label>
+              <input type="range" id="crossDelay" min="0" max="12" step="1" value="3"></div>
+            <p class="lab-note">R<sub>XX</sub>(τ) compares a path with its own past. R<sub>XY</sub>(τ) peaks exactly where Y echoes X — correlation is how radar finds an echo in noise.</p>
+          </article>
+        </div>
+
+        <article class="lab-card reveal sf-card">
+          <div class="lab-top"><span class="lab-pill">LAB · SHANNON–FANO CODING EFFICIENCY</span>
+            <button type="button" class="seg-btn seg-btn--mini" id="sfReset">Reset probabilities</button></div>
+          <h3 class="lab-title">Short codes for likely symbols</h3>
+          <p class="lab-note lab-note--top">Shannon–Fano splits symbols (sorted by probability) into two halves of near-equal total probability and recurses — 0 for the top half, 1 for the bottom. Drag the probabilities; efficiency η = H / L̄ compares the achieved average length to the entropy limit.</p>
+          <div class="sf-layout">
+            <table class="sf-table" aria-label="Shannon-Fano code for five symbols">
+              <thead><tr><th>Symbol</th><th>Probability</th><th>Code</th><th>Length</th></tr></thead>
+              <tbody id="sfTable"></tbody>
+            </table>
+            <div class="sf-side">
+              <div id="sfInputs"></div>
+              <div class="readout-grid">
+                <div class="readout"><span class="readout-label">Entropy H bits</span><span class="readout-value" id="sfH">—</span></div>
+                <div class="readout"><span class="readout-label">Avg length L̄</span><span class="readout-value" id="sfL">—</span></div>
+                <div class="readout"><span class="readout-label">Efficiency H/L̄</span><span class="readout-value" id="sfEff">—</span></div>
+              </div>
+              <div class="meter"><span>η</span><span class="meter-track"><span id="sfEffBar" class="meter-fill"></span></span></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">μ<sub>X</sub>(t) = E[X(t)]</span>
+          <span class="formula-chip">R<sub>XX</sub>(t₁,t₂) = E[X(t₁)X(t₂)]</span>
+          <span class="formula-chip">C<sub>XX</sub> = R<sub>XX</sub> − μ(t₁)μ(t₂)</span>
+          <span class="formula-chip">R<sub>XY</sub>(τ) = E[X(t)Y(t+τ)]</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — coding efficiency:</strong> entropy H is the theoretical floor for average code length. Shannon–Fano (above) gets close — efficiency η = H/L̄ near 1 means almost every bit carries meaning and compression is near-perfect.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- ================= UNIT 5 ================= -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Stationarity &amp; Correlation Theory<br><span class="text-accent">when statistics stop changing.</span></h2>
+          <p class="section-lead">A wide-sense stationary process has constant mean and an autocorrelation that depends only on lag — so its whole second-order story collapses into one curve R(τ), whose Fourier transform is the power spectral density. Add ergodicity (one long recording tells the whole ensemble story) and you have the toolkit of every communications engineer.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · WIENER–KHINCHIN PAIR</span></div>
+            <h3 class="lab-title">R(τ) ⟷ S(f): two views of one process</h3>
+            <canvas id="wkCv" class="cv cv--med" aria-label="Autocorrelation function and its Fourier transform, the power spectral density"></canvas>
+            <div class="ctl"><label for="wkA">Decay a <output id="wkAVal">0.80</output></label>
+              <input type="range" id="wkA" min="0.15" max="2.5" step="0.05" value="0.8"></div>
+            <div class="ctl"><label for="wkF0">Carrier f₀ <output id="wkF0Val">0.35</output></label>
+              <input type="range" id="wkF0" min="0" max="1.2" step="0.05" value="0.35"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Power R(0)=∫S df</span><span class="readout-value" id="wkPow">1.00</span></div>
+              <div class="readout"><span class="readout-label">Half-power bandwidth</span><span class="readout-value" id="wkBw">—</span></div>
+            </div>
+            <p class="lab-note">R(τ)=e<sup>−a|τ|</sup>·cos(2πf₀τ) (left). Its transform S(f) is computed live by numerical integration (right). Raise f₀ and the spectrum splits into two humps at ±f₀ — a bandpass process is born. Wiener–Khinchin guarantees this pair always matches.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ERGODICITY</span>
+              <button type="button" class="seg-btn seg-btn--mini" id="ergPlay">▶ Play time-average</button></div>
+            <h3 class="lab-title">One path, long enough, tells all</h3>
+            <canvas id="ergCv" class="cv cv--med" aria-label="Ensemble of processes and the time average of a single path converging to the ensemble mean"></canvas>
+            <div class="ctl"><label for="ergT">Averaged up to T = <output id="ergTVal">400</output> samples</label>
+              <input type="range" id="ergT" min="20" max="2000" step="10" value="400"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Ensemble mean</span><span class="readout-value" id="ergEns">0.50</span></div>
+              <div class="readout"><span class="readout-label">Time average ⟨X⟩<sub>T</sub></span><span class="readout-value" id="ergTime">—</span></div>
+            </div>
+            <p class="lab-note">The highlighted path has true mean 0.5. Its running time-average (amber, bottom) converges to the ensemble mean as T grows — that convergence <em>is</em> mean ergodicity, and it is why one recording in a lab is enough.</p>
+          </article>
+        </div>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · NOISE REMOVAL BY CORRELATION</span></div>
+            <h3 class="lab-title">Averaging is correlation with itself</h3>
+            <canvas id="denCv" class="cv cv--sm" aria-label="Signal buried in noise and the cleaned signal after moving-average correlation"></canvas>
+            <div class="ctl"><label for="denM">Averaging window M = <output id="denMVal">9</output></label>
+              <input type="range" id="denM" min="1" max="41" step="2" value="9"></div>
+            <p class="lab-note">Signal (cyan) + white noise (faint). A moving average — correlation against a rectangular window — suppresses uncorrelated noise by ≈√M while the slow signal survives. That is correlation-based denoising in its simplest form.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · PROBABILITY OF ERROR</span></div>
+            <h3 class="lab-title">BPSK bit-error probability</h3>
+            <canvas id="peCv" class="cv cv--sm" aria-label="Bit error probability versus Eb over N0 on a logarithmic scale"></canvas>
+            <div class="ctl"><label for="peDb">E<sub>b</sub>/N<sub>0</sub> <output id="peDbVal">6 dB</output></label>
+              <input type="range" id="peDb" min="-2" max="14" step="0.5" value="6"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">P<sub>e</sub> = Q(√(2E<sub>b</sub>/N<sub>0</sub>))</span><span class="readout-value" id="peVal">—</span></div>
+            </div>
+            <p class="lab-note">Gaussian noise decides errors: a “1” is misread when noise drags it across zero. Every dB of E<sub>b</sub>/N<sub>0</sub> buys roughly an order of magnitude of reliability — the steepest bargain in engineering.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">SSS: all joint PDFs shift-invariant</span>
+          <span class="formula-chip">WSS: R(t₁,t₂) = R(τ), τ=t₂−t₁</span>
+          <span class="formula-chip">S(f) = ∫ R(τ)e<sup>−j2πfτ</sup>dτ</span>
+          <span class="formula-chip">P = R(0) = ∫ S(f)df</span>
+          <span class="formula-chip">⟨X⟩<sub>T</sub> = (1/T)∫₀ᵀ X(t)dt</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Applications:</strong> correlating a received signal against delayed copies (radar, GPS, channel estimation) finds echoes buried far below the noise floor; the same Gaussian tail math gives P<sub>e</sub> above — the number every link budget is judged by.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- ================= UNIT 6 ================= -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Linear Systems with Random Inputs<br><span class="text-accent">filters meet noise.</span></h2>
+          <p class="section-lead">Feed a random process into an LTI filter and the output is still a random process — but now fully described by passing its mean through h, its autocorrelation through h⋆h, and its spectrum through |H(f)|². This is where PTSP meets the circuit bench: RC filters, bandpass channels, thermal hiss and shot noise.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · LTI SYSTEM SIMULATOR</span>
+              <button type="button" class="seg-btn seg-btn--mini" id="ltiPlay">❚❚ Pause</button></div>
+            <h3 class="lab-title">White noise in, shaped noise out</h3>
+            <canvas id="ltiCv" class="cv cv--med" aria-label="White noise input and filtered output of a linear time-invariant system"></canvas>
+            <div class="ctl"><label for="ltiFilter">Filter</label>
+              <select id="ltiFilter" class="sel">
+                <option value="ma">Moving average (FIR)</option>
+                <option value="rc">RC low-pass (exponential)</option>
+                <option value="res">Resonant / bandpass</option>
+              </select></div>
+            <div class="ctl"><label for="ltiParam"><span id="ltiParamLabel">Window length M</span> = <output id="ltiParamVal">25</output></label>
+              <input type="range" id="ltiParam" min="3" max="80" step="1" value="25"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Mean in</span><span class="readout-value" id="ltiMeanIn">—</span></div>
+              <div class="readout"><span class="readout-label">Mean out</span><span class="readout-value" id="ltiMeanOut">—</span></div>
+              <div class="readout"><span class="readout-label">Mean-square out</span><span class="readout-value" id="ltiMsOut">—</span></div>
+              <div class="readout"><span class="readout-label">Out R(1)/R(0)</span><span class="readout-value" id="ltiR1">—</span></div>
+            </div>
+            <p class="lab-note">Output is the true convolution y(t)=∫x(τ)h(t−τ)dτ computed sample-by-sample (kernel drawn top-right). Filtering can only remove power: mean-square out ≤ in. The output remembers its past exactly as long as h does.</p>
+          </article>
+
+          <div class="lab-stack">
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">OUTPUT PSD = |H(f)|²·S<sub>XX</sub>(f)</span></div>
+              <canvas id="ltiPsdCv" class="cv cv--sm" aria-label="Power spectral density of the filter output"></canvas>
+              <p class="lab-note" id="ltiPsdNote">Input is white: S<sub>XX</sub> flat. So the output spectrum <em>is</em> |H(f)|² — the filter’s fingerprint. Area under this curve equals the output mean-square power.</p>
+            </article>
+
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">LAB · THERMAL &amp; SHOT NOISE</span></div>
+              <h3 class="lab-title">The noise floor of the universe</h3>
+              <canvas id="noiseCv" class="cv cv--xs" aria-label="Flat thermal and shot noise power spectral densities"></canvas>
+              <div class="ctl"><label for="nT">Temperature T <output id="nTVal">300 K</output></label>
+                <input type="range" id="nT" min="77" max="400" step="1" value="300"></div>
+              <div class="ctl"><label for="nB">Bandwidth B <output id="nBVal">1.0 MHz</output></label>
+                <input type="range" id="nB" min="0.1" max="100" step="0.1" value="1"></div>
+              <div class="ctl"><label for="nI">Diode current I (shot) <output id="nIVal">1.0 mA</output></label>
+                <input type="range" id="nI" min="0" max="10" step="0.1" value="1"></div>
+              <div class="ctl"><label for="nPsig">Signal power <output id="nPsigVal">1.0 µW</output></label>
+                <input type="range" id="nPsig" min="0.01" max="100" step="0.01" value="1"></div>
+              <div class="readout-grid readout-grid--4">
+                <div class="readout"><span class="readout-label">Thermal kTB</span><span class="readout-value readout-value--sm" id="nThermP">—</span></div>
+                <div class="readout"><span class="readout-label">Shot PSD 2qI</span><span class="readout-value readout-value--sm" id="nShot">—</span></div>
+                <div class="readout"><span class="readout-label">SNR</span><span class="readout-value" id="nSnr">—</span></div>
+                <div class="readout"><span class="readout-label">Shannon C</span><span class="readout-value readout-value--sm" id="nCap">—</span></div>
+              </div>
+              <p class="lab-note">Thermal (Johnson–Nyquist) noise: PSD = kT ≈ −174 dBm/Hz at 300 K — flat, white, unavoidable. Shot noise: S=2qI from discrete electrons. Capacity C = B·log₂(1+SNR) ties Unit 1’s entropy to this physical floor.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">y(t) = ∫ x(τ)h(t−τ)dτ</span>
+          <span class="formula-chip">μ<sub>Y</sub> = μ<sub>X</sub>·H(0)</span>
+          <span class="formula-chip">R<sub>YY</sub> = R<sub>XX</sub> ⋆ (h ⋆ h̃)</span>
+          <span class="formula-chip">S<sub>YY</sub>(f) = |H(f)|²·S<sub>XX</sub>(f)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Reading the spectrum:</strong> band-limited noise lives inside ±B; bandpass noise huddles near ±f<sub>c</sub> and its envelope is Rayleigh (Unit 2 returns!); narrowband noise (B ≪ f<sub>c</sub>) has a slowly wandering envelope and phase — the fading your phone fights every second.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY / QUIZ ================= -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Events get numbers → numbers get distributions → distributions come in vectors → vectors evolve in time → time-series settle into stationarity → stationary noise flows through real filters. By Unit 6 you can predict the spectrum at a receiver output from the spectrum at its input — full circle, from a coin toss to a working radio.</p>
+          <p class="journey-sign">Probability is not about being unsure. It is about being <em>precisely</em> unsure.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">PTSP · Probability Theory &amp; Stochastic Processes<a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="ptsp.js"></script>
+  <script src="ptsp-labs.js"></script>
+</body>
+</html>

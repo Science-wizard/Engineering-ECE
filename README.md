@@ -26,10 +26,11 @@ That is why even a “small” project like this matters. A small project can be
 
 ## What you'll find
 
-The site has two parts:
+The site has three parts:
 
 - **The Engineering story** &mdash; a reflection on how curiosity becomes creation, and why engineering is such a beautiful hobby and discipline.
 - **Explore ECE** &mdash; a dedicated page on **Electronics & Communication Engineering**, the field that acts like the nervous system of modern civilization.
+- **PTSP — Probability Theory &amp; Stochastic Processes** — an interactive course page covering all six units (probability, random variables, random vectors, random processes, stationarity &amp; correlation theory, and linear systems with random inputs): 96 syllabus topics with live labs — Bayes' theorem, entropy &amp; channel capacity, distribution playgrounds, the Central Limit Theorem, Shannon–Fano coding, Wiener–Khinchin, ergodicity, probability of error, an LTI-system simulator, and thermal/shot-noise calculations. Includes topic search and a persistent mastery checklist.
 
 ### The beauty of ECE
 
@@ -66,8 +67,12 @@ Then open http://127.0.0.1:8765/
 docs/
   index.html   # The main Engineering tribute
   ece.html     # The ECE deep-dive page
+  ptsp.html    # PTSP interactive course (6 units, 96 topics, labs)
   styles.css   # Shared styles
-  app.js       # Small interactions
+  ptsp.css     # PTSP page styles (on top of styles.css)
+  app.js       # Small interactions (shared)
+  ptsp.js      # PTSP topic explorer, progress, search, quiz
+  ptsp-labs.js # PTSP interactive labs & simulators
 ```
 
 ---
