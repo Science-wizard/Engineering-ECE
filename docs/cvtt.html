@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complex Variable Transformation Techniques — why complex numbers are essential in Electronics & Communication Engineering, then interactive chapters on complex differentiation, complex integration, conformal mapping, Laplace & inverse Laplace transforms, and Z & inverse Z transforms.">
+  <title>CVTT — Complex Variables &amp; Transformation Techniques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="cvtt.css">
+</head>
+<body class="page-cvtt">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <a href="ptsp.html">PTSP</a>
+      <a class="nav-link-cvtt" href="#top">CVTT</a>
+      <a href="#why">Why Complex?</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <a href="ptsp.html">PTSP — Probability &amp; Stochastic Processes</a>
+    <a class="mobile-nav-cvtt" href="#top">CVTT — Complex Variables &amp; Transforms</a>
+    <a href="#why">Why complex numbers in ECE?</a>
+    <a href="#c1">Ch 1 · Complex Differentiation</a>
+    <a href="#c2">Ch 2 · Complex Integration</a>
+    <a href="#c3">Ch 3 · Conformal Mapping</a>
+    <a href="#c4">Ch 4 · Laplace Transform</a>
+    <a href="#c5">Ch 5 · Inverse Laplace</a>
+    <a href="#c6">Ch 6 · Z &amp; Inverse Z</a>
+  </nav>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="ptsp-hero" aria-label="CVTT introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Mathematics</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">The complex plane,</span>
+          <span class="hero-title-line hero-title-line--accent">engineering’s secret lens.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Complex Variable Transformation Techniques</strong> is the mathematics that turns
+          oscillating, shifting, filtering signals into algebra you can solve. First we answer
+          <em>why complex numbers at all</em> — then differentiation, integration, conformal maps,
+          Laplace and Z transforms, each with a lab you can drive.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#why"><span>Start with “Why?”</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the chapters &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">1</span><span class="stat-label">big “why”</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">chapters</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">61</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#b49ae0">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · e<sup>jθ</sup> ROTATES, cos &amp; sin FOLLOW</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>drag inside</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Unit circle with a rotating complex phasor whose cosine and sine projections trace waves"></canvas>
+          <p class="lab-note">One rotating arrow, two waves. That single picture — <strong class="text-soft">e<sup>jωt</sup> = cos ωt + j·sin ωt</strong> — is why complex numbers run AC circuits, modulation and channels. Drag to grab the phasor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The chapters</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">First the “why”.<br><span class="text-accent">Then the machinery.</span></h2>
+          <p class="section-lead">A prologue on why ECE cannot live on real numbers alone — then six chapters. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <a class="why-banner reveal" href="#why">
+          <span class="why-banner-tag">PROLOGUE · READ FIRST</span>
+          <span class="why-banner-title">Why do we need complex numbers — and this mathematics — in Electronics &amp; Communication Engineering?</span>
+          <span class="why-banner-sub">Oscillation is rotation. Modulation is geometry. Stability is a location on a map. Six reasons, two live labs, one worked resonance — <em>then</em> the chapters begin. →</span>
+        </a>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#c1">
+            <span class="rm-num">01</span><h3>Complex Differentiation</h3><p>Analytic functions, Cauchy–Riemann equations, and derivatives that rotate + stretch.</p>
+            <span class="rm-meta">10 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/10</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#c2">
+            <span class="rm-num">02</span><h3>Complex Integration</h3><p>Contours, Cauchy’s theorems, residues — evaluating integrals by what’s inside.</p>
+            <span class="rm-meta">11 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/11</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#c3">
+            <span class="rm-num">03</span><h3>Conformal Mapping</h3><p>Angle-preserving maps that bend grids — and draw the Smith chart.</p>
+            <span class="rm-meta">9 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/9</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#c4">
+            <span class="rm-num">04</span><h3>Laplace Transform</h3><p>Differential equations become algebra; poles decide stability.</p>
+            <span class="rm-meta">11 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/11</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#c5">
+            <span class="rm-num">05</span><h3>Inverse Laplace Transform</h3><p>Partial fractions &amp; Bromwich: back from S(s) to x(t), with initial/final values.</p>
+            <span class="rm-meta">9 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/9</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#c6">
+            <span class="rm-num">06</span><h3>Z &amp; Inverse Z Transform</h3><p>The discrete-time twin: sequences, ROC rings, digital filters.</p>
+            <span class="rm-meta">11 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/11</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky nav + search -->
+    <div class="ptsp-sticky" role="navigation" aria-label="CVTT chapters and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#why" data-spy="why">Why?</a>
+          <a href="#c1" data-spy="1">Ch1 Differentiation</a>
+          <a href="#c2" data-spy="2">Ch2 Integration</a>
+          <a href="#c3" data-spy="3">Ch3 Conformal</a>
+          <a href="#c4" data-spy="4">Ch4 Laplace</a>
+          <a href="#c5" data-spy="5">Ch5 Inv. Laplace</a>
+          <a href="#c6" data-spy="6">Ch6 Z-Transform</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 61 topics… e.g. residue, ROC, partial fractions" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “Cauchy”, “pole” or “Smith”.</p>
+    </div>
+
+    <!-- ================= PROLOGUE: WHY ================= -->
+    <section class="section unit-section why-section" id="why" style="--unit:#b49ae0" aria-labelledby="why-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Prologue · read this first</span></p>
+          <h2 class="section-title" id="why-heading">Why complex numbers?<br><span class="text-accent">Why this mathematics in ECE?</span></h2>
+          <p class="section-lead">
+            Real numbers describe a voltage at an instant. But almost everything an ECE engineer touches —
+            AC power, radio carriers, modulation, filters, channels — is about <em>oscillation, phase and change over time</em>.
+            A single real number cannot say “how big” <em>and</em> “at what phase” at once. A complex number can:
+            <strong class="text-soft">magnitude + angle</strong>. That one idea quietly solves problem after problem in communication engineering.
+          </p>
+        </header>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <span class="why-card-num">01</span>
+            <h3>AC is rotation, not just a value</h3>
+            <p>A sinusoid cos(ωt) is the <em>projection</em> of a rotating arrow e<sup>jωt</sup>. Differentiation of a rotation is just a 90° turn and a scale by ω — so inductor/capacitor behaviour, resonance and power become one-line algebra instead of pages of trig. Impedance <strong>Z = R + j(ωL − 1/ωC)</strong> replaces three separate transient analyses.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card-num">02</span>
+            <h3>Modulation literally lives on the complex plane</h3>
+            <p>Every symbol you send is a point in the I/Q (in-phase/quadrature) plane: QPSK’s four points, 16-QAM’s grid, a fading channel multiplying your signal by a complex gain <strong>α·e<sup>jφ</sup></strong> (attenuation <em>and</em> phase shift). Constellation diagrams, EVM, error vectors — all complex geometry. Passband radio becomes a slow, simple <em>complex baseband</em> signal.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card-num">03</span>
+            <h3>It turns calculus into algebra</h3>
+            <p>Laplace/Z transforms convert differential (or difference) equations into <em>multiplication and division</em>: convolution becomes a product, a delay becomes a phase factor e<sup>−sT</sup>, a derivative becomes “×s”. Circuits, filters and control loops that would take pages of ODE grinding reduce to fractions you can factor — Chapters 4–6 are entirely built on this.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card-num">04</span>
+            <h3>Stability becomes geography</h3>
+            <p>Where are a system’s <strong>poles</strong> on the complex plane? Left half (s-plane) or inside the unit circle (z-plane) → stable; right/outside → it blows up. One glance at a pole map tells you if an amplifier oscillates, a filter rings forever, or a digital control loop diverges — no time-domain simulation needed.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card-num">05</span>
+            <h3>It solves integrals and field problems that resist real methods</h3>
+            <p>Contour integration &amp; residues evaluate stubborn real integrals (∫dx/(1+x²), Fourier-type integrals) by counting poles. Conformal mapping bends simple field solutions into real geometries — electrostatics, fluid flow — and draws the <strong>Smith chart</strong> RF engineers use daily. Real-variable methods simply cannot do these jobs.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card-num">06</span>
+            <h3>The discrete world needs it too</h3>
+            <p>Digital communication is sampled sequences x[n]. The Z-transform is the Laplace idea for sequences: difference equations become algebra, digital filters become pole–zero diagrams, and the DTFT is just <em>evaluating Z on the unit circle</em>. Every DSP chip, software radio and equaliser designs in the z-plane.</p>
+          </article>
+        </div>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · THE PHASOR — WHY OSCILLATION IS COMPLEX</span>
+              <button type="button" class="seg-btn seg-btn--mini" id="phasorPlay">❚❚ Pause</button></div>
+            <h3 class="lab-title">One arrow, two waves</h3>
+            <canvas id="phasorCv" class="cv cv--med" aria-label="Rotating complex phasor with its cosine and sine projections traced over time"></canvas>
+            <div class="ctl"><label for="phasorW">Angular speed ω <output id="phasorWVal">1.6 rad/s</output></label>
+              <input type="range" id="phasorW" min="0.3" max="4" step="0.1" value="1.6"></div>
+            <p class="lab-note">The arrow is e<sup>jωt</sup>. Its horizontal shadow is cos ωt (cyan, bottom trace), vertical shadow sin ωt (pink). Differentiate the arrow: it only <em>rotates faster and stretches</em> — that is why phasor algebra works for AC steady state, and why a modulated carrier is written as a complex envelope times e<sup>jω<sub>c</sub>t</sup>.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · IMPEDANCE &amp; RESONANCE</span></div>
+            <h3 class="lab-title">Z(ω) = R + j(ωL − 1/ωC): one complex curve</h3>
+            <canvas id="rlcCv" class="cv cv--med" aria-label="Magnitude of series RLC impedance versus frequency, peaking at resonance"></canvas>
+            <div class="ctl"><label for="rlcR">Resistance R <output id="rlcRVal">10 Ω</output></label>
+              <input type="range" id="rlcR" min="1" max="60" step="1" value="10"></div>
+            <div class="ctl"><label for="rlcL">Inductance L <output id="rlcLVal">0.50 H</output></label>
+              <input type="range" id="rlcL" min="0.1" max="2" step="0.05" value="0.5"></div>
+            <div class="ctl"><label for="rlcC">Capacitance C <output id="rlcCVal">100 µF</output></label>
+              <input type="range" id="rlcC" min="20" max="500" step="10" value="100"></div>
+            <div class="ctl"><label for="rlcW">Probe ω <output id="rlcWVal">14.1 rad/s</output></label>
+              <input type="range" id="rlcW" min="0" max="3" step="0.01" value="1.15"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Z(ω)</span><span class="readout-value readout-value--sm" id="rlcZ">—</span></div>
+              <div class="readout"><span class="readout-label">|Z|</span><span class="readout-value" id="rlcMag">—</span></div>
+              <div class="readout"><span class="readout-label">Phase ∠Z</span><span class="readout-value" id="rlcPhase">—</span></div>
+              <div class="readout"><span class="readout-label">Resonance ω₀=1/√LC</span><span class="readout-value readout-value--sm" id="rlcRes">—</span></div>
+            </div>
+            <p class="lab-note">At resonance the imaginary parts cancel: Z = R (purely real, phase 0°) — maximum current, unity power factor. Tuned circuits, matching networks and channel filters are all designed by shaping this one complex function.</p>
+          </article>
+        </div>
+
+        <div class="worked-example reveal">
+          <h3 class="worked-title">Worked glimpse — the same problem, two ways</h3>
+          <div class="worked-grid">
+            <div>
+              <p class="worked-head is-real">With real variables only</p>
+              <p>Series RLC transient: write KVL as a second-order ODE <em>L·i″ + R·i′ + i/C = v(t)</em>, guess solutions, untangle sine + exponential mixtures, redo for every new input waveform. Phase shifts hide inside every trig identity.</p>
+            </div>
+            <div>
+              <p class="worked-head is-complex">With complex / Laplace (Chapters 4–5)</p>
+              <p>Transform once: <strong class="text-soft">I(s) = V(s) / (Ls + R + 1/(Cs))</strong>. Read the poles of the fraction → damping and oscillation frequency <em>immediately</em>. Partial fractions → inverse transform → the exact time response. Every LTI circuit and channel does this.</p>
+            </div>
+          </div>
+          <p class="worked-foot">That pattern — <em>transform → algebra → transform back</em> — is the spine of communication engineering: modulation, filtering, channel equalisation and error detection all run on it. Now the machinery, chapter by chapter. ↓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CH 1 DIFFERENTIATION ================= -->
+    <section class="section unit-section" id="c1" style="--unit:#7dd3e0" aria-labelledby="c1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Chapter 1</span></p>
+          <h2 class="section-title" id="c1-heading">Complex Differentiation<br><span class="text-accent">derivatives that rotate &amp; stretch.</span></h2>
+          <p class="section-lead">Differentiating a complex function is far stricter than real differentiation: the limit must agree from every direction at once. Functions that survive this test — <em>analytic</em> functions — obey the Cauchy–Riemann equations, and their derivative at each point is a pure rotation-plus-scaling. That rigidity is exactly what makes Chapters 2–3 possible.</p>
+        </header>
+
+        <article class="lab-card reveal">
+          <div class="lab-top"><span class="lab-pill">LAB · MAP A GRID, READ f′(z) — DRAG THE POINT</span></div>
+          <h3 class="lab-title">f warps the plane; f′(z₀) says how, locally</h3>
+          <canvas id="diffCv" class="cv cv--warp" aria-label="A grid in the z-plane warped by the selected complex function, with a draggable point"></canvas>
+          <div class="seg-row" role="group" aria-label="Function">
+            <button type="button" class="seg-btn is-on" data-dfn="square">f(z) = z²</button>
+            <button type="button" class="seg-btn" data-dfn="exp">f(z) = e<sup>z</sup></button>
+            <button type="button" class="seg-btn" data-dfn="inv">f(z) = 1/z</button>
+            <button type="button" class="seg-btn" data-dfn="cube">f(z) = z³</button>
+          </div>
+          <div class="readout-grid readout-grid--4">
+            <div class="readout"><span class="readout-label">Point z₀</span><span class="readout-value readout-value--sm" id="diffZ">—</span></div>
+            <div class="readout"><span class="readout-label">f(z₀)</span><span class="readout-value readout-value--sm" id="diffFz">—</span></div>
+            <div class="readout"><span class="readout-label">f′(z₀) numeric</span><span class="readout-value readout-value--sm" id="diffDeriv">—</span></div>
+            <div class="readout"><span class="readout-label">Stretch |f′| · rotation arg f′</span><span class="readout-value readout-value--sm" id="diffMag">—</span></div>
+          </div>
+          <div class="readout-grid">
+            <div class="readout"><span class="readout-label">C–R: uₓ vs v_y</span><span class="readout-value readout-value--sm" id="crOne">—</span></div>
+            <div class="readout"><span class="readout-label">C–R: u_y vs −v_x</span><span class="readout-value readout-value--sm" id="crTwo">—</span></div>
+          </div>
+          <p class="lab-note">Drag the dot on the left (z-plane); the right plane shows its image grid. Near the dot, every tiny square maps to a square that is <strong class="text-soft">rotated by arg f′(z₀)</strong> and scaled by <strong class="text-soft">|f′(z₀)|</strong> — squares stay squares (that’s conformality, Chapter 3). The C–R readouts verify u<sub>x</sub>=v<sub>y</sub> and u<sub>y</sub>=−v<sub>x</sub> numerically at the point.</p>
+        </article>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">f′(z) = lim<sub>h→0</sub> [f(z+h)−f(z)]/h</span>
+          <span class="formula-chip">C–R: ∂u/∂x = ∂v/∂y · ∂u/∂y = −∂v/∂x</span>
+          <span class="formula-chip">f′(z) = u<sub>x</sub> + j·v<sub>x</sub></span>
+          <span class="formula-chip">∇²u = 0, ∇²v = 0 (harmonic)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>In ECE:</strong> analytic functions model fields and frequency responses; f′ gives local gain/phase of a channel, and |f′|≠0 is the condition for a map to preserve angles — the foundation under Smith charts and antenna/field solvers.</p>
+        <div class="topic-grid" data-chapter="1"></div>
+      </div>
+    </section>
+
+    <!-- ================= CH 2 INTEGRATION ================= -->
+    <section class="section unit-section" id="c2" style="--unit:#7de0a3" aria-labelledby="c2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Chapter 2</span></p>
+          <h2 class="section-title" id="c2-heading">Complex Integration<br><span class="text-accent">only what’s inside counts.</span></h2>
+          <p class="section-lead">Integrate an analytic function around a closed contour and — miraculously — you get zero, unless a singularity (pole) is trapped inside. Then the answer is 2πj times the sum of residues. This single fact evaluates real integrals, inverts transforms, and diagnoses system behaviour from pole locations.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ∮ dz/(z−a) — POLE IN OR OUT?</span></div>
+            <h3 class="lab-title">The contour integral detector</h3>
+            <canvas id="contourCv" class="cv cv--med" aria-label="Circular contour with a pole that can be moved inside or outside it"></canvas>
+            <div class="ctl"><label for="contourA">Pole position a <output id="contourAVal">0.8</output></label>
+              <input type="range" id="contourA" min="-2.2" max="2.2" step="0.1" value="0.8"></div>
+            <div class="ctl"><label for="contourR">Contour radius R <output id="contourRVal">1.5</output></label>
+              <input type="range" id="contourR" min="0.5" max="2.5" step="0.1" value="1.5"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">∮ dz/(z−a) numeric</span><span class="readout-value readout-value--sm" id="contourRes">—</span></div>
+              <div class="readout"><span class="readout-label">Verdict</span><span class="readout-value readout-value--sm" id="contourVerdict">—</span></div>
+            </div>
+            <p class="lab-note">Slide the red pole across the contour: the integral (computed by brute-force summation over 720 steps) jumps from 2πj to 0 the instant the pole leaves the interior. Cauchy’s integral theorem + residue theorem, live.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · RESIDUE CALCULATOR</span></div>
+            <h3 class="lab-title">Residues by tiny circles</h3>
+            <canvas id="resCv" class="cv cv--sm" aria-label="Poles of the selected function with small circles around each"></canvas>
+            <div class="seg-row" role="group" aria-label="Function for residues">
+              <button type="button" class="seg-btn is-on" data-resfn="quad">1/(z²+1)</button>
+              <button type="button" class="seg-btn" data-resfn="lin">1/[z(z−1)]</button>
+              <button type="button" class="seg-btn" data-resfn="dbl">e<sup>z</sup>/(z−1)²</button>
+            </div>
+            <table class="sf-table" aria-label="Residues at each pole">
+              <thead><tr><th>Pole</th><th>Residue (numeric)</th><th>Residue (exact)</th></tr></thead>
+              <tbody id="resTable"></tbody>
+            </table>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Σ Residues (poles inside |z|=1.8)</span><span class="readout-value readout-value--sm" id="resSum">—</span></div>
+            </div>
+            <p class="lab-note">Each residue is measured by integrating f around a tiny circle of radius 0.12 about the pole and dividing by 2πj — the definition, computed numerically. The double pole of e<sup>z</sup>/(z−1)² gives residue e ≈ 2.718 (the derivative sneaks in).</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">∫<sub>C</sub> f(z)dz, z = x(t)+jy(t)</span>
+          <span class="formula-chip">∮ f(z)dz = 0 (Cauchy, analytic inside)</span>
+          <span class="formula-chip">f(z₀) = (1/2πj)∮ f(z)/(z−z₀)dz</span>
+          <span class="formula-chip">∮ f dz = 2πj·Σ Residues</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>In ECE:</strong> residue calculus inverts Laplace/Z transforms (Chapter 5–6!), evaluates noise-power and error-probability integrals, and turns ∫₋∞^∞ dx/(1+x²) = π into a pole-counting exercise.</p>
+        <div class="topic-grid" data-chapter="2"></div>
+      </div>
+    </section>
+
+    <!-- ================= CH 3 CONFORMAL ================= -->
+    <section class="section unit-section" id="c3" style="--unit:#b49ae0" aria-labelledby="c3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Chapter 3</span></p>
+          <h2 class="section-title" id="c3-heading">Conformal Mapping<br><span class="text-accent">bend the plane, keep the angles.</span></h2>
+          <p class="section-lead">An analytic function with f′(z)≠0 maps tiny squares to tiny squares — rotated and scaled, but never sheared. Angles between curves survive the bending. Engineers exploit this to morph easy geometries into hard ones: fields around electrodes, flow around wings, and the rotating reflection coefficient on a Smith chart.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · WARPED GRIDS &amp; LOCAL ROTATION</span></div>
+            <h3 class="lab-title">Squares stay squares (just turned)</h3>
+            <canvas id="confCv" class="cv cv--warp" aria-label="Grid warped by a conformal map with a small square shown rotated and scaled at a point"></canvas>
+            <div class="seg-row" role="group" aria-label="Map">
+              <button type="button" class="seg-btn is-on" data-cfn="exp">w = e<sup>z</sup> (strip → annulus)</button>
+              <button type="button" class="seg-btn" data-cfn="sqrtish">w = z²</button>
+              <button type="button" class="seg-btn" data-cfn="mobius">w = (z−1)/(z+1)</button>
+            </div>
+            <div class="ctl"><label for="confT">Point angle θ on |z|=1 <output id="confTVal">40°</output></label>
+              <input type="range" id="confT" min="0" max="360" step="2" value="40"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Local rotation arg f′</span><span class="readout-value" id="confRot">—</span></div>
+              <div class="readout"><span class="readout-label">Local scale |f′|</span><span class="readout-value" id="confMag">—</span></div>
+            </div>
+            <p class="lab-note">The small square at z₀ (left) reappears rotated by arg f′(z₀) and scaled by |f′(z₀)| on the right — an exact preview of its infinitesimal neighbourhood. Möbius maps send circles to circles: the same fact that draws Smith-chart constant-resistance circles.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SMITH CHART IN MOTION</span></div>
+            <h3 class="lab-title">A transmission line rotates Γ</h3>
+            <canvas id="smithCv" class="cv cv--med" aria-label="Smith chart unit circle with reflection coefficient rotating as line length changes"></canvas>
+            <div class="ctl"><label for="smithR">Load R/Z₀ <output id="smithRVal">1.0</output></label>
+              <input type="range" id="smithR" min="0.1" max="3" step="0.1" value="1"></div>
+            <div class="ctl"><label for="smithX">Load X/Z₀ <output id="smithXVal">0.5</output></label>
+              <input type="range" id="smithX" min="-2" max="2" step="0.1" value="0.5"></div>
+            <div class="ctl"><label for="smithLen">Electrical length βl <output id="smithLenVal">45°</output></label>
+              <input type="range" id="smithLen" min="0" max="180" step="1" value="45"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Γ at load</span><span class="readout-value readout-value--sm" id="smithGL">—</span></div>
+              <div class="readout"><span class="readout-label">Γ at input</span><span class="readout-value readout-value--sm" id="smithGIn">—</span></div>
+              <div class="readout"><span class="readout-label">Z<sub>in</sub>/Z₀</span><span class="readout-value readout-value--sm" id="smithZIn">—</span></div>
+            </div>
+            <p class="lab-note">Moving toward the generator along a lossless line rotates Γ by −2βl around the unit circle (|Γ| constant) — a conformal (Möbius) rotation in disguise. λ/4 of line turns Γ → −Γ; λ/2 brings it full circle. This is everyday RF matching work.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">analytic + f′(z)≠0 ⇒ conformal</span>
+          <span class="formula-chip">w = (az+b)/(cz+d) Möbius</span>
+          <span class="formula-chip">Γ<sub>in</sub> = Γ<sub>L</sub>·e<sup>−2jβl</sup></span>
+          <span class="formula-chip">Z/Z₀ = (1+Γ)/(1−Γ)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>In ECE:</strong> conformal maps solve electrostatic/magnetic boundary problems (electrode &amp; waveguide cross-sections), visualise frequency warping in filter design, and underpin the Smith chart used for every antenna match.</p>
+        <div class="topic-grid" data-chapter="3"></div>
+      </div>
+    </section>
+
+    <!-- ================= CH 4 LAPLACE ================= -->
+    <section class="section unit-section" id="c4" style="--unit:#f0a45c" aria-labelledby="c4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Chapter 4</span></p>
+          <h2 class="section-title" id="c4-heading">Laplace Transform<br><span class="text-accent">calculus becomes algebra.</span></h2>
+          <p class="section-lead">Multiply a signal by e<sup>−st</sup> and integrate: derivatives become multiplications by s, convolution becomes a product, and a whole circuit becomes one fraction H(s) whose poles tell you stability, speed and oscillation at a glance. The region of convergence (ROC) is part of the answer — the same formula with different ROC is a different signal.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · STANDARD PAIRS, POLES &amp; ROC</span></div>
+            <h3 class="lab-title">Pick a signal, probe its s-plane</h3>
+            <canvas id="lapCv" class="cv cv--med" aria-label="S-plane with poles, region of convergence, and a probe point"></canvas>
+            <div class="seg-row" role="group" aria-label="Signal">
+              <button type="button" class="seg-btn is-on" data-lapsig="exp">e<sup>−1.5t</sup>u(t)</button>
+              <button type="button" class="seg-btn" data-lapsig="step">u(t)</button>
+              <button type="button" class="seg-btn" data-lapsig="dampedcos">e<sup>−1.5t</sup>cos3t·u(t)</button>
+              <button type="button" class="seg-btn" data-lapsig="cos">cos3t·u(t)</button>
+              <button type="button" class="seg-btn" data-lapsig="ramp">t·u(t)</button>
+            </div>
+            <div class="ctl"><label for="lapSig">Probe σ <output id="lapSigmaVal">0.5</output></label>
+              <input type="range" id="lapSig" min="-3" max="2" step="0.1" value="0.5"></div>
+            <div class="ctl"><label for="lapOm">Probe ω <output id="lapOmegaVal">0.0</output></label>
+              <input type="range" id="lapOm" min="-5" max="5" step="0.25" value="0"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">|X(σ+jω)|</span><span class="readout-value" id="lapMag">—</span></div>
+              <div class="readout"><span class="readout-label">∠X</span><span class="readout-value" id="lapPhase">—</span></div>
+              <div class="readout"><span class="readout-label">In ROC?</span><span class="readout-value" id="lapInRoc">—</span></div>
+            </div>
+            <p class="lab-note" id="lapFormula">—</p>
+            <p class="lab-note" id="lapRoc">—</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · POLE → STEP RESPONSE</span></div>
+            <h3 class="lab-title">H(s) = 1/(s+a): one pole, whole personality</h3>
+            <canvas id="stepCv" class="cv cv--med" aria-label="Step response of a first-order system for stable and unstable pole positions"></canvas>
+            <div class="ctl"><label for="stepA">Pole at s = −a, a <output id="stepAVal">1.0</output></label>
+              <input type="range" id="stepA" min="-1" max="2.5" step="0.1" value="1"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Pole location</span><span class="readout-value" id="stepPole">—</span></div>
+              <div class="readout"><span class="readout-label">Stability</span><span class="readout-value" id="stepStable">—</span></div>
+            </div>
+            <p class="lab-note" id="stepHint">Pole in the left half-plane (a&gt;0): step response settles to DC gain 1/a. Drag a negative — pole crosses to the right half-plane and the response explodes: instability you can <em>see</em> before you simulate.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">X(s)=∫₀^∞ x(t)e<sup>−st</sup>dt (unilateral)</span>
+          <span class="formula-chip">ℒ{x′} = sX(s) − x(0⁺)</span>
+          <span class="formula-chip">ℒ{x∗h} = X(s)·H(s)</span>
+          <span class="formula-chip">s = jω ⇒ frequency response</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>In ECE:</strong> every filter, amplifier and channel model is a transfer function H(s); filters are <em>designed</em> by placing poles (Butterworth, Chebyshev), and feedback stability is checked in the s-plane before hardware exists.</p>
+        <div class="topic-grid" data-chapter="4"></div>
+      </div>
+    </section>
+
+    <!-- ================= CH 5 INVERSE LAPLACE ================= -->
+    <section class="section unit-section" id="c5" style="--unit:#f08ac0" aria-labelledby="c5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Chapter 5</span></p>
+          <h2 class="section-title" id="c5-heading">Inverse Laplace Transform<br><span class="text-accent">back from S(s) to time.</span></h2>
+          <p class="section-lead">The way back runs through partial fractions: split X(s) into simple pole terms, invert each from the table, and read the time signal — or jump straight to x(0⁺) and x(∞) with the initial/final value theorems. Underneath sits the Bromwich contour integral, where the vertical line must stand to the right of every pole.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · PARTIAL-FRACTION WORKBENCH</span></div>
+            <h3 class="lab-title">Decompose, invert, plot</h3>
+            <canvas id="invCv" class="cv cv--med" aria-label="Time-domain signal obtained by inverting the selected Laplace transform"></canvas>
+            <div class="seg-row" role="group" aria-label="Transform">
+              <button type="button" class="seg-btn is-on" data-invfn="p1">1/[(s+1)(s+2)]</button>
+              <button type="button" class="seg-btn" data-invfn="p2">(s+3)/[(s+1)(s²+4s+13)]</button>
+              <button type="button" class="seg-btn" data-invfn="p3">s/[(s+1)(s+2)(s+3)]</button>
+            </div>
+            <table class="sf-table" aria-label="Partial fraction terms">
+              <thead><tr><th>Pole pₖ</th><th>Residue cₖ</th><th>Term → time</th></tr></thead>
+              <tbody id="invTable"></tbody>
+            </table>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">x(0⁺) = lim sX(s)</span><span class="readout-value" id="invX0">—</span></div>
+              <div class="readout"><span class="readout-label">x(∞) = lim s→0 sX(s)</span><span class="readout-value" id="invXInf">—</span></div>
+            </div>
+            <p class="lab-note" id="invFormula">—</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BROMWICH CONTOUR</span></div>
+            <h3 class="lab-title">The vertical line must clear every pole</h3>
+            <canvas id="bromCv" class="cv cv--med" aria-label="Bromwich contour in the s-plane with poles and the integration line"></canvas>
+            <div class="ctl"><label for="bromSig">Contour σ₀ <output id="bromSigVal">0.5</output></label>
+              <input type="range" id="bromSig" min="-3" max="1.5" step="0.1" value="0.5"></div>
+            <p class="lab-note" id="bromWarn">x(t) = (1/2πj)·∫<sub>σ₀−j∞</sub><sup>σ₀+j∞</sup> X(s)e<sup>st</sup>ds. For a causal (right-sided) inverse the line must lie in the ROC — to the <em>right</em> of all poles. Slide it left of a pole and you have silently changed the signal (extra −e<sup>pt</sup>u(−t) terms creep in).</p>
+            <div class="formula-strip formula-strip--inline reveal">
+              <span class="formula-chip">cₖ/(s−pₖ) ⟷ cₖ·e<sup>pₖt</sup>u(t)</span>
+              <span class="formula-chip">x(0⁺)=lim<sub>s→∞</sub> sX(s)</span>
+              <span class="formula-chip">x(∞)=lim<sub>s→0</sub> sX(s) if stable</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="app-spotlight reveal"><strong>In ECE:</strong> this is how receiver simulations, filter transient analyses and control responses are actually computed — design H(s)X(s) in the s-plane, partial-fraction it, and the exact waveform (including damped ringing from complex pole pairs) falls out.</p>
+        <div class="topic-grid" data-chapter="5"></div>
+      </div>
+    </section>
+
+    <!-- ================= CH 6 Z TRANSFORM ================= -->
+    <section class="section unit-section" id="c6" style="--unit:#f08a5c" aria-labelledby="c6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Chapter 6</span></p>
+          <h2 class="section-title" id="c6-heading">Z &amp; Inverse Z Transform<br><span class="text-accent">the discrete-time twin.</span></h2>
+          <p class="section-lead">Sampled communication runs on sequences x[n], and sequences have their own Laplace-like transform: X(z) = Σ x[n]z<sup>−n</sup>. Its ROC is a ring/annulus in the z-plane, stability means poles inside the unit circle, and evaluating on |z|=1 recovers the DTFT — the bridge between digital filters and frequency response.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · Z-PLANE, POLES &amp; ROC RINGS</span></div>
+            <h3 class="lab-title">Probe X(z) anywhere in the plane</h3>
+            <canvas id="zCv" class="cv cv--med" aria-label="Z-plane with unit circle, pole, region of convergence and probe point"></canvas>
+            <div class="seg-row" role="group" aria-label="Sequence">
+              <button type="button" class="seg-btn is-on" data-zfn="exp">aⁿu[n], a=0.6</button>
+              <button type="button" class="seg-btn" data-zfn="step">u[n]</button>
+              <button type="button" class="seg-btn" data-zfn="rampish">n·aⁿ⁻¹u[n]</button>
+              <button type="button" class="seg-btn" data-zfn="delta">δ[n]</button>
+            </div>
+            <div class="ctl"><label for="zR">Probe |z| = r <output id="zRVal">1.00</output></label>
+              <input type="range" id="zR" min="0.1" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><label for="zTheta">Probe angle θ <output id="zThetaVal">60°</output></label>
+              <input type="range" id="zTheta" min="0" max="360" step="2" value="60"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">|X(z)|</span><span class="readout-value" id="zMag">—</span></div>
+              <div class="readout"><span class="readout-label">∠X(z)</span><span class="readout-value" id="zPhase">—</span></div>
+              <div class="readout"><span class="readout-label">In ROC?</span><span class="readout-value" id="zInRoc">—</span></div>
+            </div>
+            <p class="lab-note" id="zFormula">—</p>
+            <p class="lab-note" id="zRoc">—</p>
+          </article>
+
+          <div class="lab-stack">
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">LAB · DIGITAL FILTER H(z)</span></div>
+              <h3 class="lab-title">One pole: frequency response ↔ impulse</h3>
+              <canvas id="respCv" class="cv cv--sm" aria-label="Frequency response magnitude and impulse response stems of a one-pole digital filter"></canvas>
+              <div class="ctl"><label for="respA">Pole a (H(z)=1/(1−a·z⁻¹)) <output id="respAVal">0.70</output></label>
+                <input type="range" id="respA" min="0.1" max="1.3" step="0.05" value="0.7"></div>
+              <div class="readout-grid">
+                <div class="readout"><span class="readout-label">Pole |a| vs unit circle</span><span class="readout-value" id="respStable">—</span></div>
+              </div>
+              <p class="lab-note" id="respHint">Evaluating H(z) on |z|=1 (z=e<sup>jω</sup>) gives the DTFT magnitude (top). Below: h[n]=aⁿu[n]. Push a past 1 and the pole leaves the unit disk — the impulse response grows forever: an unstable digital filter, visible in both domains at once.</p>
+            </article>
+
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">LAB · INVERSE Z BY PARTIAL FRACTIONS</span></div>
+              <h3 class="lab-title">X(z)/z cover-up → x[n]</h3>
+              <canvas id="invzCv" class="cv cv--sm" aria-label="Sequence obtained by inverting the selected Z-transform"></canvas>
+              <div class="seg-row" role="group" aria-label="Transform">
+                <button type="button" class="seg-btn is-on" data-invzfn="z1">z²/[(z−0.5)(z−0.8)]</button>
+                <button type="button" class="seg-btn" data-invzfn="z2">(2z−1)/[(z−0.5)(z+0.5)]</button>
+                <button type="button" class="seg-btn" data-invzfn="z3">z²/[(z−0.8)(z²+0.64)]</button>
+              </div>
+              <table class="sf-table" aria-label="Inverse Z partial fraction terms">
+                <thead><tr><th>Pole pₖ</th><th>cₖ (cover-up)</th></tr></thead>
+                <tbody id="invzTable"></tbody>
+              </table>
+              <p class="lab-note" id="invzRoc">—</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">X(z)=Σ x[n]z<sup>−n</sup></span>
+          <span class="formula-chip">aⁿu[n] ⟷ z/(z−a), |z|&gt;a</span>
+          <span class="formula-chip">stability ⟺ poles |pₖ|&lt;1</span>
+          <span class="formula-chip">z=e<sup>jω</sup> ⇒ DTFT</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>In ECE:</strong> every digital filter, equaliser, PLL and software-defined radio block is designed as H(z) with poles/zeros placed in the z-plane; inverse Z (partial fractions/long division) is how step/impulse responses and output sequences are computed exactly.</p>
+        <div class="topic-grid" data-chapter="6"></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six chapters.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per chapter — plus the “why” that started it all. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How CVTT connects to PTSP and ECE">
+          <h3 class="journey-title">Complex numbers are ECE’s native language</h3>
+          <p>Phasors are rotating complex arrows; modulation is geometry with complex gains; Laplace and Z transforms turn systems into fractions whose poles draw the stability map. Pair this page with <a class="footer-link" style="margin-left:0" href="ptsp.html">PTSP</a> — characteristic functions, PSDs and Fourier theory there are the same complex exponential machinery, now wearing probability’s clothes.</p>
+          <p class="journey-sign">Real numbers tell you <em>how much</em>. Complex numbers also tell you <em>how much, and at what angle</em> — and communication is mostly about angles.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">CVTT · Complex Variables &amp; Transformation Techniques<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="cvtt.js"></script>
+  <script src="cvtt-labs.js"></script>
+</body>
+</html>

@@ -1101,6 +1101,10 @@ blockquote { margin: 0; padding: 0; }
 .nav-link-ptsp::after { transform: scaleX(0.5) !important; }
 .nav-link-ptsp:hover::after { transform: scaleX(1) !important; }
 .mobile-nav-ptsp { color: var(--cyan) !important; font-weight: 500; }
+.nav-link-cvtt { color: #cbb8ee !important; }
+.nav-link-cvtt::after { transform: scaleX(0.5) !important; }
+.nav-link-cvtt:hover::after { transform: scaleX(1) !important; }
+.mobile-nav-cvtt { color: #cbb8ee !important; font-weight: 500; }
 
 /* ---------- ECE teaser (home) ---------- */
 .section--ece-teaser {
