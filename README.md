@@ -32,6 +32,7 @@ The site has four parts:
 - **Explore ECE** &mdash; a dedicated page on **Electronics & Communication Engineering**, the field that acts like the nervous system of modern civilization.
 - **PTSP — Probability Theory &amp; Stochastic Processes** — an interactive course page covering all six units (probability, random variables, random vectors, random processes, stationarity &amp; correlation theory, and linear systems with random inputs): 96 syllabus topics with live labs — Bayes' theorem, entropy &amp; channel capacity, distribution playgrounds, the Central Limit Theorem, Shannon–Fano coding, Wiener–Khinchin, ergodicity, probability of error, an LTI-system simulator, and thermal/shot-noise calculations. Includes topic search and a persistent mastery checklist.
 - **CVTT — Complex Variables &amp; Transformation Techniques** — a second interactive course page, opening with a prologue on *why* complex numbers and this mathematics are essential in ECE (phasors &amp; AC, I/Q modulation geometry, transforms turning calculus into algebra, stability as pole geography) — then six chapters: complex differentiation, complex integration (Cauchy &amp; residues), conformal mapping (incl. a live Smith chart), Laplace transform, inverse Laplace transform, and Z &amp; inverse Z transforms. 61 topics with live labs throughout.
+- **The remaining ten subjects** — Signals &amp; Systems, Digital Electronics, Electronic Devices &amp; Circuits, Microprocessors &amp; Embedded Systems, EM Waves &amp; Antennas, Control Systems, DSP, VLSI, Communication Systems, and Computer Networks — each built in the same format: six units (~85 topics each), two hands-on labs per unit with the same visuals, topic search, a persistent mastery checklist and a six-question self-check. A shared engine (`labkit.js` + `course.js`) powers them all.
 
 ### The beauty of ECE
 
@@ -88,6 +89,11 @@ docs/
   cvtt.css     # CVTT page styles (on top of styles.css + ptsp.css)
   cvtt.js      # CVTT topic explorer, progress, search, quiz
   cvtt-labs.js # CVTT interactive labs & simulators
+  signals.html … networks.html # The other ten subjects (6 units each)
+  labkit.js    # Shared canvas/control helpers for the ten newer subjects
+  course.js    # Shared topic explorer / progress / search / quiz engine
+  course.css   # Small lab extras (LEDs, code blocks, verdicts)
+  <slug>.js    # Per-subject COURSE data (topics + quiz) and its labs
   subjects.js  # Subject registry: home gateway + header dropdown (add subjects here)
   subjects.css # Subject gateway & dropdown styles
 ```

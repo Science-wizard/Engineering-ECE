@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Control Systems — interactive labs on feedback & modelling, time response, Routh stability & root locus, Bode & Nyquist analysis, PID/compensation, and state-space & digital control.">
+  <title>Control Systems — systems that correct themselves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-control" style="--unit:#b49ae0">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · Feedback &amp; Modelling</a>
+    <a href="#u2">Unit 2 · Time Response</a>
+    <a href="#u3">Unit 3 · Stability &amp; Root Locus</a>
+    <a href="#u4">Unit 4 · Bode &amp; Nyquist</a>
+    <a href="#u5">Unit 5 · PID &amp; Compensation</a>
+    <a href="#u6">Unit 6 · State Space &amp; Digital</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="Control Systems introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Sense, compare,</span>
+          <span class="hero-title-line hero-title-line--accent">correct — forever.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Control Systems</strong> studies feedback: measure the error, act against it,
+          repeat so fast the system behaves. Model it, predict its step response, prove it stable
+          (Routh, root locus, Nyquist), then tune PID until the overshoot behaves. Every loop below closes live.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">57</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">84</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#b49ae0">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · ζ BREATHES, RESPONSE FOLLOWS</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>damping in motion</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated second-order step responses with varying damping"></canvas>
+          <p class="lab-note">One system, every personality: sluggish crawl (overdamped), perfect landing (critical), ringing overshoot (underdamped). <strong class="text-soft">ζ is the personality knob</strong> — Unit 2 hands it to you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">Close the loop.</span></h2>
+          <p class="section-lead">Feedback and models → what responses look like → whether they blow up → frequency-domain truth → fixing loops with compensation → state space and sampled control. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u1">
+            <span class="rm-num">01</span><h3>Feedback &amp; Modelling</h3><p>Open vs closed loop, block diagrams, transfer functions.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>Time-Response Analysis</h3><p>ζ and ω<sub>n</sub> read the step response like a personality test.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u3">
+            <span class="rm-num">03</span><h3>Stability, Routh &amp; Root Locus</h3><p>Count unstable roots without solving; watch poles migrate.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u4">
+            <span class="rm-num">04</span><h3>Bode &amp; Nyquist</h3><p>Gain/phase margins: stability you can read off a plot.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>Compensation &amp; PID</h3><p>Lead for speed, lag for accuracy, PID for both — tuned live.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>State Space &amp; Digital Control</h3><p>Eigenvalues, controllability, sampling into z-domain.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="Control units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Feedback</a>
+          <a href="#u2" data-spy="2">U2 Time Resp</a>
+          <a href="#u3" data-spy="3">U3 Stability</a>
+          <a href="#u4" data-spy="4">U4 Bode/Nyquist</a>
+          <a href="#u5" data-spy="5">U5 PID</a>
+          <a href="#u6" data-spy="6">U6 State/Digital</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 84 topics… e.g. Routh, Nyquist, phase margin" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “overshoot”, “root locus” or “PID”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#b49ae0" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Feedback &amp; Modelling<br><span class="text-accent">error is information.</span></h2>
+          <p class="section-lead">An open-loop system hopes; a closed-loop system measures, compares with the goal, and corrects. Modelling turns physics (RC circuits, springs, motors) into transfer functions G(s) whose algebra is feedback analysis.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · OPEN vs CLOSED LOOP</span></div>
+            <h3 class="lab-title">Same plant, feedback changes everything</h3>
+            <canvas id="u1Cv" class="cv cv--med" aria-label="Step responses of open-loop and closed-loop systems"></canvas>
+            <div class="seg-row" role="group" aria-label="Loop type">
+              <button type="button" class="seg-btn is-on" data-loop="both">Compare both</button>
+              <button type="button" class="seg-btn" data-loop="open">Open loop only</button>
+              <button type="button" class="seg-btn" data-loop="closed">Closed loop only</button>
+            </div>
+            <div class="ctl"><label for="u1K">Loop gain K <output id="u1KVal">3.0</output></label>
+              <input type="range" id="u1K" min="0.2" max="12" step="0.2" value="3"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Open-loop settles to</span><span class="readout-value" id="u1Open">—</span></div>
+              <div class="readout"><span class="readout-label">Closed-loop settles to</span><span class="readout-value" id="u1Closed">—</span></div>
+            </div>
+            <p class="lab-note">Plant G(s)=4/((s+1)(s+2)) (DC gain 2). Open loop steps to 2 — wrong by 100% forever. Closed loop (unity feedback) forces output to 1/(1+1/KG(0))≈0.86 at K=3, →1 as K grows, and speeds up. Feedback buys accuracy with gain.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TRANSFER-FUNCTION BUILDER</span></div>
+            <h3 class="lab-title">Two corners, one personality</h3>
+            <canvas id="u1bCv" class="cv cv--sm" aria-label="Step response of the selected transfer function family"></canvas>
+            <div class="seg-row" role="group" aria-label="System family">
+              <button type="button" class="seg-btn is-on" data-tf="rc2">Two cascaded RC lags</button>
+              <button type="button" class="seg-btn" data-tf="mech">Mass–spring–damper</button>
+              <button type="button" class="seg-btn" data-tf="motor">DC motor (speed)</button>
+            </div>
+            <div class="ctl"><label for="u1P1"><span id="u1P1Label">Corner ω₁</span> <output id="u1P1Val">1.0</output></label>
+              <input type="range" id="u1P1" min="0.2" max="4" step="0.1" value="1"></div>
+            <div class="ctl"><label for="u1P2"><span id="u1P2Label">Corner ω₂</span> <output id="u1P2Val">2.0</output></label>
+              <input type="range" id="u1P2" min="0.2" max="5" step="0.1" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Poles</span><span class="readout-value readout-value--sm" id="u1Poles">—</span></div>
+              <div class="readout"><span class="readout-label">DC gain</span><span class="readout-value" id="u1Dc">1.00</span></div>
+            </div>
+            <p class="lab-note" id="u1TfNote">Cascaded RC: G(s)=1/((τ₁s+1)(τ₂s+1)) — no overshoot ever, rise time ≈ τ₁+τ₂. Poles on the real axis, speed set by the slower corner.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">T(s) = G/(1+GH) closed loop</span>
+          <span class="formula-chip">E(s) = R/(1+GH)</span>
+          <span class="formula-chip">sensitivity S = 1/(1+GH)</span>
+          <span class="formula-chip">1+GH = 0 ⟺ characteristic</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the thermostat principle:</strong> feedback makes the room temperature follow the dial, not the furnace’s mood. Sensitivity 1/(1+GH) is why high loop gain forgives plant drift (Devices biasing, op-amp feedback — same maths).</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Time-Response Analysis<br><span class="text-accent">read the step like a story.</span></h2>
+          <p class="section-lead">First-order systems rise exponentially with time constant τ. Second-order systems are governed by two numbers — natural frequency ω<sub>n</sub> (speed) and damping ζ (overshoot) — and every transient spec (rise, peak, settling) is a formula in them.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SECOND-ORDER PLAYGROUND</span></div>
+            <h3 class="lab-title">ζ picks the personality, ωₙ the tempo</h3>
+            <canvas id="u2Cv" class="cv cv--med" aria-label="Step response with rise time, peak and settling markers"></canvas>
+            <div class="ctl"><label for="u2Zeta">Damping ζ <output id="u2ZetaVal">0.40</output></label>
+              <input type="range" id="u2Zeta" min="0.05" max="1.8" step="0.05" value="0.4"></div>
+            <div class="ctl"><label for="u2Wn">Natural frequency ω<sub>n</sub> <output id="u2WnVal">2.0 rad/s</output></label>
+              <input type="range" id="u2Wn" min="0.5" max="5" step="0.1" value="2"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Overshoot</span><span class="readout-value" id="u2OS">—</span></div>
+              <div class="readout"><span class="readout-label">Peak time</span><span class="readout-value" id="u2Tp">—</span></div>
+              <div class="readout"><span class="readout-label">Settling (2%)</span><span class="readout-value" id="u2Ts">—</span></div>
+              <div class="readout"><span class="readout-label">Region</span><span class="readout-value readout-value--sm" id="u2Region">—</span></div>
+            </div>
+            <p class="lab-note">OS=e<sup>−πζ/√(1−ζ²)</sup>, t<sub>p</sub>=π/ω<sub>d</sub>, t<sub>s</sub>≈4/(ζω<sub>n</sub>). ζ=0.707: fastest settling without overshoot (the design sweet spot). Poles at −ζω<sub>n</sub>±jω<sub>d</sub> — distance from origin is speed, angle is damping (Unit 3 draws them).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · STEADY-STATE ERROR</span></div>
+            <h3 class="lab-title">System type decides who wins</h3>
+            <canvas id="u2bCv" class="cv cv--sm" aria-label="Output tracking a ramp reference with steady-state lag"></canvas>
+            <div class="seg-row" role="group" aria-label="System type">
+              <button type="button" class="seg-btn is-on" data-systype="0">Type 0</button>
+              <button type="button" class="seg-btn" data-systype="1">Type 1</button>
+              <button type="button" class="seg-btn" data-systype="2">Type 2</button>
+            </div>
+            <div class="seg-row" role="group" aria-label="Input">
+              <button type="button" class="seg-btn is-on" data-input="step">Step</button>
+              <button type="button" class="seg-btn" data-input="ramp">Ramp</button>
+              <button type="button" class="seg-btn" data-input="parab">Parabola</button>
+            </div>
+            <div class="ctl"><label for="u2Kp">Gain K <output id="u2KpVal">5</output></label>
+              <input type="range" id="u2Kp" min="1" max="20" step="1" value="5"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Error constant</span><span class="readout-value readout-value--sm" id="u2Const">—</span></div>
+              <div class="readout"><span class="readout-label">Steady-state error e<sub>ss</sub></span><span class="readout-value" id="u2Ess">—</span></div>
+            </div>
+            <p class="lab-note" id="u2EssNote">Type counts integrators in the loop. Rule: error constant K<sub>p</sub>/K<sub>v</sub>/K<sub>a</sub> vs input type — mismatch by one order ⇒ infinite error; match ⇒ finite (1/K); exceed ⇒ zero. Integrator in loop (Type≥1) is free step accuracy.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">OS = e<sup>−πζ/√(1−ζ²)</sup></span>
+          <span class="formula-chip">t<sub>s</sub> ≈ 4/(ζω<sub>n</sub>) (2%)</span>
+          <span class="formula-chip">e<sub>ss</sub> = lim s→0 sE(s)</span>
+          <span class="formula-chip">type = # integrators in loop</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — servo sizing:</strong> a motor position loop with Type-0 plant lags a ramp command forever by 1/K<sub>v</sub>; adding the integrator (Type 1) tracks it exactly — same hardware, one more pole at origin.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#7dd3e0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Stability, Routh &amp; Root Locus<br><span class="text-accent">where are the poles?</span></h2>
+          <p class="section-lead">BIBO stable ⟺ all closed-loop poles in the open LHP. Routh–Hurwitz counts RHP roots from coefficients alone (no solving), and the root locus draws every pole’s migration path as gain K varies — design by geography (Signals U5, CVTT Ch.4).</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ROUTH–HURWITZ ARRAY</span></div>
+            <h3 class="lab-title">Sign changes = unstable roots</h3>
+            <canvas id="u3Cv" class="cv cv--sm" aria-label="Routh array table computed from the sliders"></canvas>
+            <div class="seg-row" role="group" aria-label="Polynomial order">
+              <button type="button" class="seg-btn is-on" data-rord="3">Cubic</button>
+              <button type="button" class="seg-btn" data-rord="4">Quartic</button>
+            </div>
+            <div class="ctl"><label for="u3a3"><span id="u3A3Lab">a₃</span> <output id="u3a3Val">1</output></label>
+              <input type="range" id="u3a3" min="0.2" max="3" step="0.1" value="1"></div>
+            <div class="ctl"><label for="u3a2"><span id="u3A2Lab">a₂</span> <output id="u3a2Val">3</output></label>
+              <input type="range" id="u3a2" min="-2" max="8" step="0.25" value="3"></div>
+            <div class="ctl"><label for="u3a1">a₁ <output id="u3a1Val">3</output></label>
+              <input type="range" id="u3a1" min="-4" max="10" step="0.25" value="3"></div>
+            <div class="ctl"><label for="u3a0">a₀ <output id="u3a0Val">2</output></label>
+              <input type="range" id="u3a0" min="-4" max="12" step="0.5" value="2"></div>
+            <div class="verdict" id="u3Verdict">—</div>
+            <p class="lab-note">First column of the Routh array: each sign change = one RHP root. All coefficients of same sign is necessary but NOT sufficient (a₂ slider small/negative breaks it) — the array catches what the glance misses.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ROOT LOCUS</span></div>
+            <h3 class="lab-title">Drag K, watch poles migrate</h3>
+            <canvas id="u3bCv" class="cv cv--med" aria-label="Root locus in the s-plane with poles for the selected gain"></canvas>
+            <div class="seg-row" role="group" aria-label="Configuration">
+              <button type="button" class="seg-btn is-on" data-rl="rl1">Poles 0,−2 · zero −4</button>
+              <button type="button" class="seg-btn" data-rl="rl2">Complex pair · zero</button>
+              <button type="button" class="seg-btn" data-rl="rl3">Triple pole</button>
+            </div>
+            <div class="ctl"><label for="u3K">Gain K <output id="u3KVal">2.0</output></label>
+              <input type="range" id="u3K" min="0" max="20" step="0.25" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Closed-loop poles</span><span class="readout-value readout-value--sm" id="u3Poles">—</span></div>
+              <div class="readout"><span class="readout-label">Stability</span><span class="readout-value readout-value--sm" id="u3Stab">—</span></div>
+            </div>
+            <p class="lab-note" id="u3RlNote">Locus: points where ∠G(s)H(s)=−180°(2k+1). Poles migrate toward zeros (or ∞ along asymptotes) as K:0→∞. Breakaway/break-in points and jω crossings mark the stability edges — find the crossing K yourself.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">1+KG(s)H(s)=0 characteristic</span>
+          <span class="formula-chip">stable ⟺ all Re(poles)&lt;0</span>
+          <span class="formula-chip">asymptote angle (2k+1)π/(n−m)</span>
+          <span class="formula-chip">centroid σ<sub>A</sub> = (Σpoles−Σzeros)/(n−m)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — gain selection:</strong> “turn up K until it oscillates, then back off” is root-locus reading by ear. The crossing K in the lab is the oscillation threshold every servo tuner finds.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#7de0a3" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Bode &amp; Nyquist<br><span class="text-accent">stability, measured in degrees.</span></h2>
+          <p class="section-lead">Set s=jω and plot gain/phase vs log-frequency (Bode): corners at each pole/zero bend slopes by ∓20 dB/dec. Margins read stability: phase margin at unity gain, gain margin at −180°. Nyquist counts encirclements of −1 instead — same truth, geometric dress.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BODE PLOT &amp; MARGINS</span></div>
+            <h3 class="lab-title">Corners bend slopes; margins judge</h3>
+            <canvas id="u4Cv" class="cv cv--med" aria-label="Bode magnitude and phase plots with gain and phase margins"></canvas>
+            <div class="seg-row" role="group" aria-label="System">
+              <button type="button" class="seg-btn is-on" data-bode="lag2">K/((s+1)(s+3))</button>
+              <button type="button" class="seg-btn" data-bode="integ">K/(s(s+2))</button>
+              <button type="button" class="seg-btn" data-bode="leadlag">K(s+5)/((s+1)(s+10))</button>
+            </div>
+            <div class="ctl"><label for="u4K">Gain K <output id="u4KVal">4</output></label>
+              <input type="range" id="u4K" min="0.5" max="30" step="0.5" value="4"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Gain margin</span><span class="readout-value" id="u4GM">—</span></div>
+              <div class="readout"><span class="readout-label">Phase margin</span><span class="readout-value" id="u4PM">—</span></div>
+              <div class="readout"><span class="readout-label">ω<sub>gc</sub> (0 dB)</span><span class="readout-value" id="u4Wgc">—</span></div>
+              <div class="readout"><span class="readout-label">Verdict</span><span class="readout-value readout-value--sm" id="u4Verdict">—</span></div>
+            </div>
+            <p class="lab-note">PM&gt;30–60° and GM&gt;6 dB are the usual comfort zones: the loop survives component drift. Raise K: ω<sub>gc</sub> slides right, PM shrinks, margins vanish at the oscillation threshold (Unit 3’s crossing K, frequency flavour).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · NYQUIST PLOT</span></div>
+            <h3 class="lab-title">Encircle −1 and lose</h3>
+            <canvas id="u4bCv" class="cv cv--med" aria-label="Nyquist plot of the open loop with the -1 point marked"></canvas>
+            <div class="seg-row" role="group" aria-label="System">
+              <button type="button" class="seg-btn is-on" data-nyq="n1">1/(s(s+1)²)</button>
+              <button type="button" class="seg-btn" data-nyq="n2">1/((s+1)(s+2))</button>
+            </div>
+            <div class="ctl"><label for="u4bK">Gain K <output id="u4bKVal">1.5</output></label>
+              <input type="range" id="u4bK" min="0.2" max="12" step="0.1" value="1.5"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Encirclements of −1</span><span class="readout-value" id="u4bEnc">—</span></div>
+              <div class="readout"><span class="readout-label">Closed-loop</span><span class="readout-value readout-value--sm" id="u4bVerdict">—</span></div>
+            </div>
+            <p class="lab-note" id="u4bNote">Nyquist criterion: Z = N + P (RHP closes = encirclements + open-loop RHP poles). Both systems here have P=0 open-loop poles, so any CCW encirclement of −1 ⇒ unstable. For 1/(s(s+1)²) the threshold is K=4 — find it.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">phase margin @ |GH|=1</span>
+          <span class="formula-chip">gain margin @ ∠GH=−180°</span>
+          <span class="formula-chip">pole/zero: ∓20 dB/dec slope</span>
+          <span class="formula-chip">Z = N + P (Nyquist)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — amplifier stability:</strong> op-amp feedback networks are Bode-checked exactly like this (Devices U6): capacitive loads eat phase margin and the “stable” buffer rings. PM≥45° is the bench rule.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Compensation &amp; PID<br><span class="text-accent">tune the loop, tame the ringing.</span></h2>
+          <p class="section-lead">Lead adds phase (speed + margin), lag adds DC gain (accuracy), PID combines proportional muscle, integral memory and derivative anticipation. Plant + controller simulated together below — turn knobs, watch overshoot obey.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · PID TUNER (SIMULATED PLANT)</span></div>
+            <h3 class="lab-title">P presses, I remembers, D brakes</h3>
+            <canvas id="u5Cv" class="cv cv--med" aria-label="Closed-loop step response under PID control"></canvas>
+            <div class="ctl"><label for="u5Kp">K<sub>p</sub> <output id="u5KpVal">2.0</output></label>
+              <input type="range" id="u5Kp" min="0" max="8" step="0.2" value="2"></div>
+            <div class="ctl"><label for="u5Ki">K<sub>i</sub> <output id="u5KiVal">0.6</output></label>
+              <input type="range" id="u5Ki" min="0" max="4" step="0.1" value="0.6"></div>
+            <div class="ctl"><label for="u5Kd">K<sub>d</sub> <output id="u5KdVal">0.4</output></label>
+              <input type="range" id="u5Kd" min="0" max="3" step="0.1" value="0.4"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Overshoot</span><span class="readout-value" id="u5OS">—</span></div>
+              <div class="readout"><span class="readout-label">Settling</span><span class="readout-value" id="u5Ts">—</span></div>
+              <div class="readout"><span class="readout-label">Offset</span><span class="readout-value" id="u5Off">—</span></div>
+              <div class="readout"><span class="readout-label">Verdict</span><span class="readout-value readout-value--sm" id="u5Verdict">—</span></div>
+            </div>
+            <p class="lab-note">Plant 1/((s+1)(s+2)) simulated live (derivative on measurement to avoid kicks). Ki alone: offset gone but ringing rains. Kd alone brakes overshoot. Knob order that works: P→speed, D→calm, I→exact; retune loop.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · LEAD/LAG COMPENSATOR</span></div>
+            <h3 class="lab-title">Bend the Bode plot where it counts</h3>
+            <canvas id="u5bCv" class="cv cv--med" aria-label="Bode phase plot showing lead compensation adding phase margin"></canvas>
+            <div class="seg-row" role="group" aria-label="Compensator">
+              <button type="button" class="seg-btn is-on" data-comp="lead">Lead</button>
+              <button type="button" class="seg-btn" data-comp="lag">Lag</button>
+            </div>
+            <div class="ctl"><label for="u5bFc">Compensator corner ω<sub>c</sub> <output id="u5bFcVal">2.0</output></label>
+              <input type="range" id="u5bFc" min="0.3" max="8" step="0.1" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Phase margin</span><span class="readout-value" id="u5bPM">—</span></div>
+              <div class="readout"><span class="readout-label">Effect</span><span class="readout-value readout-value--sm" id="u5bEff">—</span></div>
+            </div>
+            <p class="lab-note" id="u5bNote">Lead (zero before pole): phase bump +φ<sub>max</sub>=asin((α−1)/(α+1)) at crossover — buy PM with high-frequency gain. Lag (pole before zero): tiny phase cost at crossover, big DC gain — buy accuracy cheaply.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">C(s)=K<sub>p</sub>+K<sub>i</sub>/s+K<sub>d</sub>s (ideal PID)</span>
+          <span class="formula-chip">φ<sub>max</sub>=sin⁻¹((α−1)/(α+1)) lead</span>
+          <span class="formula-chip">ω<sub>m</sub>=ω<sub>c</sub>√α centred</span>
+          <span class="formula-chip">anti-windup: clamp ∫</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — drone attitude loops:</strong> rate loop (fast PD) inside attitude loop (slower P): cascaded lead-style tuning in firmware (Embedded). PID numbers fly or crash exactly as this lab predicts.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">State Space &amp; Digital Control<br><span class="text-accent">many variables, one matrix.</span></h2>
+          <p class="section-lead">State-space ẋ=Ax+Bu packs multivariable plants into matrices: eigenvalues of A are the poles, controllability asks “can inputs steer every state?” Sampling the loop moves analysis to z=e<sup>sT</sup> — stability becomes life inside the unit circle.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · STATE-SPACE EIGENVALUES</span></div>
+            <h3 class="lab-title">A determines stability &amp; modes</h3>
+            <canvas id="u6Cv" class="cv cv--sm" aria-label="Eigenvalues of A in the complex plane"></canvas>
+            <div class="ctl"><label for="u6a">a₁₁ <output id="u6aVal">0</output></label>
+              <input type="range" id="u6a" min="-3" max="1" step="0.25" value="0"></div>
+            <div class="ctl"><label for="u6b">a₁₂ <output id="u6bVal">1</output></label>
+              <input type="range" id="u6b" min="-2" max="2" step="0.25" value="1"></div>
+            <div class="ctl"><label for="u6c">a₂₁ <output id="u6cVal">-2</output></label>
+              <input type="range" id="u6c" min="-6" max="2" step="0.25" value="-2"></div>
+            <div class="ctl"><label for="u6d">a₂₂ <output id="u6dVal">-1</output></label>
+              <input type="range" id="u6d" min="-3" max="1" step="0.25" value="-1"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">λ₁</span><span class="readout-value readout-value--sm" id="u6L1">—</span></div>
+              <div class="readout"><span class="readout-label">λ₂</span><span class="readout-value readout-value--sm" id="u6L2">—</span></div>
+              <div class="readout"><span class="readout-label">Stable?</span><span class="readout-value readout-value--sm" id="u6Stab">—</span></div>
+              <div class="readout"><span class="readout-label">det[B AB] (B=[0;1])</span><span class="readout-value" id="u6Ctrl">—</span></div>
+            </div>
+            <p class="lab-note">Default A=[[0,1],[−2,−1]] is ẍ+x... the damped oscillator (ζ=0.35). Eigenvalues = poles; trace/det shortcut: λ²−(trA)λ+detA=0. Controllable iff det[B AB]≠0 — here det=−a₁₂, so a₁₂=0 makes state x₁ unreachable from u.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SAMPLING → z-PLANE</span></div>
+            <h3 class="lab-title">z=e<sup>sT</sup>: bigger T, wider spiral</h3>
+            <canvas id="u6bCv" class="cv cv--sm" aria-label="Digital pole location in the z-plane versus sampling period"></canvas>
+            <div class="ctl"><label for="u6Sig">Continuous pole σ <output id="u6SigVal">-1.0</output></label>
+              <input type="range" id="u6Sig" min="-3" max="1" step="0.1" value="-1"></div>
+            <div class="ctl"><label for="u6Om">Continuous pole ω <output id="u6OmVal">2.0</output></label>
+              <input type="range" id="u6Om" min="0" max="6" step="0.2" value="2"></div>
+            <div class="ctl"><label for="u6T">Sample period T <output id="u6TVal">0.25 s</output></label>
+              <input type="range" id="u6T" min="0.02" max="1.2" step="0.02" value="0.25"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">z = e<sup>(σ+jω)T</sup></span><span class="readout-value readout-value--sm" id="u6Z">—</span></div>
+              <div class="readout"><span class="readout-label">|z| vs unit circle</span><span class="readout-value readout-value--sm" id="u6Zstab">—</span></div>
+            </div>
+            <p class="lab-note">Left-half s-plane maps inside unit disk (|z|=e<sup>σT</sup>&lt;1): stability preserved for ANY T. But angle ωT wraps: past π the sampled oscillation aliases (Signals U6 ghosting, on poles). Rule of thumb: sample ≥10–20× closed-loop bandwidth.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">ẋ = Ax + Bu · y = Cx + Du</span>
+          <span class="formula-chip">λ² − tr(A)λ + det(A) = 0</span>
+          <span class="formula-chip">controllable ⟺ det[B AB …] ≠ 0</span>
+          <span class="formula-chip">z = e<sup>sT</sup> · stable ⟺ |z|&lt;1</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — flight controllers:</strong> quadcopter attitude states (angles+rates) with scheduled gains are textbook state-space, implemented as matrix maths in Embedded firmware at 250 Hz–1 kHz.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Feedback defines the game → time response reads the score → Routh/root locus police the borders → Bode/Nyquist measure margins → compensation/PID improve the players → state space generalises to MIMO and sampled loops. A thermostat is this page with a bimetallic strip.</p>
+          <p class="journey-sign">Control theory is the art of being wrong, safely, on the way to right.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Control Systems<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="control.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

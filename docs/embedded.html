@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Microprocessors & Embedded Systems — interactive labs on CPU architecture, assembly simulation, memory interfacing, timers/PWM/interrupts, UART/SPI protocols, and pipelining.">
+  <title>Microprocessors &amp; Embedded Systems — tiny computers, everywhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-embedded" style="--unit:#f0a45c">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · Architecture</a>
+    <a href="#u2">Unit 2 · Assembly</a>
+    <a href="#u3">Unit 3 · Memory &amp; I/O</a>
+    <a href="#u4">Unit 4 · Timers &amp; Interrupts</a>
+    <a href="#u5">Unit 5 · Protocols &amp; RTOS</a>
+    <a href="#u6">Unit 6 · ARM &amp; Pipelining</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="Embedded Systems introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Tiny computers,</span>
+          <span class="hero-title-line hero-title-line--accent">living everywhere.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Microprocessors &amp; Embedded Systems</strong> is Digital (the previous subject)
+          plus the physical world: fetch–execute cycles, assembly you can single-step, memory maps,
+          interrupts, PWM and serial protocols — all simulated live, one clock at a time.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">56</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">84</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#f0a45c">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · FETCH → DECODE → EXECUTE</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>every clock, forever</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated CPU fetch decode execute cycle"></canvas>
+          <p class="lab-note">A CPU does one dumb thing billions of times: fetch the next instruction, decode what it means, execute it. <strong class="text-soft">Everything else — operating systems, apps, AI — is this loop, patiently repeated.</strong> Unit 1 lets you step it yourself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">From fetch to firmware.</span></h2>
+          <p class="section-lead">Architecture → assembly → memory interfaces → real-time timers and interrupts → serial protocols and RTOS → ARM and pipelining. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u1">
+            <span class="rm-num">01</span><h3>Architecture &amp; Organization</h3><p>Von Neumann vs Harvard, registers, addressing modes, buses.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u2">
+            <span class="rm-num">02</span><h3>Instruction Set &amp; Assembly</h3><p>Formats, flags, loops — a simulator you single-step.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u3">
+            <span class="rm-num">03</span><h3>Memory &amp; I/O Interfacing</h3><p>Maps, chip selects, ports, DACs — wiring the CPU to chips.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u4">
+            <span class="rm-num">04</span><h3>Embedded C, Timers &amp; Interrupts</h3><p>PWM dimmers, interrupt latency, ADC sampling.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>Protocols &amp; RTOS</h3><p>UART frames, SPI modes, I²C arbitration, tasks &amp; queues.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>ARM, Pipelining &amp; Applications</h3><p>Cortex-M world, pipeline hazards, sensor→actuator loops.</p>
+            <span class="rm-meta">8 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="Embedded units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Architecture</a>
+          <a href="#u2" data-spy="2">U2 Assembly</a>
+          <a href="#u3" data-spy="3">U3 Memory/I/O</a>
+          <a href="#u4" data-spy="4">U4 Timers/IRQ</a>
+          <a href="#u5" data-spy="5">U5 Protocols</a>
+          <a href="#u6" data-spy="6">U6 ARM</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 84 topics… e.g. interrupt, PWM, Harvard" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “UART”, “pipeline” or “stack”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#f0a45c" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Architecture &amp; Organization<br><span class="text-accent">one loop, repeated.</span></h2>
+          <p class="section-lead">A microprocessor is a sequential machine (Digital Unit 4) whose state is registers and whose plan is a program in memory. Von Neumann shares one memory for code and data; Harvard splits them — embedded chips mostly choose Harvard speed.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FETCH–EXECUTE SIMULATOR</span>
+              <button type="button" class="seg-btn seg-btn--mini" id="cpuReset">Reset</button></div>
+            <h3 class="lab-title">Single-step a real program</h3>
+            <canvas id="cpuCv" class="cv cv--med" aria-label="Tiny CPU simulator with memory and registers"></canvas>
+            <div class="seg-row" role="group" aria-label="Program">
+              <button type="button" class="seg-btn is-on" data-prog="sum">Sum 15+27</button>
+              <button type="button" class="seg-btn" data-prog="div2">Divide by 2×</button>
+              <button type="button" class="seg-btn" data-prog="count">Count to 8</button>
+            </div>
+            <div class="btn-row"><button type="button" class="btn btn--primary btn--sm" id="cpuStep" style="margin-top:0">Step one instruction →</button></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">PC</span><span class="readout-value" id="cpuPC">0</span></div>
+              <div class="readout"><span class="readout-label">ACC</span><span class="readout-value" id="cpuACC">0</span></div>
+              <div class="readout"><span class="readout-label">R1</span><span class="readout-value" id="cpuR1">0</span></div>
+              <div class="readout"><span class="readout-label">Last op</span><span class="readout-value readout-value--sm" id="cpuLast">—</span></div>
+            </div>
+            <p class="lab-note" id="cpuTrace">Press Step: PC points at the next instruction (highlighted in memory). Each step fetches, decodes and executes exactly one instruction — the programs are 3–7 instructions, so watch ACC.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ADDRESSING MODES</span></div>
+            <h3 class="lab-title">Where does the operand live?</h3>
+            <canvas id="addrCv" class="cv cv--sm" aria-label="Memory diagram showing effective address computation"></canvas>
+            <div class="seg-row" role="group" aria-label="Addressing mode">
+              <button type="button" class="seg-btn is-on" data-amode="imm">Immediate</button>
+              <button type="button" class="seg-btn" data-amode="dir">Direct</button>
+              <button type="button" class="seg-btn" data-amode="idx">Indexed (X+off)</button>
+              <button type="button" class="seg-btn" data-amode="ind">Indirect</button>
+            </div>
+            <div class="ctl"><label for="addrOff">Operand / offset <output id="addrOffVal">5</output></label>
+              <input type="range" id="addrOff" min="0" max="15" step="1" value="5"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Effective address</span><span class="readout-value" id="addrEff">—</span></div>
+              <div class="readout"><span class="readout-label">Operand value</span><span class="readout-value" id="addrVal">—</span></div>
+            </div>
+            <p class="lab-note" id="addrNote">Immediate: the operand IS the instruction field (no memory trip, fastest). Direct: field is the address. Indexed: address = X + offset (arrays!). Indirect: field points to a pointer that points to the data (one extra hop).</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">fetch → decode → execute loop</span>
+          <span class="formula-chip">EA<sub>indexed</sub> = X + offset</span>
+          <span class="formula-chip">CPI · clock = time/instr</span>
+          <span class="formula-chip">MIPS = f<sub>clk</sub> / CPI</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — Harvard wins in embedded:</strong> separate code/data buses fetch an instruction while data moves — single-cycle peripheral access and deterministic timing. That is why ARM Cortex-M (Unit 6) is Harvard-flavoured while laptop x86 is von Neumann.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#7dd3e0" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Instruction Set &amp; Assembly<br><span class="text-accent">the CPU’s native tongue.</span></h2>
+          <p class="section-lead">Instructions are bit fields: opcode + registers + operand. Assembly mnemonics (LDA, ADD, JMP) are those fields with names. Flags (Z, C, N, V) record every result — branches test them, loops live on them.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · INSTRUCTION FORMATS</span></div>
+            <h3 class="lab-title">Anatomy of 16 bits</h3>
+            <canvas id="fmtCv" class="cv cv--sm" aria-label="Bit fields of register, immediate and jump instruction formats"></canvas>
+            <div class="seg-row" role="group" aria-label="Format">
+              <button type="button" class="seg-btn is-on" data-ifmt="r">Register (R-type)</button>
+              <button type="button" class="seg-btn" data-ifmt="i">Immediate (I-type)</button>
+              <button type="button" class="seg-btn" data-ifmt="j">Jump (J-type)</button>
+            </div>
+            <div class="verdict" id="fmtVerdict">R-type: opcode | rd | rs | rt — ALU ops between registers, one clock each.</div>
+            <p class="lab-note">Fixed fields = fast decode (RISC). Wider immediate fields (I-type) load constants in one instruction; J-type spends all bits on reach. ARM/MIPS classroom formats all rhyme with these three.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ALU &amp; FLAGS</span></div>
+            <h3 class="lab-title">Every result sets flags</h3>
+            <canvas id="aluCv" class="cv cv--sm" aria-label="ALU operation showing operand bits, result and flag bits"></canvas>
+            <div class="seg-row" role="group" aria-label="Operation">
+              <button type="button" class="seg-btn is-on" data-alu="add">ADD</button>
+              <button type="button" class="seg-btn" data-alu="sub">SUB</button>
+              <button type="button" class="seg-btn" data-alu="and">AND</button>
+              <button type="button" class="seg-btn" data-alu="or">OR</button>
+              <button type="button" class="seg-btn" data-alu="xor">XOR</button>
+              <button type="button" class="seg-btn" data-alu="cmp">CMP A−B</button>
+            </div>
+            <div class="ctl"><label for="aluA">A <output id="aluAVal">12</output></label>
+              <input type="range" id="aluA" min="0" max="255" step="1" value="12"></div>
+            <div class="ctl"><label for="aluB">B <output id="aluBVal">20</output></label>
+              <input type="range" id="aluB" min="0" max="255" step="1" value="20"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Result</span><span class="readout-value" id="aluRes">—</span></div>
+              <div class="readout"><span class="readout-label">Z (zero)</span><span class="readout-value" id="aluZ">—</span></div>
+              <div class="readout"><span class="readout-label">C (carry)</span><span class="readout-value" id="aluC">—</span></div>
+              <div class="readout"><span class="readout-label">N (neg)</span><span class="readout-value" id="aluN">—</span></div>
+            </div>
+            <p class="lab-note">8-bit ALU. CMP computes A−B, sets flags, discards result — the setup branches need: BEQ tests Z, BLO tests C (unsigned below), BMI tests N. Change A/B until Z and C both light.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">opcode | operands | immediate</span>
+          <span class="formula-chip">Z: result==0 · C: carry/borrow</span>
+          <span class="formula-chip">loop: DEC + JNZ</span>
+          <span class="formula-chip">push/pop ↔ stack (SP)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why assembly still matters:</strong> interrupt entry, context switches and motor-control inner loops are hand-written assembly even inside C codebases. Reading a disassembly and predicting flags is this unit, daily.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#b49ae0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Memory &amp; I/O Interfacing<br><span class="text-accent">address space is real estate.</span></h2>
+          <p class="section-lead">Memory-mapped I/O puts peripheral registers at addresses alongside RAM; chip-select decoding (Digital Unit 3) picks one device per access. Ports move bytes to pins; DACs turn codes back into voltages.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · MEMORY MAP &amp; CHIP SELECT</span></div>
+            <h3 class="lab-title">12-bit address space, 3 tenants</h3>
+            <canvas id="mapCv" class="cv cv--med" aria-label="Memory map showing ROM, RAM and peripheral regions with selection"></canvas>
+            <div class="ctl"><label for="mapAddr">Address <output id="mapAddrVal">0x800</output></label>
+              <input type="range" id="mapAddr" min="0" max="4095" step="16" value="2048"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Chip selected</span><span class="readout-value readout-value--sm" id="mapChip">—</span></div>
+              <div class="readout"><span class="readout-label">Access type</span><span class="readout-value readout-value--sm" id="mapType">—</span></div>
+            </div>
+            <p class="lab-note">ROM 0x000–0x7FF (firmware), RAM 0x800–0xBFF (variables/stack), Peripherals 0xC00–0xFFF (UART, GPIO registers). Address bits A11–A10 decode the region — partial decoding with A9 unconnected can alias devices into two slots.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · GPIO PORT</span></div>
+            <h3 class="lab-title">Write a byte, flip eight pins</h3>
+            <canvas id="portCv" class="cv cv--sm" aria-label="Eight port pins with LED states"></canvas>
+            <div class="gate-pad" id="portPins"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">PORT byte</span><span class="readout-value" id="portByte">0x00</span></div>
+              <div class="readout"><span class="readout-label">Pins high</span><span class="readout-value" id="portCount">0 / 8</span></div>
+            </div>
+            <p class="lab-note">Each toggle writes one bit of the GPIO data register; the output latch drives the pin (through a driver stage). DDR bits choose input vs output per pin — inputs read the pad through the same register. This is every <code>GPIOx-&gt;ODR</code> you will ever write.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">CS = f(A<sub>high</sub>) decoder</span>
+          <span class="formula-chip">MMIO: register ≡ address</span>
+          <span class="formula-chip">V<sub>DAC</sub> = code·V<sub>ref</sub>/2ⁿ</span>
+          <span class="formula-chip">wait-states for slowmem</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — bring-up:</strong> a new board “does nothing” until its memory map, chip selects and clock tree are right. This unit’s map lab is the first hour of every hardware bring-up.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#7de0a3" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Embedded C, Timers &amp; Interrupts<br><span class="text-accent">real time, on purpose.</span></h2>
+          <p class="section-lead">Timers count clocks so the CPU needn’t watch: compare matches toggle pins (PWM), overflow interrupts pace tasks, capture inputs measure pulses. Interrupts preempt the main loop — latency budgets decide if that is safe.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · PWM: DIMMER &amp; MOTOR</span></div>
+            <h3 class="lab-title">Duty cycle is average voltage</h3>
+            <canvas id="pwmCv" class="cv cv--med" aria-label="Pulse width modulation waveform with average level"></canvas>
+            <div class="ctl"><label for="pwmDuty">Duty cycle <output id="pwmDutyVal">35%</output></label>
+              <input type="range" id="pwmDuty" min="0" max="100" step="1" value="35"></div>
+            <div class="ctl"><label for="pwmFreq">PWM frequency <output id="pwmFreqVal">1 kHz</output></label>
+              <input type="range" id="pwmFreq" min="100" max="5000" step="100" value="1000"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Average (of 5 V)</span><span class="readout-value" id="pwmAvg">—</span></div>
+              <div class="readout"><span class="readout-label">LED brightness ≈</span><span class="readout-value" id="pwmBright">—</span></div>
+              <div class="readout"><span class="readout-label">Flicker?</span><span class="readout-value readout-value--sm" id="pwmFlicker">—</span></div>
+              <div class="readout"><span class="readout-label">ARR ticks @1µs</span><span class="readout-value" id="pwmArr">—</span></div>
+            </div>
+            <p class="lab-note">Timer ARR sets period, CCR sets duty: CCR/ARR. Below ~200 Hz LEDs visibly flicker; motors whine at kHz (choose >18 kHz ultrasonic, or accept the song). Same wave dims lamps, drives servos (1–2 ms pulses) and sets SMPS output.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · INTERRUPT LATENCY</span></div>
+            <h3 class="lab-title">Worst case: just missed the window</h3>
+            <canvas id="irqCv" class="cv cv--med" aria-label="Timeline of main loop, interrupt arrival and ISR execution"></canvas>
+            <div class="ctl"><label for="irqLen">Longest non-interruptible section <output id="irqLenVal">40 µs</output></label>
+              <input type="range" id="irqLen" min="0" max="120" step="5" value="40"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Worst-case latency</span><span class="readout-value" id="irqWorst">—</span></div>
+              <div class="readout"><span class="readout-label">Budget @ 20 kHz sampling</span><span class="readout-value readout-value--sm" id="irqBudget">50 µs ✓ fits</span></div>
+            </div>
+            <p class="lab-note">Latency = finish current instruction + save context + jump/vector. The killer is time spent with interrupts OFF or in a critical section: keep them short, defer work to flags/tasks, and measure the worst case — averages lie.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">duty = CCR/ARR</span>
+          <span class="formula-chip">V<sub>avg</sub> = duty × V<sub>DD</sub></span>
+          <span class="formula-chip">latency<sub>wc</sub> = entry + max IRQ-off</span>
+          <span class="formula-chip">f<sub>PWM</sub> = f<sub>clk</sub>/(PSC·ARR)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — servo control:</strong> 50 Hz frames with 1–2 ms pulses steer servos; the same compare channels time-stepper phases. Unit 6’s control loop will consume this PWM.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Protocols &amp; RTOS<br><span class="text-accent">chips, talking in turn.</span></h2>
+          <p class="section-lead">Wires carry bits by rules: UART frames bytes asynchronously, SPI shifts them synchronously with a clock line, I²C arbitrates a shared bus, CAN survives car-wide noise. Above them, an RTOS schedules tasks with priorities and queues.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · UART FRAME</span></div>
+            <h3 class="lab-title">“A” = 0x41, framed 8N1</h3>
+            <canvas id="uartCv" class="cv cv--sm" aria-label="UART waveform showing start, data, parity and stop bits"></canvas>
+            <div class="ctl"><label for="uartBaud">Baud rate <output id="uartBaudVal">9600</output></label>
+              <input type="range" id="uartBaud" min="1200" max="115200" step="600" value="9600"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Bit time</span><span class="readout-value readout-value--sm" id="uartBit">—</span></div>
+              <div class="readout"><span class="readout-label">Frame bits</span><span class="readout-value" id="uartFrame">10</span></div>
+              <div class="readout"><span class="readout-label">Bytes/sec</span><span class="readout-value" id="uartBps">—</span></div>
+              <div class="readout"><span class="readout-label">Efficiency</span><span class="readout-value" id="uartEff">80%</span></div>
+            </div>
+            <p class="lab-note">Idle high → start bit (0) → 8 data bits LSB-first (0x41 = 10000010 on the wire) → stop bit (1). No clock line: both ends run the same baud, sampling mid-bit — 3% clock error is the usual tolerance limit. 8N1 wastes 20% on framing.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SPI MODES</span></div>
+            <h3 class="lab-title">CPOL/CPHA: when to sample MOSI</h3>
+            <canvas id="spiCv" class="cv cv--sm" aria-label="SPI clock and MOSI waveforms for the selected mode"></canvas>
+            <div class="seg-row" role="group" aria-label="SPI mode">
+              <button type="button" class="seg-btn is-on" data-spimode="0">Mode 0 (0,0)</button>
+              <button type="button" class="seg-btn" data-spimode="1">Mode 1 (0,1)</button>
+              <button type="button" class="seg-btn" data-spimode="2">Mode 2 (1,0)</button>
+              <button type="button" class="seg-btn" data-spimode="3">Mode 3 (1,1)</button>
+            </div>
+            <div class="verdict" id="spiVerdict">Mode 0: clock idles low, sample on rising edge.</div>
+            <p class="lab-note">CPOL sets idle level; CPHA picks sampling edge. Master and slave must agree — the classic “works on SPI mode 0 only” bug. MOSI shifts 0xA5 (10100101) MSB-first; MISO returns data simultaneously (full duplex).</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">8N1: 1+8+1 = 10 bits/byte</span>
+          <span class="formula-chip">UART tol ≈ ±3%</span>
+          <span class="formula-chip">I²C: open-drain + arbitration</span>
+          <span class="formula-chip">CAN: dominant 0 wins arbitration</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — choosing a bus:</strong> UART = two wires, debug/logging; SPI = fast, simple, pin-hungry (displays, flash); I²C = two wires, many slow sensors; CAN = fault-tolerant everywhere in cars. The waveform labs are the datasheets, animated.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">ARM, Pipelining &amp; Applications<br><span class="text-accent">the architecture inside everything.</span></h2>
+          <p class="section-lead">ARM Cortex-M cores run most embedded chips on earth: load-store RISC, Thumb-2, superb interrupts (NVIC). Pipelining overlaps fetch-to-execute stages for throughput — hazards stall it, forwarding rescues it.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · 5-STAGE PIPELINE</span></div>
+            <h3 class="lab-title">Overlap beats speed-up</h3>
+            <canvas id="pipeCv" class="cv cv--med" aria-label="Pipeline stage diagram with a stall bubble"></canvas>
+            <div class="seg-row" role="group" aria-label="Hazard">
+              <button type="button" class="seg-btn is-on" data-pipe="clean">Clean</button>
+              <button type="button" class="seg-btn" data-pipe="stall">Data hazard (stall)</button>
+              <button type="button" class="seg-btn" data-pipe="branch">Branch flush</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Cycles for 6 instr</span><span class="readout-value" id="pipeCycles">10</span></div>
+              <div class="readout"><span class="readout-label">CPI</span><span class="readout-value" id="pipeCpi">1.67</span></div>
+            </div>
+            <p class="lab-note">IF ID EX MEM WB overlap: 6 instructions take 5+5=10 cycles instead of 30. A load-use hazard inserts one bubble (CPI 1.83); a taken branch flushes speculative fetches. Forwarding paths (bypass EX→EX) delete most stalls.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SENSOR → CONTROL LOOP (P-ONLY)</span></div>
+            <h3 class="lab-title">Proportional control leaves an offset</h3>
+            <canvas id="pidCv" class="cv cv--med" aria-label="Closed-loop temperature response for proportional control"></canvas>
+            <div class="ctl"><label for="pidKp">Gain K<sub>p</sub> <output id="pidKpVal">2.0</output></label>
+              <input type="range" id="pidKp" min="0.2" max="8" step="0.2" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Steady-state (setpoint 80°)</span><span class="readout-value" id="pidSs">—</span></div>
+              <div class="readout"><span class="readout-label">Offset</span><span class="readout-value" id="pidOff">—</span></div>
+              <div class="readout"><span class="readout-label">Lesson</span><span class="readout-value readout-value--sm" id="pidLesson">add integral (I)</span></div>
+            </div>
+            <p class="lab-note">Plant: first-order lag heated by output u=K<sub>p</sub>(80−T), cooling load pulls down. Higher K<sub>p</sub> shrinks offset but never removes it — P-only needs error to produce drive. The I term (Control subject) accumulates until error vanishes.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">cycles = stages + (n−1)</span>
+          <span class="formula-chip">CPI = 1 + stalls/instr</span>
+          <span class="formula-chip">u = K<sub>p</sub>e + K<sub>i</sub>∫e + K<sub>d</sub>de/dt</span>
+          <span class="formula-chip">NVIC: programmable priorities</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the full arc:</strong> sensor (ADC, U4) → filter (DSP) → PID (here) → PWM (U4) → motor (Devices). Embedded systems is where every other subject in this site meets hardware.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Fetch–execute gives a machine → assembly talks to it → memory maps wire it to chips → timers/interrupts make it real-time → protocols connect chips → ARM and pipelining make it fast. A washing machine’s brain is this page with a power supply.</p>
+          <p class="journey-sign">Software is soft. In embedded, the deadline is hardware.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Microprocessors &amp; Embedded Systems<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="embedded.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

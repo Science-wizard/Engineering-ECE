@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Electronics & Logic Design — interactive labs on number systems, Boolean algebra & Karnaugh maps, combinational circuits, flip-flops & counters, finite state machines, and ADC/DAC & memory.">
+  <title>Digital Electronics &amp; Logic Design — how 0s and 1s think</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-digital" style="--unit:#7de0a3">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · Numbers &amp; Codes</a>
+    <a href="#u2">Unit 2 · Boolean &amp; K-Maps</a>
+    <a href="#u3">Unit 3 · Combinational</a>
+    <a href="#u4">Unit 4 · Sequential</a>
+    <a href="#u5">Unit 5 · FSM &amp; Timing</a>
+    <a href="#u6">Unit 6 · ADC/DAC &amp; Memory</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="Digital Electronics introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">How 0s and 1s</span>
+          <span class="hero-title-line hero-title-line--accent">learn to think.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Digital Electronics &amp; Logic Design</strong> is where voltages become decisions.
+          Count in binary, minimise with Karnaugh maps, build adders and multiplexers, then give circuits
+          <em>memory</em> with flip-flops — until a chip can follow a plan. Every gate below is clickable.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">55</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">85</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#7de0a3">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · A COUNTER COUNTING</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>auto-clocking</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated binary counter waveform"></canvas>
+          <p class="lab-note">Four flip-flops, one clock: the bottom trace flips every tick, the one above every two, then four, then eight. <strong class="text-soft">Binary counting is just toggling with memory</strong> — Unit 4 builds this exact circuit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">From gates to machines.</span></h2>
+          <p class="section-lead">Numbers in binary, logic in Boolean algebra, circuits that combine, circuits that remember, machines that follow state diagrams — then the bridges to the analog world. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u1">
+            <span class="rm-num">01</span><h3>Numbers, Codes &amp; Arithmetic</h3><p>Binary, hex, Gray &amp; BCD — and signed arithmetic that overflows.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>Boolean Algebra &amp; Minimization</h3><p>Laws, canonical forms, and a clickable Karnaugh map that simplifies itself.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u3">
+            <span class="rm-num">03</span><h3>Combinational Circuits</h3><p>Adders, subtractors, muxes, decoders — logic without memory.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u4">
+            <span class="rm-num">04</span><h3>Sequential Circuits</h3><p>Latches, flip-flops, counters &amp; shift registers — circuits with memory.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>FSM, Timing &amp; Hazards</h3><p>State diagrams you can drive, plus the glitches real gates cause.</p>
+            <span class="rm-meta">8 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>Memory, ADC/DAC &amp; HDL</h3><p>ROM/RAM arrays, quantisation stairs — and Verilog in one glance.</p>
+            <span class="rm-meta">8 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="Digital units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Numbers</a>
+          <a href="#u2" data-spy="2">U2 Boolean</a>
+          <a href="#u3" data-spy="3">U3 Combinational</a>
+          <a href="#u4" data-spy="4">U4 Sequential</a>
+          <a href="#u5" data-spy="5">U5 FSM</a>
+          <a href="#u6" data-spy="6">U6 ADC/Memory</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 85 topics… e.g. Karnaugh, flip-flop, overflow" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “Gray code”, “mux” or “counter”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#7de0a3" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Numbers, Codes &amp; Arithmetic<br><span class="text-accent">counting in powers of two.</span></h2>
+          <p class="section-lead">A bit is 0 or 1; eight bits are a byte; positional weights (2³ 2² 2¹ 2⁰) turn patterns into numbers. Master bases, signed representations and error-detecting codes — every register, address and packet later is these ideas reused.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BASE CONVERTER</span></div>
+            <h3 class="lab-title">One number, five disguises</h3>
+            <canvas id="u1Cv" class="cv cv--sm" aria-label="Eight bit squares showing the binary representation"></canvas>
+            <div class="ctl"><label for="u1Dec">Decimal value <output id="u1DecVal">173</output></label>
+              <input type="range" id="u1Dec" min="0" max="255" step="1" value="173"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Binary</span><span class="readout-value readout-value--sm" id="u1Bin">—</span></div>
+              <div class="readout"><span class="readout-label">Octal</span><span class="readout-value" id="u1Oct">—</span></div>
+              <div class="readout"><span class="readout-label">Hex</span><span class="readout-value" id="u1Hex">—</span></div>
+              <div class="readout"><span class="readout-label">Gray code</span><span class="readout-value readout-value--sm" id="u1Gray">—</span></div>
+            </div>
+            <div class="verdict" id="u1Bcd">BCD: —</div>
+            <p class="lab-note">Hex groups bits by four (each digit 0–F), octal by three. Gray code changes exactly one bit per step — why rotary encoders and async FIFO pointers use it: neighbours can never be misread as far-apart values.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SIGNED ARITHMETIC &amp; OVERFLOW</span></div>
+            <h3 class="lab-title">4-bit two’s complement adder</h3>
+            <canvas id="u1bCv" class="cv cv--sm" aria-label="Bit patterns of the two operands and their sum"></canvas>
+            <div class="ctl"><label for="u1A">A <output id="u1AVal">5</output></label>
+              <input type="range" id="u1A" min="-8" max="7" step="1" value="5"></div>
+            <div class="ctl"><label for="u1B">B <output id="u1BVal">4</output></label>
+              <input type="range" id="u1B" min="-8" max="7" step="1" value="4"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">A + B (true)</span><span class="readout-value" id="u1SumTrue">—</span></div>
+              <div class="readout"><span class="readout-label">Overflow (V flag)</span><span class="readout-value readout-value--sm" id="u1Ov">—</span></div>
+            </div>
+            <p class="lab-note">4-bit signed range is −8…+7. Add 5+4: the adder produces 1001=−7 with carry-out 0 — same-sign operands, opposite-sign result ⇒ <strong class="text-soft">overflow</strong>. Two’s complement negation: invert bits and add 1 (−5 = 1011).</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">(1101)₂ = 8+4+0+1 = 13</span>
+          <span class="formula-chip">Gray = n XOR (n≫1)</span>
+          <span class="formula-chip">2’s comp: −x = ~x + 1</span>
+          <span class="formula-chip">BCD: 59 → 0101 1001</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why Gray code exists:</strong> a shaft encoder stepping 0111→1000 in plain binary passes through transient garbage values (e.g. 1111); Gray steps 0100→1100 changes one bit, so the reading is at most off by one count. Same trick guards async FIFO pointers in every FPGA.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Boolean Algebra &amp; Karnaugh Maps<br><span class="text-accent">simplify before you solder.</span></h2>
+          <p class="section-lead">Boolean algebra is arithmetic for truth values: AND, OR, NOT with laws (De Morgan, absorption, consensus…) that shrink expressions into fewer gates. The Karnaugh map turns that algebra into geometry — click cells below and watch the minimal expression appear.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · KARNAUGH MAP (3-VAR)</span>
+              <button type="button" class="seg-btn seg-btn--mini" id="kmapReset">Load majority function</button></div>
+            <h3 class="lab-title">Click cells, get the minimal SOP</h3>
+            <div class="cell-grid" id="kmapGrid" style="grid-template-columns:repeat(4,1fr)" role="group" aria-label="Karnaugh map cells"></div>
+            <div class="verdict" id="kmapOut">F = 0</div>
+            <p class="lab-note">Rows are A, columns BC in Gray order (00 01 11 10) so neighbours differ in one bit. Adjacent 1s wrap around edges and corners — the minimiser groups largest-first, exactly like your eye should. Try the majority preset: F=Σm(3,5,6,7) collapses to AB+BC+CA.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · GATE PLAYGROUND</span></div>
+            <h3 class="lab-title">Flip inputs, watch the waveform</h3>
+            <canvas id="gateCv" class="cv cv--med" aria-label="Timing traces of inputs A, B and the gate output"></canvas>
+            <div class="seg-row" role="group" aria-label="Gate type">
+              <button type="button" class="seg-btn is-on" data-gate="and">AND</button>
+              <button type="button" class="seg-btn" data-gate="or">OR</button>
+              <button type="button" class="seg-btn" data-gate="nand">NAND</button>
+              <button type="button" class="seg-btn" data-gate="nor">NOR</button>
+              <button type="button" class="seg-btn" data-gate="xor">XOR</button>
+              <button type="button" class="seg-btn" data-gate="xnor">XNOR</button>
+              <button type="button" class="seg-btn" data-gate="not">NOT A</button>
+            </div>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="gateA" aria-pressed="false">A = 0</button>
+              <button type="button" class="toggle-btn" id="gateB" aria-pressed="false">B = 0</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Output Y</span><span class="readout-value" id="gateY">0</span></div>
+              <div class="readout"><span class="readout-label">Gate count so far</span><span class="readout-value" id="gateTicks">0 toggles</span></div>
+            </div>
+            <p class="lab-note">NAND and NOR are universal — any logic can be built from NANDs alone (or NORs alone). XOR is addition without carry; its cousin XNOR checks equality. Every toggle appends a column to the timing diagram, like a logic analyser.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">De Morgan: (AB)′ = Ā + B̄</span>
+          <span class="formula-chip">A + ĀB = A + B (absorption)</span>
+          <span class="formula-chip">F = Σm(1,3,5,7) canonical SOP</span>
+          <span class="formula-chip">POS: F = ΠM(0,2,4,6)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why minimise:</strong> every deleted literal is a deleted gate: cheaper, faster, lower power. Synthesis tools run this unit’s algorithms (Quine–McCluskey, Espresso) billions of times — Karnaugh maps are the human-speed version.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#7dd3e0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Combinational Circuits<br><span class="text-accent">logic without memory.</span></h2>
+          <p class="section-lead">Outputs depend only on present inputs: adders chain full-adders with carries rippling along; multiplexers steer data like railroad switches; decoders turn binary addresses into one-hot lines. These blocks are the standard cells every ALU and datapath is assembled from.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · 4-BIT RIPPLE ADDER</span></div>
+            <h3 class="lab-title">Carries ripple left to right</h3>
+            <canvas id="adderCv" class="cv cv--med" aria-label="Four full adders chained with carry propagation highlighted"></canvas>
+            <div class="ctl"><label for="addA">A <output id="addAVal">9</output></label>
+              <input type="range" id="addA" min="0" max="15" step="1" value="9"></div>
+            <div class="ctl"><label for="addB">B <output id="addBVal">7</output></label>
+              <input type="range" id="addB" min="0" max="15" step="1" value="7"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Sum S[3:0]</span><span class="readout-value" id="addSum">—</span></div>
+              <div class="readout"><span class="readout-label">Carry-out</span><span class="readout-value" id="addCout">—</span></div>
+              <div class="readout"><span class="readout-label">Decimal check</span><span class="readout-value" id="addDec">—</span></div>
+              <div class="readout"><span class="readout-label">Ripple delay</span><span class="readout-value readout-value--sm" id="addDelay">—</span></div>
+            </div>
+            <p class="lab-note">Each full adder: S=A⊕B⊕C<sub>in</sub>, C<sub>out</sub>=majority(A,B,C<sub>in</sub>). Bit 0 must finish before bit 1 starts — delay grows with width. Carry-lookahead computes carries in parallel (Unit 3 topic) to break this chain in fast CPUs.</p>
+          </article>
+
+          <div class="lab-stack">
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">LAB · MUX / DECODER / ENCODER</span></div>
+              <h3 class="lab-title">Steer, select, translate</h3>
+              <canvas id="muxCv" class="cv cv--sm" aria-label="Multiplexer tree routing the selected input to the output"></canvas>
+              <div class="ctl"><label for="muxSel">Select S1 S0 <output id="muxSelVal">2</output></label>
+                <input type="range" id="muxSel" min="0" max="3" step="1" value="2"></div>
+              <div class="ctl"><label for="muxData">Inputs D3 D2 D1 D0 (as number) <output id="muxDataVal">9 (1001)</output></label>
+                <input type="range" id="muxData" min="0" max="15" step="1" value="9"></div>
+              <div class="readout-grid">
+                <div class="readout"><span class="readout-label">Mux output Y</span><span class="readout-value" id="muxY">—</span></div>
+                <div class="readout"><span class="readout-label">Decoder 2→4 one-hot</span><span class="readout-value readout-value--sm" id="muxDec">—</span></div>
+              </div>
+              <p class="lab-note">A 4-to-1 mux implements any 2-variable function by wiring its inputs to 0/1 constants — the universal combinational shortcut. The decoder below it is the same truth table read backwards: binary in, one-hot out.</p>
+            </article>
+
+            <article class="lab-card reveal">
+              <div class="lab-top"><span class="lab-pill">LAB · SUBTRACTOR &amp; COMPARATOR</span></div>
+              <h3 class="lab-title">Two’s complement turns + into −</h3>
+              <canvas id="subCv" class="cv cv--xs" aria-label="Borrow chain of a subtractor"></canvas>
+              <div class="seg-row" role="group" aria-label="Operation">
+                <button type="button" class="seg-btn is-on" data-subop="sub">A − B</button>
+                <button type="button" class="seg-btn" data-subop="cmp">Compare A ? B</button>
+              </div>
+              <div class="ctl"><label for="subA">A <output id="subAVal">11</output></label>
+                <input type="range" id="subA" min="0" max="15" step="1" value="11"></div>
+              <div class="ctl"><label for="subB">B <output id="subBVal">5</output></label>
+                <input type="range" id="subB" min="0" max="15" step="1" value="5"></div>
+              <div class="readout-grid">
+                <div class="readout"><span class="readout-label">Result</span><span class="readout-value" id="subRes">—</span></div>
+                <div class="readout"><span class="readout-label">Flags</span><span class="readout-value readout-value--sm" id="subFlags">—</span></div>
+              </div>
+              <p class="lab-note">A−B = A + (~B) + 1 through the same adder hardware — that is why one ALU adder serves both. The comparator mode reads borrow/sign flags: branch decisions in CPUs are exactly these flags.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">S = A⊕B⊕C<sub>in</sub> · C<sub>out</sub> = AB + C<sub>in</sub>(A⊕B)</span>
+          <span class="formula-chip">Y = Σ D<sub>i</sub>·(S==i) mux</span>
+          <span class="formula-chip">decoder: Y<sub>i</sub>=1 iff addr=i</span>
+          <span class="formula-chip">priority encoder: highest active wins</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the ALU:</strong> add/subtract/compare/mux-shift in a CPU datapath are these blocks with control lines. “ALU slices” in textbooks are ripple adders plus a mux steering operands — nothing more exotic.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#b49ae0" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Sequential Circuits<br><span class="text-accent">circuits that remember.</span></h2>
+          <p class="section-lead">Feed outputs back as inputs and logic gains memory. A cross-coupled-gate latch holds one bit; a clocked flip-flop samples it cleanly; chains of them count, shift and store. Clock the labs below edge by edge — sequential timing only makes sense in motion.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FLIP-FLOP EXPLORER</span></div>
+            <h3 class="lab-title">Clock it. Watch Q obey (or not)</h3>
+            <canvas id="ffCv" class="cv cv--med" aria-label="Waveforms of clock, inputs and Q for the selected flip-flop"></canvas>
+            <div class="seg-row" role="group" aria-label="Flip-flop type">
+              <button type="button" class="seg-btn is-on" data-ff="d">D</button>
+              <button type="button" class="seg-btn" data-ff="jk">JK</button>
+              <button type="button" class="seg-btn" data-ff="t">T</button>
+              <button type="button" class="seg-btn" data-ff="sr">SR</button>
+            </div>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="ffD" aria-pressed="false">D = 0</button>
+              <button type="button" class="toggle-btn" id="ffJ" aria-pressed="false">J = 0</button>
+              <button type="button" class="toggle-btn" id="ffK" aria-pressed="false">K = 0</button>
+              <button type="button" class="toggle-btn" id="ffT" aria-pressed="false">T = 0</button>
+              <button type="button" class="toggle-btn" id="ffS" aria-pressed="false">S = 0</button>
+              <button type="button" class="toggle-btn" id="ffR" aria-pressed="false">R = 0</button>
+            </div>
+            <div class="btn-row"><button type="button" class="btn btn--primary btn--sm" id="ffClk" style="margin-top:0">Clock ↑ edge</button></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Q now</span><span class="readout-value" id="ffQ">0</span></div>
+              <div class="readout"><span class="readout-label">Character table verdict</span><span class="readout-value readout-value--sm" id="ffVerdict">—</span></div>
+            </div>
+            <p class="lab-note">Edge-triggered D: Q⁺=D at the rising edge only, immune to mid-cycle changes. JK with J=K=1 toggles — the counter builder. SR with S=R=1 is forbidden (race to an unknown state): the reason JK exists.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · COUNTER &amp; SHIFT REGISTER</span></div>
+            <h3 class="lab-title">Four flip-flops, five personalities</h3>
+            <p class="led-label">Q3 Q2 Q1 Q0 (left = MSB)</p>
+            <div class="leds" id="cntLeds"></div>
+            <div class="seg-row" role="group" aria-label="Counter mode">
+              <button type="button" class="seg-btn is-on" data-cnt="up">Up counter</button>
+              <button type="button" class="seg-btn" data-cnt="down">Down counter</button>
+              <button type="button" class="seg-btn" data-cnt="shift">Shift register</button>
+              <button type="button" class="seg-btn" data-cnt="ring">Ring counter</button>
+              <button type="button" class="seg-btn" data-cnt="lfsr">LFSR</button>
+            </div>
+            <div class="gate-pad"><button type="button" class="toggle-btn" id="cntIn" aria-pressed="false">Serial in = 0</button></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary btn--sm" id="cntClk" style="margin-top:0">Clock ↑</button>
+              <button type="button" class="seg-btn seg-btn--mini" id="cntReset">Reset</button>
+            </div>
+            <canvas id="cntCv" class="cv cv--xs" style="margin-top:14px" aria-label="History strip of counter states"></canvas>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Value</span><span class="readout-value" id="cntVal">0</span></div>
+              <div class="readout"><span class="readout-label">Modulus / cycle</span><span class="readout-value readout-value--sm" id="cntMod">16 (0–15)</span></div>
+            </div>
+            <p class="lab-note" id="cntNote">Mod-16 up counter: the Unit-1 hero circuit, built from T flip-flops. Ring counter cycles one hot bit; LFSR (XOR feedback) cycles through pseudo-random states — maximal length 2ⁿ−1 for a 4-bit.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">D: Q⁺ = D</span>
+          <span class="formula-chip">JK: J=K=1 ⇒ toggle</span>
+          <span class="formula-chip">T: Q⁺ = T⊕Q</span>
+          <span class="formula-chip">modulus = states per cycle</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — counters run the world’s clocks:</strong> timers in microcontrollers, baud-rate generators in UARTs, frequency dividers in every PLL — all are this unit’s counters with a terminal-count reset.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Finite State Machines &amp; Timing<br><span class="text-accent">plans, drawn as circles.</span></h2>
+          <p class="section-lead">Any sequential behaviour — sequence detectors, traffic lights, protocol controllers — is a finite state machine: states, transitions on inputs, outputs Moore (in state) or Mealy (on transition). Draw it, drive it below, then meet the timing hazards that break naive drawings.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SEQUENCE DETECTOR “101”</span></div>
+            <h3 class="lab-title">Drive the state diagram</h3>
+            <canvas id="fsmCv" class="cv cv--med" aria-label="State diagram of the 101 sequence detector with current state highlighted"></canvas>
+            <div class="seg-row" role="group" aria-label="Machine type">
+              <button type="button" class="seg-btn is-on" data-fsm="moore">Moore</button>
+              <button type="button" class="seg-btn" data-fsm="mealy">Mealy</button>
+            </div>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="fsm0">Feed 0</button>
+              <button type="button" class="toggle-btn" id="fsm1">Feed 1</button>
+              <button type="button" class="seg-btn seg-btn--mini" id="fsmReset">Reset</button>
+            </div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">State</span><span class="readout-value" id="fsmState">S0</span></div>
+              <div class="readout"><span class="readout-label">Output Z</span><span class="readout-value" id="fsmZ">0</span></div>
+              <div class="readout"><span class="readout-label">Detections</span><span class="readout-value" id="fsmCount">0</span></div>
+              <div class="readout"><span class="readout-label">Bits fed</span><span class="readout-value readout-value--sm" id="fsmBits">—</span></div>
+            </div>
+            <p class="lab-note">Feed 1-0-1 twice and watch overlapping detection continue (10101 contains “101” twice). Moore asserts Z in the accept state; Mealy asserts it on the transition itself — one clock earlier, at the price of combinational output.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · STATIC HAZARD &amp; GLITCH</span></div>
+            <h3 class="lab-title">When “always 1” blinks 0</h3>
+            <canvas id="hazCv" class="cv cv--med" aria-label="Timing diagram showing a glitch pulse caused by unequal gate delays"></canvas>
+            <div class="ctl"><label for="hazDelay">Gate delay mismatch Δt <output id="hazDelayVal">2 ns</output></label>
+              <input type="range" id="hazDelay" min="0" max="5" step="1" value="2"></div>
+            <div class="seg-row" role="group" aria-label="Hazard type">
+              <button type="button" class="seg-btn is-on" data-haz="static1">Static-1: F=A+ĀB</button>
+              <button type="button" class="seg-btn" data-haz="static0">Static-0: F=A·(Ā+B)</button>
+              <button type="button" class="seg-btn" data-haz="dyn">Dynamic</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Glitch width</span><span class="readout-value" id="hazW">—</span></div>
+              <div class="readout"><span class="readout-label">Fix</span><span class="readout-value readout-value--sm" id="hazFix">add consensus term AB</span></div>
+            </div>
+            <p class="lab-note">F=A+ĀB should stay 1 while A=1, but Ā lags A through its inverter: for Δt the OR sees 0·…·0 and blinks. Covering the transition with the consensus term AB (F=A+ĀB+AB) makes both paths “1” — redundancy as insurance.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">Moore: Z = Z(state)</span>
+          <span class="formula-chip">Mealy: Z = Z(state, input)</span>
+          <span class="formula-chip">glitch width ≈ Δt (delay mismatch)</span>
+          <span class="formula-chip">consensus: AB + ĀC + BC = AB + ĀC</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — FSMs are controllers:</strong> vending machines, elevator logic, UART baud controllers, CPU control units — all specified as state diagrams first, encoded as flip-flops + next-state logic second. Verilog `case` statements are FSMs in text (Unit 6).</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Memory, ADC/DAC &amp; HDL<br><span class="text-accent">bridging bits and the real world.</span></h2>
+          <p class="section-lead">Storage arrays trade capacity for speed (ROM→SRAM→DRAM); converters trade resolution for bandwidth. This unit tours the array, climbs the quantisation staircase, and reads one Verilog module — the doorway to the VLSI subject.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · MEMORY ARRAY EXPLORER</span></div>
+            <h3 class="lab-title">Address it, read it, write it</h3>
+            <canvas id="memCv" class="cv cv--sm" aria-label="Memory array with the addressed row highlighted"></canvas>
+            <div class="ctl"><label for="memAddr">Address <output id="memAddrVal">5</output></label>
+              <input type="range" id="memAddr" min="0" max="15" step="1" value="5"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Word at address</span><span class="readout-value readout-value--sm" id="memWord">—</span></div>
+              <div class="readout"><span class="readout-label">Type</span><span class="readout-value readout-value--sm" id="memType">RAM</span></div>
+            </div>
+            <p class="lab-note">16 words × 4 bits: decoder energises one row, sense amps read the word. ROM ships pre-programmed (mask/fuse); SRAM holds bits in flip-flops (fast, per-bit cost high); DRAM stores charge on capacitors (dense, needs refresh) — the hierarchy every computer is built on.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ADC QUANTISATION</span></div>
+            <h3 class="lab-title">Reality, rounded to 2ⁿ levels</h3>
+            <canvas id="adcCv" class="cv cv--med" aria-label="Analog sine and its quantized staircase version"></canvas>
+            <div class="ctl"><label for="adcBits">Resolution <output id="adcBitsVal">3 bits</output></label>
+              <input type="range" id="adcBits" min="1" max="6" step="1" value="3"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Levels 2ⁿ</span><span class="readout-value" id="adcLevels">—</span></div>
+              <div class="readout"><span class="readout-label">LSB size</span><span class="readout-value" id="adcLsb">—</span></div>
+              <div class="readout"><span class="readout-label">Max error</span><span class="readout-value" id="adcErr">—</span></div>
+              <div class="readout"><span class="readout-label">SNR ≈ 6.02n+1.76 dB</span><span class="readout-value" id="adcSnr">—</span></div>
+            </div>
+            <p class="lab-note">Each added bit halves the step (LSB) and buys ≈6 dB of SNR. The staircase error is quantisation noise — irreducible, but dwarfed by analog noise once n is large enough. DACs run this film backwards: code → voltage.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">levels = 2ⁿ · LSB = V<sub>FS</sub>/2ⁿ</span>
+          <span class="formula-chip">max error = LSB/2</span>
+          <span class="formula-chip">SNR<sub>q</sub> ≈ 6.02n + 1.76 dB</span>
+          <span class="formula-chip">DRAM refresh every few ms</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — from this page to VLSI:</strong> the counter (U4) and FSM (U5) written in Verilog, synthesised to gates, laid out as CMOS — that pipeline is the VLSI subject. Digital electronics is its front-end language.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Numbers become bits → bits obey Boolean laws → laws become combinational blocks → feedback gives memory → memory follows state plans → plans store data and talk to analog. A CPU is this page, clocked at gigahertz.</p>
+          <p class="journey-sign">Analog is continuous doubts. Digital is decisions — repeated billions of times a second.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Digital Electronics &amp; Logic Design<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="digital.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Signal Processing — interactive labs on DFT & windowing, FFT butterflies & overlap-add, FIR window design, Butterworth IIR & bilinear transform, decimation & wavelets, and fixed-point arithmetic.">
+  <title>DSP — teaching machines to listen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-dsp" style="--unit:#7de0a3">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · DFT &amp; Windowing</a>
+    <a href="#u2">Unit 2 · FFT &amp; Fast Convolution</a>
+    <a href="#u3">Unit 3 · FIR Design</a>
+    <a href="#u4">Unit 4 · IIR Design</a>
+    <a href="#u5">Unit 5 · Multirate &amp; Wavelets</a>
+    <a href="#u6">Unit 6 · Fixed-Point &amp; Processors</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="DSP introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Listen, filter,</span>
+          <span class="hero-title-line hero-title-line--accent">understand — in code.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Digital Signal Processing</strong> turns sampled signals into spectra and decisions:
+          DFT brackets that leak, windows that tame them, FFTs that fly, FIR taps you design by choosing a window,
+          IIR poles placed by bilinear maps. Every tradeoff below is a slider away.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">57</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">84</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#7de0a3">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · A SPECTRUM ANALYSER</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>bins dancing</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated spectrum bars of a multi-tone signal"></canvas>
+          <p class="lab-note">Bars are DFT bins; two tones sing, noise floor breathes beneath. <strong class="text-soft">This picture is DSP’s home screen</strong> — audio meters, radio scans and vibration monitors all start here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">From samples to systems.</span></h2>
+          <p class="section-lead">DFT done right (windows!) → FFT speed → FIR design by windows → IIR design by pole maps → multirate efficiency and wavelets → fixed-point reality on DSP chips. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u1">
+            <span class="rm-num">01</span><h3>DFT, DTFT &amp; Windowing</h3><p>Bins, leakage, zero-padding — and windows that fix leakage.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>FFT &amp; Fast Convolution</h3><p>Butterflies, bit-reversal, overlap-add/save — N log N wins.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u3">
+            <span class="rm-num">03</span><h3>FIR Filter Design</h3><p>Window method, linear phase, Parks–McClellan intuition.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u4">
+            <span class="rm-num">04</span><h3>IIR Filter Design</h3><p>Butterworth, Chebyshev, bilinear warping — poles in z.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>Multirate &amp; Transforms</h3><p>Decimation, interpolation, DCT, Haar wavelets, filter banks.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>Processors, Fixed-Point &amp; Apps</h3><p>Q-formats, MACs, echo/noise — DSP on real chips.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="DSP units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 DFT</a>
+          <a href="#u2" data-spy="2">U2 FFT</a>
+          <a href="#u3" data-spy="3">U3 FIR</a>
+          <a href="#u4" data-spy="4">U4 IIR</a>
+          <a href="#u5" data-spy="5">U5 Multirate</a>
+          <a href="#u6" data-spy="6">U6 Fixed-Point</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 84 topics… e.g. leakage, Butterworth, decimation" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “Hann”, “overlap-add” or “bilinear”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#7de0a3" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">DFT, DTFT &amp; Windowing<br><span class="text-accent">spectra without the smear.</span></h2>
+          <p class="section-lead">The DFT samples the DTFT at N bins — finite records leak energy across bins unless tones land exactly on bins. Windows (shaped tapers) trade main-lobe width for sidelobe suppression. Zero-padding interpolates; it never adds information. Signals U6 started this; here it gets professional.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · DFT + WINDOWS</span></div>
+            <h3 class="lab-title">Off-bin tones leak — windows plug it</h3>
+            <canvas id="u1Cv" class="cv cv--med" aria-label="DFT magnitude with selectable windows showing leakage suppression"></canvas>
+            <div class="seg-row" role="group" aria-label="Window">
+              <button type="button" class="seg-btn is-on" data-win="rect">Rectangular</button>
+              <button type="button" class="seg-btn" data-win="hann">Hann</button>
+              <button type="button" class="seg-btn" data-win="hamm">Hamming</button>
+              <button type="button" class="seg-btn" data-win="black">Blackman</button>
+            </div>
+            <div class="ctl"><label for="dftN1">DFT size N <output id="dftN1Val">32</output></label>
+              <input type="range" id="dftN1" min="16" max="128" step="16" value="32"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Peak bin</span><span class="readout-value" id="u1Peak">—</span></div>
+              <div class="readout"><span class="readout-label">Sidelobe level</span><span class="readout-value readout-value--sm" id="u1SL">−13 dB</span></div>
+            </div>
+            <p class="lab-note">Tone sits between bins (worst case). Rectangular: sharpest main lobe, sidelobes only −13 dB — leakage everywhere. Hann: −31 dB sidelobes, lobe 2× wider. Blackman: −58 dB, widest lobe. Pick by neighbour dynamic range, not habit.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · CIRCULAR vs LINEAR CONVOLUTION</span></div>
+            <h3 class="lab-title">Wrap-around bites without padding</h3>
+            <canvas id="u1bCv" class="cv cv--sm" aria-label="Linear and circular convolution results compared"></canvas>
+            <div class="seg-row" role="group" aria-label="Convolution type">
+              <button type="button" class="seg-btn is-on" data-conv="circ">Circular (N=6)</button>
+              <button type="button" class="seg-btn" data-conv="lin">Linear (padded)</button>
+            </div>
+            <div class="verdict" id="u1bOut">Circular: tail wraps onto head.</div>
+            <p class="lab-note">DFT multiplication is circular convolution: output samples beyond N−1 fold back and corrupt the head. Zero-pad both sequences to ≥L+M−1 and circular ≡ linear. Every FFT filter (U2) pads for this reason.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">X[k]=Σx[n]e<sup>−j2πkn/N</sup></span>
+          <span class="formula-chip">Δf = f<sub>s</sub>/N</span>
+          <span class="formula-chip">window sidelobes: Rect −13 · Hann −31 dB</span>
+          <span class="formula-chip">pad ≥ L+M−1</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — spectrum analysers:</strong> every FFT analyser window choice (Hann for general, flat-top for amplitude accuracy, Blackman–Harris for radar) is this lab with a price tag.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">FFT &amp; Fast Convolution<br><span class="text-accent">N log N beats N².</span></h2>
+          <p class="section-lead">DFT costs N² operations — FFT’s divide-and-conquer (even/odd split, butterfly recombinations, twiddle sharing) costs N·log₂N. At N=8192 that is a 600× speedup: the algorithm that made DSP a product category.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FFT BUTTERFLY STAGES (N=8)</span></div>
+            <h3 class="lab-title">Three stages do all the work</h3>
+            <canvas id="u2Cv" class="cv cv--med" aria-label="Radix-2 FFT butterfly diagram with stages highlighted"></canvas>
+            <div class="seg-row" role="group" aria-label="Stage">
+              <button type="button" class="seg-btn is-on" data-stage="1">Stage 1</button>
+              <button type="button" class="seg-btn" data-stage="2">Stage 2</button>
+              <button type="button" class="seg-btn" data-stage="3">Stage 3</button>
+              <button type="button" class="seg-btn" data-stage="0">All</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Complex multiplies</span><span class="readout-value" id="u2Mult">12</span></div>
+              <div class="readout"><span class="readout-label">vs direct DFT N²</span><span class="readout-value" id="u2Direct">64</span></div>
+            </div>
+            <p class="lab-note">Each butterfly: X = A + W·B, Y = A − W·B (W=twiddle e<sup>−j2πkn/N</sup>). Stage spans double each time (1,2,4). Bit-reversed input order feeds the same graph — hardware FFTs are this picture in silicon.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · OVERLAP-ADD BLOCK CONVOLUTION</span></div>
+            <h3 class="lab-title">Long signals via FFT blocks</h3>
+            <canvas id="u2bCv" class="cv cv--sm" aria-label="Input blocks and overlapped output segments of overlap-add convolution"></canvas>
+            <div class="ctl"><label for="ovBlock">Block length L <output id="ovBlockVal">8</output></label>
+              <input type="range" id="ovBlock" min="4" max="16" step="2" value="8"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Blocks for 48 samples</span><span class="readout-value" id="ovBlocks">—</span></div>
+              <div class="readout"><span class="readout-label">Overlap per block</span><span class="readout-value" id="ovOverlap">M−1 = 3</span></div>
+            </div>
+            <p class="lab-note">Chop input into L-blocks, FFT-convolve each with h (length M), overlap-add the tails (M−1 samples). Overlap-save instead discards the corrupted head of each circular result. Either way: streaming long signals at FFT speed, block by block.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">N log₂N vs N² ops</span>
+          <span class="formula-chip">butterfly: A±W·B</span>
+          <span class="formula-chip">bit-reversal permutation</span>
+          <span class="formula-chip">overlap-add tail = M−1</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — audio effects &amp; SDR:</strong> convolution reverb, FFT denoise and OFDM demodulation (Comms) all run overlap-add/FFT blocks. 44.1 kHz audio with 1024-point FFTs costs less than a milliwatt — Cooley–Tukey made modern DSP possible (1965!).</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#7dd3e0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">FIR Filter Design<br><span class="text-accent">taps you choose, phase you keep.</span></h2>
+          <p class="section-lead">FIR filters are finite impulse responses: symmetric taps give exact linear phase (constant delay (N−1)/2 samples), unconditional stability, and easy precision. The window method designs them from the ideal sinc — window choice sets ripple vs transition width.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · WINDOW-METHOD FIR DESIGNER</span></div>
+            <h3 class="lab-title">Ideal sinc × window = practical filter</h3>
+            <canvas id="u3Cv" class="cv cv--med" aria-label="Magnitude response of window-designed FIR lowpass filters"></canvas>
+            <div class="ctl"><label for="firFc">Cutoff ω<sub>c</sub> <output id="firFcVal">0.30π</output></label>
+              <input type="range" id="firFc" min="0.08" max="0.45" step="0.01" value="0.30"></div>
+            <div class="ctl"><label for="firN">Taps N <output id="firNVal">31</output></label>
+              <input type="range" id="firN" min="11" max="63" step="2" value="31"></div>
+            <div class="seg-row" role="group" aria-label="Window">
+              <button type="button" class="seg-btn is-on" data-fwin="rect">Rectangular</button>
+              <button type="button" class="seg-btn" data-fwin="hann">Hann</button>
+              <button type="button" class="seg-btn" data-fwin="hamm">Hamming</button>
+              <button type="button" class="seg-btn" data-fwin="black">Blackman</button>
+            </div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Passband ripple δ₁</span><span class="readout-value readout-value--sm" id="firRip1">—</span></div>
+              <div class="readout"><span class="readout-label">Stopband att.</span><span class="readout-value" id="firAtt">—</span></div>
+              <div class="readout"><span class="readout-label">Transition width</span><span class="readout-value readout-value--sm" id="firTrans">—</span></div>
+              <div class="readout"><span class="readout-label">Group delay</span><span class="readout-value" id="firDelay">15 spl</output></div>
+            </div>
+            <p class="lab-note">Rectangular: narrowest transition, ripples ±9% (Gibbs again). Hamming: −53 dB stopband, wider transition. More taps narrow transition at fixed window, never fix Gibbs. Parks–McClellan (equiripple) minimises max error — the pro tool.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · LINEAR PHASE &amp; SYMMETRIC TAPS</span></div>
+            <h3 class="lab-title">h[n]=h[N−1−n] ⇒ zero distortion of shape</h3>
+            <canvas id="u3bCv" class="cv cv--sm" aria-label="Symmetric FIR impulse response with centre tap marked"></canvas>
+            <div class="seg-row" role="group" aria-label="Filter type">
+              <button type="button" class="seg-btn is-on" data-ftype="lp">Lowpass</button>
+              <button type="button" class="seg-btn" data-ftype="hp">Highpass</button>
+              <button type="button" class="seg-btn" data-ftype="bp">Bandpass</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Symmetry</span><span class="readout-value readout-value--sm" id="firSym">Type I (odd N)</span></div>
+              <div class="readout"><span class="readout-label">Delay (N−1)/2</span><span class="readout-value" id="firSymDelay">15 samples</span></div>
+            </div>
+            <p class="lab-note">Type-I (odd length, symmetric) has no forced zeros; even-length symmetric (Type II) forces a zero at π — no highpass at Nyquist. The price of perfect linear phase: latency (N−1)/2 samples, always.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">h<sub>d</sub>[n] = (ω<sub>c</sub>/π)sinc(ω<sub>c</sub>(n−α))</span>
+          <span class="formula-chip">h = h<sub>d</sub>·w (windowed)</span>
+          <span class="formula-chip">delay = (N−1)/2 samples</span>
+          <span class="formula-chip">H(e<sup>jω</sup>) = e<sup>−jωα</sup>·real (linear phase)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — audio &amp; image filtering:</strong> FIR rulers every application needing exact phase (measurement mics, imaging) or guaranteed stability. Its cousin IIR (next unit) trades phase purity for far fewer taps.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#b49ae0" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">IIR Filter Design<br><span class="text-accent">few poles, sharp edges.</span></h2>
+          <p class="section-lead">IIR reuses analogue prototypes (Butterworth maximally flat, Chebyshev equiripple, elliptic sharpest) mapped to z by impulse-invariance or bilinear transform. A 4th-order IIR can match a 100-tap FIR’s transition — paying with nonlinear phase and stability care.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BUTTERWORTH MAGNITUDE</span></div>
+            <h3 class="lab-title">Maximally flat, −3 dB at f<sub>c</sub></h3>
+            <canvas id="u4Cv" class="cv cv--med" aria-label="Butterworth lowpass magnitude responses for several orders"></canvas>
+            <div class="ctl"><label for="iirN">Order n <output id="iirNVal">4</output></label>
+              <input type="range" id="iirN" min="1" max="8" step="1" value="4"></div>
+            <div class="ctl"><label for="iirFc">Cutoff f<sub>c</sub> <output id="iirFcVal">0.20 f<sub>s</sub></output></label>
+              <input type="range" id="iirFc" min="0.05" max="0.45" step="0.01" value="0.20"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Attenuation @ 2f<sub>c</sub></span><span class="readout-value" id="iirAtt2">—</span></div>
+              <div class="readout"><span class="readout-label">Roll-off</span><span class="readout-value" id="iirRoll">−80 dB/dec</span></div>
+            </div>
+            <p class="lab-note">|H(jΩ)|²=1/(1+(Ω/Ω<sub>c</sub>)<sup>2n</sup>): order doubles slope steepness (−20n dB/dec). Chebyshev trades passband ripple for sharper knees at same order; elliptic adds stopband zeros (sharpest, most sensitive).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BILINEAR TRANSFORM MAP</span></div>
+            <h3 class="lab-title">s-plane → z-plane, no aliasing (warped)</h3>
+            <canvas id="u4bCv" class="cv cv--med" aria-label="Bilinear mapping of an analogue pole into the z-plane"></canvas>
+            <div class="ctl"><label for="bilSig">Analogue pole σ <output id="bilSigVal">-1.0</output></label>
+              <input type="range" id="bilSig" min="-3" max="2" step="0.1" value="-1"></div>
+            <div class="ctl"><label for="bilOm">Analogue pole ω₀ <output id="bilOmVal">2.0</output></label>
+              <input type="range" id="bilOm" min="0" max="6" step="0.2" value="2"></div>
+            <div class="ctl"><label for="bilT">Sample period T <output id="bilTVal">0.25 s</output></label>
+              <input type="range" id="bilT" min="0.05" max="0.8" step="0.05" value="0.25"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Digital pole z</span><span class="readout-value readout-value--sm" id="bilZ">—</span></div>
+              <div class="readout"><span class="readout-label">Warped Ω<sub>a</sub>→ω<sub>d</sub></span><span class="readout-value readout-value--sm" id="bilWarp">—</span></div>
+            </div>
+            <p class="lab-note">z=(1+sT/2)/(1−sT/2): LHP↔unit disk bijectively (stable stays stable, no aliasing) at the price of frequency warping ω<sub>d</sub>=(2/T)tan(ω<sub>a</sub>T/2) — prewarp critical frequencies to compensate.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">|H|² = 1/(1+(Ω/Ω<sub>c</sub>)<sup>2n</sup>) Butterworth</span>
+          <span class="formula-chip">z = (1+sT/2)/(1−sT/2) bilinear</span>
+          <span class="formula-chip">ω<sub>d</sub> = (2/T)·tan(ω<sub>a</sub>T/2) warp</span>
+          <span class="formula-chip">stable ⟺ poles |z|&lt;1</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — audio EQ &amp; control:</strong> parametric EQ bands and anti-alias filters are biquad IIRs — two poles, two zeros, coefficients from these prototypes (Embedded audio chains).</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Multirate &amp; Transforms<br><span class="text-accent">change rate, change basis.</span></h2>
+          <p class="section-lead">Decimation discards samples (after anti-alias filtering/expanding the spectrum correctly), interpolation inserts them; DCT compacts image energy (JPEG), Haar wavelets localise in time-frequency simultaneously. Filter banks unify multirate and wavelet views.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · DECIMATION BY L</span></div>
+            <h3 class="lab-title">Filter first, then drop samples</h3>
+            <canvas id="u5Cv" class="cv cv--med" aria-label="Spectrum folding under decimation with and without anti-alias filtering"></canvas>
+            <div class="seg-row" role="group" aria-label="Anti-alias filter">
+              <button type="button" class="seg-btn is-on" data-aaf="on">Anti-alias ON</button>
+              <button type="button" class="seg-btn" data-aaf="off">Anti-alias OFF</button>
+            </div>
+            <div class="ctl"><label for="decL">Decimation factor L <output id="decLVal">2</output></label>
+              <input type="range" id="decL" min="2" max="4" step="1" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">New Nyquist</span><span class="readout-value" id="decNyq">f<sub>s</sub>/4</span></div>
+              <div class="readout"><span class="readout-label">Aliased content</span><span class="readout-value readout-value--sm" id="decAlias">none (filtered)</span></div>
+            </div>
+            <p class="lab-note">Keep every L-th sample: spectrum compresses L× — content above new Nyquist folds in as aliases (pink ghosts when OFF). Anti-alias filter (cutoff f<sub>s</sub>/2L) first; polyphase structures make it cheap. CDs decimate 256× from 11 MHz sigma-delta bitstreams.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · HAAR WAVELET DECOMPOSITION</span></div>
+            <h3 class="lab-title">Averages carry on, differences localise</h3>
+            <canvas id="u5bCv" class="cv cv--sm" aria-label="Haar wavelet decomposition stages of the selected signal"></canvas>
+            <div class="seg-row" role="group" aria-label="Signal">
+              <button type="button" class="seg-btn is-on" data-haar="step">Step edge</button>
+              <button type="button" class="seg-btn" data-haar="burst">Sine burst</button>
+              <button type="button" class="seg-btn" data-haar="spike">Spike</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Level-1 detail energy</span><span class="readout-value" id="haarE">—</span></div>
+              <div class="readout"><span class="readout-label">Compression hint</span><span class="readout-value readout-value--sm" id="haarHint">—</span></div>
+            </div>
+            <p class="lab-note">Pairwise (a+b)/√2 averages, (a−b)/√2 details; recurse on averages. Step edge: detail energy concentrates at the jump (one big coefficient) — wavelets localise what Fourier smears. JPEG2000’s engine.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">decimate: filter f<sub>s</sub>/2L → ↓L</span>
+          <span class="formula-chip">interpolate: ↑L → filter</span>
+          <span class="formula-chip">DCT-II energy compaction</span>
+          <span class="formula-chip">Haar: (a±b)/√2</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — sample-rate conversion:</strong> every 44.1↔48 kHz music conversion and software-radio downconverter is anti-alias filter + decimate/interpolate (polyphase). Speed and fidelity both won.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Processors, Fixed-Point &amp; Applications<br><span class="text-accent">DSP meets silicon budgets.</span></h2>
+          <p class="section-lead">Real DSP chips trade floating-point ease for MAC throughput and watts: fixed-point Q-formats quantise every multiply, saturation/overflow rules lurk, and application chains (echo cancel, noise reduction) stitch the whole subject together.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FIXED-POINT QUANTISATION</span></div>
+            <h3 class="lab-title">Bits are accuracy, bits are money</h3>
+            <canvas id="u6Cv" class="cv cv--med" aria-label="Signal quantised at selectable wordlengths"></canvas>
+            <div class="ctl"><label for="fxBits">Wordlength <output id="fxBitsVal">8 bits</output></label>
+              <input type="range" id="fxBits" min="2" max="16" step="1" value="8"></div>
+            <div class="seg-row" role="group" aria-label="Q format">
+              <button type="button" class="seg-btn is-on" data-qfmt="q15">Q1.15 (16-bit float-ish)</button>
+              <button type="button" class="seg-btn" data-qfmt="q7">Q1.7 (8-bit)</button>
+              <button type="button" class="seg-btn" data-qfmt="q3">Q1.3 (4-bit)</button>
+            </div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Step Δ = 2⁻ⁿ</span><span class="readout-value readout-value--sm" id="fxStep">—</span></div>
+              <div class="readout"><span class="readout-label">SNR ≈ 6.02n+1.76</span><span class="readout-value" id="fxSnr">—</span></div>
+              <div class="readout"><span class="readout-label">Range</span><span class="readout-value readout-value--sm" id="fxRange">±1</span></div>
+              <div class="readout"><span class="readout-label">Overflow risk</span><span class="readout-value readout-value--sm" id="fxOv">headroom needed</span></div>
+            </div>
+            <p class="lab-note">Q1.15: step 2⁻¹⁵, ~90 dB SNR, range (−1,1): signals must be scaled (headroom!) or they wrap/saturate — scaling analysis is fixed-point design. MACs accumulate in wide registers (40-bit) to dodge intermediate overflow.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · MOVING-AVERAGE DENOISE</span></div>
+            <h3 class="lab-title">Average M samples: noise ÷√M</h3>
+            <canvas id="u6bCv" class="cv cv--sm" aria-label="Noisy signal and moving-average filtered output"></canvas>
+            <div class="ctl"><label for="denM">Window M <output id="denMVal">9</output></label>
+              <input type="range" id="denM" min="1" max="41" step="2" value="9"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Noise reduction</span><span class="readout-value" id="denRed">≈ 3× (9.5 dB)</span></div>
+              <div class="readout"><span class="readout-label">Delay added</span><span class="readout-value" id="denDelay">4 samples</span></div>
+            </div>
+            <p class="lab-note">The simplest FIR (Unit 3, rectangular window): white noise variance falls /M, slow signal passes. Cost: (M−1)/2 sample delay and sinc-like stopband leakage — adaptive filters (PTSP U3 Wiener) improve on this exactly where it fails.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">Q1.15 step = 2⁻¹⁵</span>
+          <span class="formula-chip">SNR<sub>q</sub> ≈ 6.02n + 1.76 dB</span>
+          <span class="formula-chip">MAC: accumulate wide</span>
+          <span class="formula-chip">noise ÷√M (averaging)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the full chain:</strong> anti-alias (U5) → ADC (Embedded) → fixed-point FIR/IIR (U3/U4) → FFT features (U2) → decisions, all at milliwatts on a DSP core. This unit prices every stage.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>DFT measures spectra (windows for honesty) → FFT makes it fast enough for blocks → FIR shapes responses exactly → IIR shapes them cheaply → multirate/wavelets re-time and re-basis → fixed-point silicon ships it. A hearing aid is this page, smaller than a coin.</p>
+          <p class="journey-sign">Analog asks what the world is. DSP decides what to do about it — 48,000 times a second.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Digital Signal Processing<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="dsp.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

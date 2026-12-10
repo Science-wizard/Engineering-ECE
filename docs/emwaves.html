@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Electromagnetic Waves & Antennas — interactive labs on Maxwell's equations, plane waves & polarisation, reflection & skin effect, transmission lines & Smith chart, waveguides, and antenna radiation patterns.">
+  <title>EM Waves &amp; Antennas — launching signals into space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-emwaves" style="--unit:#7dd3e0">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · Maxwell</a>
+    <a href="#u2">Unit 2 · Plane Waves</a>
+    <a href="#u3">Unit 3 · Reflection &amp; Skin</a>
+    <a href="#u4">Unit 4 · Transmission Lines</a>
+    <a href="#u5">Unit 5 · Waveguides</a>
+    <a href="#u6">Unit 6 · Antennas</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="EM Waves introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Light, radio, gravity’s</span>
+          <span class="hero-title-line hero-title-line--accent">electric cousins.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Electromagnetic Waves &amp; Antennas</strong> is Maxwell’s equations turned into
+          engineering: waves that carry power through space, lines that guide them without loss,
+          guides that pipe them, and antennas that launch them. Drag frequencies, permittivities
+          and lengths — and watch fields propagate.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">58</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">86</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#7dd3e0">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · A PLANE WAVE TRAVELLING</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>E ⟂ H ⟂ k</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated uniform plane wave with electric and magnetic fields"></canvas>
+          <p class="lab-note">Electric field (cyan) and magnetic field (pink) march together through space at speed c, both perpendicular to travel. Their cross product is the Poynting vector: <strong class="text-soft">power flow</strong>. Unit 2 makes this quantitative.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">From fields to free space.</span></h2>
+          <p class="section-lead">Maxwell’s curls → waves in media → reflections and skin depth → guided lines and impedance transforms → pipes (waveguides) → radiators (antennas). Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u1">
+            <span class="rm-num">01</span><h3>Maxwell &amp; Static Fields</h3><p>Coulomb to curl: the four equations and what each one forbids.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>Uniform Plane Waves</h3><p>Propagation in media, intrinsic impedance, polarisation.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u3">
+            <span class="rm-num">03</span><h3>Reflection, Refraction &amp; Skin Effect</h3><p>Boundaries decide: Γ, Brewster, total internal reflection.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u4">
+            <span class="rm-num">04</span><h3>Transmission Lines</h3><p>Z₀, Γ rotation, VSWR and stub matching on the Smith chart.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>Waveguides</h3><p>TE₁₀ modes, cutoff, guide wavelength — pipes for microwaves.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>Antennas &amp; Radiation</h3><p>Dipoles, arrays, gain/directivity — launching waves.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/14</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="EM units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Maxwell</a>
+          <a href="#u2" data-spy="2">U2 Plane Waves</a>
+          <a href="#u3" data-spy="3">U3 Reflection</a>
+          <a href="#u4" data-spy="4">U4 Lines</a>
+          <a href="#u5" data-spy="5">U5 Waveguides</a>
+          <a href="#u6" data-spy="6">U6 Antennas</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 86 topics… e.g. Poynting, VSWR, cutoff" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “skin depth”, “TE10” or “dipole”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#7dd3e0" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Maxwell &amp; Static Fields<br><span class="text-accent">four laws run radio.</span></h2>
+          <p class="section-lead">Charges make E, currents make B, changing B makes E, changing E makes B. That last mutual bootstrapping — Maxwell’s addition — is why waves exist at all. Static fields first: flux, potentials, boundary rules.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · POINT-CHARGE FIELD</span></div>
+            <h3 class="lab-title">E points away; magnitude falls as 1/r²</h3>
+            <canvas id="u1Cv" class="cv cv--med" aria-label="Electric field arrows and equipotential circles around a point charge"></canvas>
+            <div class="seg-row" role="group" aria-label="Charge sign">
+              <button type="button" class="seg-btn is-on" data-charge="pos">+Q (source)</button>
+              <button type="button" class="seg-btn" data-charge="neg">−Q (sink)</button>
+            </div>
+            <div class="ctl"><label for="u1Q">Charge magnitude <output id="u1QVal">1.0 µC</output></label>
+              <input type="range" id="u1Q" min="0.2" max="3" step="0.1" value="1"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">E @ probe (r slider’s point)</span><span class="readout-value readout-value--sm" id="u1E">—</span></div>
+              <div class="readout"><span class="readout-label">Flux ∮E·dS = Q/ε₀</span><span class="readout-value readout-value--sm" id="u1Flux">—</span></div>
+            </div>
+            <p class="lab-note">Arrows are E; circles are equipotentials (E ⟂ circles everywhere). Gauss’s law: flux through ANY closed surface = enclosed charge/ε₀ — the reason field problems are solved by symmetry, not integration.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FARADAY: CHANGING B MAKES E</span></div>
+            <h3 class="lab-title">The curl that bootstraps radio</h3>
+            <canvas id="u1bCv" class="cv cv--med" aria-label="Changing magnetic flux inducing a circulating electric field"></canvas>
+            <div class="ctl"><label for="u1Rate">Rate of change dB/dt <output id="u1RateVal">2.0 T/s</output></label>
+              <input type="range" id="u1Rate" min="0" max="5" step="0.25" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">EMF ∮E·dl = −dΦ/dt</span><span class="readout-value" id="u1Emf">—</span></div>
+              <div class="readout"><span class="readout-label">Sign (Lenz)</span><span class="readout-value readout-value--sm" id="u1Lenz">opposes change</span></div>
+            </div>
+            <p class="lab-note">Dots = B surging out of the page faster (bigger/brighter with dB/dt); the cyan loop is the E it induces, circulating to oppose the change (Lenz). Run it backwards (Ampère–Maxwell) and E changing makes B: the loop closes, and the wave is born.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">∇·E = ρ/ε₀ (Gauss)</span>
+          <span class="formula-chip">∮E·dl = −dΦ<sub>B</sub>/dt (Faraday)</span>
+          <span class="formula-chip">∇×H = J + ∂D/∂t (Ampère–Maxwell)</span>
+          <span class="formula-chip">∇·B = 0 (no monopoles)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>From statics to waves in one step:</strong> set ρ=J=0 (empty space) and Maxwell’s curls still couple E and B — solutions are self-propagating waves at c=1/√(ε₀μ₀). Unit 2 cashes this in.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Uniform Plane Waves<br><span class="text-accent">E, H and travel, perpendicular.</span></h2>
+          <p class="section-lead">In a uniform medium a plane wave E=E₀cos(ωt−kz)â<sub>x</sub> rides with H alongside, ratio η=√(μ/ε) — 377 Ω in free space. Lossy media make k complex: amplitude decays while phase runs. Polarisation is the E-tip’s daily path.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · PROPAGATION IN MEDIA</span></div>
+            <h3 class="lab-title">Slower, shorter, (sometimes) fading</h3>
+            <canvas id="u2Cv" class="cv cv--med" aria-label="Plane wave in the selected medium showing wavelength and attenuation"></canvas>
+            <div class="seg-row" role="group" aria-label="Medium">
+              <button type="button" class="seg-btn is-on" data-med="free">Free space</button>
+              <button type="button" class="seg-btn" data-med="diel">Dielectric ε<sub>r</sub>=4</button>
+              <button type="button" class="seg-btn" data-med="lossy">Lossy (σ=0.1)</button>
+            </div>
+            <div class="ctl"><label for="u2Freq">Frequency <output id="u2FreqVal">3 GHz</output></label>
+              <input type="range" id="u2Freq" min="0.3" max="10" step="0.1" value="3"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">λ in medium</span><span class="readout-value" id="u2Lam">—</span></div>
+              <div class="readout"><span class="readout-label">η (intrinsic)</span><span class="readout-value" id="u2Eta">—</span></div>
+              <div class="readout"><span class="readout-label">v<sub>p</sub></span><span class="readout-value" id="u2Vp">—</span></div>
+              <div class="readout"><span class="readout-label">α (attenuation)</span><span class="readout-value readout-value--sm" id="u2Alpha">—</span></div>
+            </div>
+            <p class="lab-note">Dielectric: λ shrinks by √ε<sub>r</sub>=2, η halves to 188 Ω, no loss. Lossy σ: k acquires α — the wave visibly decays across the plot, and E/H slip out of phase (η complex). Conductors (next unit) take this to the skin-depth limit.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · POLARISATION</span></div>
+            <h3 class="lab-title">Trace the E-tip: what shape?</h3>
+            <canvas id="u2bCv" class="cv cv--med" aria-label="Lissajous trace of the electric field tip showing polarisation"></canvas>
+            <div class="ctl"><label for="u2Ey">E<sub>y</sub> amplitude (rel.) <output id="u2EyVal">0.0</output></label>
+              <input type="range" id="u2Ey" min="0" max="1" step="0.05" value="0"></div>
+            <div class="ctl"><label for="u2Ph">Phase δ = φ<sub>y</sub>−φ<sub>x</sub> <output id="u2PhVal">0°</output></label>
+              <input type="range" id="u2Ph" min="-180" max="180" step="5" value="0"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Polarisation</span><span class="readout-value readout-value--sm" id="u2Pol">Linear (x̂)</span></div>
+              <div class="readout"><span class="readout-label">Handedness</span><span class="readout-value readout-value--sm" id="u2Hand">—</span></div>
+            </div>
+            <p class="lab-note">E_tip(t)=(cos ωt, A·cos(ωt+δ)). δ=0/180° ⇒ linear (tilted); A=1, δ=±90° ⇒ circular (GPS/satellite links use RHCP for exactly this robustness); otherwise elliptical. Antenna polarisation matching (Unit 6) is this picture with money at stake.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">k = ω√(με) · λ = 2π/k</span>
+          <span class="formula-chip">η = √(μ/ε) ≈ 377 Ω (free)</span>
+          <span class="formula-chip">S = E×H = E²/η ẑ (Poynting)</span>
+          <span class="formula-chip">v<sub>p</sub> = ω/β = 1/√(με)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — link budgets:</strong> received power = |E|²/(2η) × effective aperture. Every satellite/GPS/Wi-Fi budget starts with η and λ from the propagation lab above.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#b49ae0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Reflection, Refraction &amp; Skin Effect<br><span class="text-accent">boundaries write the rules.</span></h2>
+          <p class="section-lead">At an interface the wave splits: reflected Γ=(η₂−η₁)/(η₂+η₁), transmitted τ=2η₂/(η₂+η₁). Oblique angles add Brewster and critical angles. Inside conductors, fields decay within a skin depth δ.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · NORMAL-INCIDENCE REFLECTION</span></div>
+            <h3 class="lab-title">η₂ decides the split</h3>
+            <canvas id="u3Cv" class="cv cv--med" aria-label="Incident, reflected and transmitted waves at a dielectric boundary"></canvas>
+            <div class="ctl"><label for="u3Er">Medium-2 ε<sub>r2</sub> <output id="u3ErVal">4.0</output></label>
+              <input type="range" id="u3Er" min="1" max="12" step="0.5" value="4"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Γ (reflection)</span><span class="readout-value" id="u3Gamma">—</span></div>
+              <div class="readout"><span class="readout-label">τ (transmission)</span><span class="readout-value" id="u3Tau">—</span></div>
+              <div class="readout"><span class="readout-label">Power reflected</span><span class="readout-value" id="u3Pr">—</span></div>
+              <div class="readout"><span class="readout-label">Power transmitted</span><span class="readout-value" id="u3Pt">—</span></div>
+            </div>
+            <p class="lab-note">ε<sub>r2</sub>=1 (no boundary): Γ=0, everything passes. ε<sub>r2</sub>=12: Γ=−0.55 — nearly half the power reflects, phase flipped (η₂&lt;η₁). Metal (η₂≈0): Γ=−1, total reflection with 180° flip. Fresnel’s formulas are these two numbers, angle-generalised.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SKIN DEPTH</span></div>
+            <h3 class="lab-title">Conductors keep current at the surface</h3>
+            <canvas id="u3bCv" class="cv cv--med" aria-label="Skin depth versus frequency for copper, aluminium and seawater"></canvas>
+            <div class="seg-row" role="group" aria-label="Material">
+              <button type="button" class="seg-btn is-on" data-skin="cu">Copper</button>
+              <button type="button" class="seg-btn" data-skin="al">Aluminium</button>
+              <button type="button" class="seg-btn" data-skin="sea">Seawater</button>
+            </div>
+            <div class="ctl"><label for="u3Freq">Frequency <output id="u3FreqVal">1 MHz</output></label>
+              <input type="range" id="u3Freq" min="3" max="9" step="0.25" value="6"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Skin depth δ</span><span class="readout-value" id="u3Delta">—</span></div>
+              <div class="readout"><span class="readout-label">Surface R<sub>s</sub> = 1/(σδ)</span><span class="readout-value readout-value--sm" id="u3Rs">—</span></div>
+            </div>
+            <p class="lab-note">δ=√(2/ωμσ) ∝ 1/√f: copper at 1 MHz ≈ 66 µm — why RF traces, Litz wire and plated waveguide walls are surface stories. Seawater’s δ at 10 kHz is metres: submarines listen there because nothing else gets in.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">Γ = (η₂−η₁)/(η₂+η₁)</span>
+          <span class="formula-chip">τ = 2η₂/(η₂+η₁)</span>
+          <span class="formula-chip">θ<sub>B</sub> = arctan√(ε₂/ε₁) Brewster</span>
+          <span class="formula-chip">δ = √(2/ωμσ)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — anti-reflection coatings:</strong> a quarter-wave layer of η=√(η₁η₂) cancels reflections by destructive interference — camera lenses, solar panels and RF windows all spend this unit’s Γ budget.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#7de0a3" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Transmission Lines<br><span class="text-accent">waves on wires, measured in Γ.</span></h2>
+          <p class="section-lead">A line is characterised by Z₀=√(L′/C′). Mismatched loads reflect waves powerlessly back and forth; the Γ-plane and Smith chart turn that choreography into geometry — and matching becomes drawing circles.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · Γ ROTATION &amp; INPUT IMPEDANCE</span></div>
+            <h3 class="lab-title">Moving along the line rotates Γ</h3>
+            <canvas id="u4Cv" class="cv cv--med" aria-label="Gamma plane with load reflection coefficient rotating toward the generator"></canvas>
+            <div class="ctl"><label for="u4Rl">Load R<sub>L</sub>/Z₀ <output id="u4RlVal">1.5</output></label>
+              <input type="range" id="u4Rl" min="0.1" max="3" step="0.1" value="1.5"></div>
+            <div class="ctl"><label for="u4Xl">Load X<sub>L</sub>/Z₀ <output id="u4XlVal">0.0</output></label>
+              <input type="range" id="u4Xl" min="-2" max="2" step="0.1" value="0"></div>
+            <div class="ctl"><label for="u4Len">Electrical length βl <output id="u4LenVal">45°</output></label>
+              <input type="range" id="u4Len" min="0" max="180" step="1" value="45"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Γ<sub>L</sub></span><span class="readout-value readout-value--sm" id="u4GL">—</span></div>
+              <div class="readout"><span class="readout-label">Γ<sub>in</sub></span><span class="readout-value readout-value--sm" id="u4GIn">—</span></div>
+              <div class="readout"><span class="readout-label">Z<sub>in</sub>/Z₀</span><span class="readout-value readout-value--sm" id="u4ZIn">—</span></div>
+              <div class="readout"><span class="readout-label">VSWR</span><span class="readout-value" id="u4Vswr">—</span></div>
+            </div>
+            <p class="lab-note">Lossless line: |Γ| constant, Γ rotates by −2βl (clockwise toward generator) — λ/4 flips Γ→−Γ (impedance inverter!), λ/2 restores it. The full Smith chart is this unit circle plus constant-R/X arcs (CVTT Ch. 3 told the conformal story).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · STANDING WAVE ENVELOPE</span></div>
+            <h3 class="lab-title">Reflections make humps along the line</h3>
+            <canvas id="u4bCv" class="cv cv--med" aria-label="Voltage standing wave pattern along a mismatched transmission line"></canvas>
+            <div class="ctl"><label for="u4Gamma">|Γ| (mismatch severity) <output id="u4GammaVal">0.50</output></label>
+              <input type="range" id="u4Gamma" min="0" max="0.95" step="0.05" value="0.5"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">VSWR = (1+|Γ|)/(1−|Γ|)</span><span class="readout-value" id="u4bVswr">—</span></div>
+              <div class="readout"><span class="readout-label">Reflected power |Γ|²</span><span class="readout-value" id="u4bRefl">—</span></div>
+              <div class="readout"><span class="readout-label">Return loss</span><span class="readout-value" id="u4bRl">—</span></div>
+              <div class="readout"><span class="readout-label">Mismatch loss</span><span class="readout-value readout-value--sm" id="u4bMl">—</span></div>
+            </div>
+            <p class="lab-note">Incident + reflected waves superpose into humps: V<sub>max</sub>/V<sub>min</sub>=VSWR, spaced λ/2. |Γ|=0.5 ⇒ VSWR=3, 25% power back, return loss 6 dB. Antenna tuners and stub matches (next topic) exist to flatten this picture.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">Z₀ = √(L′/C′) · v = 1/√(L′C′)</span>
+          <span class="formula-chip">Γ = (Z<sub>L</sub>−Z₀)/(Z<sub>L</sub>+Z₀)</span>
+          <span class="formula-chip">Γ<sub>in</sub> = Γ<sub>L</sub>e<sup>−2jβl</sup></span>
+          <span class="formula-chip">VSWR = (1+|Γ|)/(1−|Γ|)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the λ/4 transformer:</strong> a quarter-wave section of Z₀′=√(Z₀Z<sub>L</sub>) matches any resistive load at one frequency — radar feeds, antenna matching and even optical coatings (Unit 3) are this trick.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Waveguides<br><span class="text-accent">microwaves in metal pipes.</span></h2>
+          <p class="section-lead">Hollow metal guides only carry waves above a cutoff set by their width: TE₁₀ in a rectangular guide has λ<sub>c</sub>=2a, and λ<sub>g</sub> stretches to infinity at cutoff. Below f<sub>c</sub> the guide is a wall; above, an excellent pipe.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · CUTOFF &amp; GUIDE WAVELENGTH</span></div>
+            <h3 class="lab-title">f<sub>c</sub> = c/2a — width is destiny</h3>
+            <canvas id="u5Cv" class="cv cv--med" aria-label="Guide wavelength versus frequency with cutoff marked"></canvas>
+            <div class="ctl"><label for="u5A">Guide width a <output id="u5AVal">22.9 mm (WR-90)</output></label>
+              <input type="range" id="u5A" min="10" max="60" step="0.1" value="22.9"></div>
+            <div class="ctl"><label for="u5Freq">Frequency f <output id="u5FreqVal">10 GHz</output></label>
+              <input type="range" id="u5Freq" min="1" max="20" step="0.25" value="10"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Cutoff f<sub>c</sub></span><span class="readout-value" id="u5Fc">—</span></div>
+              <div class="readout"><span class="readout-label">Free-space λ₀</span><span class="readout-value" id="u5Lam0">—</span></div>
+              <div class="readout"><span class="readout-label">Guide λ<sub>g</sub></span><span class="readout-value" id="u5Lamg">—</span></div>
+              <div class="readout"><span class="readout-label">Propagation</span><span class="readout-value readout-value--sm" id="u5Prop">—</span></div>
+            </div>
+            <p class="lab-note">λ<sub>g</sub>=λ₀/√(1−(f<sub>c</sub>/f)²): at f↓f<sub>c</sub> the guide wavelength blows up (wave barely creeps), well above it λ<sub>g</sub>→λ₀. Waveguide bands (X-band WR-90: 8.2–12.4 GHz) sit safely above cutoff, below the next mode (TE₂₀ at 2f<sub>c</sub>).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TE₁₀ FIELD PATTERN</span></div>
+            <h3 class="lab-title">One sine across, travelling along</h3>
+            <canvas id="u5bCv" class="cv cv--med" aria-label="TE10 mode electric field distribution across the guide width"></canvas>
+            <div class="ctl"><label for="u5bPhase">Phase along guide <output id="u5bPhaseVal">0°</output></label>
+              <input type="range" id="u5bPhase" min="0" max="360" step="5" value="0"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">E<sub>y</sub> shape</span><span class="readout-value readout-value--sm" id="u5bShape">sin(πx/a)</span></div>
+              <div class="readout"><span class="readout-label">λ<sub>c</sub> = 2a</span><span class="readout-value" id="u5bLamc">—</span></div>
+            </div>
+            <p class="lab-note">E<sub>y</sub> vanishes at both walls (perfect conductor: tangential E=0) and peaks mid-guide — hence “10”: one half-sine across (a), constant along height (b), TE (transverse electric) to propagation. Probes poke through the broad wall at the E-peak.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">f<sub>c</sub>(TE₁₀) = c/2a</span>
+          <span class="formula-chip">λ<sub>g</sub> = λ₀/√(1−(f<sub>c</sub>/f)²)</span>
+          <span class="formula-chip">E<sub>y</sub> ∝ sin(πx/a)·cos(ωt−βz)</span>
+          <span class="formula-chip">Z<sub>TE</sub> = η/√(1−(f<sub>c</sub>/f)²)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — radar plumbing:</strong> WR-90 guides carry kilowatts from magnetron to antenna with loss ~0.1 dB/m. Dielectric-filled and ridged guides extend the same cutoff logic to new bands.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Antennas &amp; Radiation<br><span class="text-accent">currents that shout into space.</span></h2>
+          <p class="section-lead">Accelerated charges radiate. A half-wave dipole’s doughnut pattern, an array’s steerable beam — directivity, gain and effective aperture turn “it radiates” into link budgets (Comms) you can sign.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · DIPOLE RADIATION PATTERN</span></div>
+            <h3 class="lab-title">Length tunes the doughnut</h3>
+            <canvas id="u6Cv" class="cv cv--med" aria-label="Polar radiation pattern of a dipole versus its length"></canvas>
+            <div class="ctl"><label for="u6Len">Dipole length L <output id="u6LenVal">0.50 λ</output></label>
+              <input type="range" id="u6Len" min="0.1" max="1.6" step="0.05" value="0.5"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Pattern type</span><span class="readout-value readout-value--sm" id="u6Pat">Doughnut</span></div>
+              <div class="readout"><span class="readout-label">Nulls</span><span class="readout-value" id="u6Nulls">2 (on axis)</span></div>
+              <div class="readout"><span class="readout-label">Directivity ≈</span><span class="readout-value" id="u6Dir">1.64 (2.15 dBi)</span></div>
+              <div class="readout"><span class="readout-label">Input R ≈</span><span class="readout-value readout-value--sm" id="u6Rin">73 Ω</span></div>
+            </div>
+            <p class="lab-note">Short dipole: weak doughnut (R<sub>rad</sub> small, hard to match). λ/2: clean doughnut, R≈73 Ω — the FM/TV workhorse. λ: figure-eight with nulls broadside. Longer: lobes split into multiple beams (end-fire-ish) — arrays formalise this next.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TWO-ELEMENT ARRAY</span></div>
+            <h3 class="lab-title">Interference steers the beam</h3>
+            <canvas id="u6bCv" class="cv cv--med" aria-label="Array factor pattern of two isotropic elements versus spacing and phase"></canvas>
+            <div class="ctl"><label for="u6d">Spacing d <output id="u6dVal">0.50 λ</output></label>
+              <input type="range" id="u6d" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+            <div class="ctl"><label for="u6Beta">Progressive phase β <output id="u6BetaVal">0°</output></label>
+              <input type="range" id="u6Beta" min="-180" max="180" step="5" value="0"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Main beam θ₀</span><span class="readout-value" id="u6Beam">broadside</span></div>
+              <div class="readout"><span class="readout-label">AF max |AF|</span><span class="readout-value" id="u6Af">2.00</span></div>
+            </div>
+            <p class="lab-note">AF(θ)=2cos((kd·cosθ+β)/2): β=−90° with d=λ/4 steers the beam end-fire; d&gt;λ invites grating lobes (unwanted extra beams). Phased arrays (radar, 5G) are this cosine, element by element, with phase shifters.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">U(θ,φ) radiation intensity</span>
+          <span class="formula-chip">D = 4πU<sub>max</sub>/P<sub>rad</sub></span>
+          <span class="formula-chip">λ/2 dipole: D=1.64 · R≈73 Ω</span>
+          <span class="formula-chip">A<sub>e</sub> = λ²G/4π</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — Friis transmission:</strong> P<sub>r</sub>=P<sub>t</sub>G<sub>t</sub>G<sub>r</sub>(λ/4πR)² closes the loop to Communication Systems. Antennas are where this subject hands the signal to the next.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Maxwell’s curls permit waves → plane waves carry power at η=377 Ω → boundaries split them (Γ) → lines guide them with rotating Γ → guides pipe them above cutoff → antennas launch them with shaped patterns. From equations to airwaves.</p>
+          <p class="journey-sign">Every wireless device is Maxwell with connectors.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">EM Waves &amp; Antennas<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="emwaves.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

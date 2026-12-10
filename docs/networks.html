@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Computer Networks — interactive labs on OSI encapsulation & line coding, framing & sliding windows, subnetting & routing, TCP congestion, TLS handshake & crypto, and latency/CDN/wireless & SDN.">
+  <title>Computer Networks — how data crosses the planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-networks" style="--unit:#7dd3e0">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · OSI &amp; Physical</a>
+    <a href="#u2">Unit 2 · Data Link</a>
+    <a href="#u3">Unit 3 · Network Layer</a>
+    <a href="#u4">Unit 4 · Transport</a>
+    <a href="#u5">Unit 5 · Application &amp; Security</a>
+    <a href="#u6">Unit 6 · Advanced Networks</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="Computer Networks introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Data, crossing</span>
+          <span class="hero-title-line hero-title-line--accent">the planet — reliably.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Computer Networks</strong> stacks the physical wire into protocols: bits become frames,
+          frames become packets, packets route themselves, TCP turns lossy paths into reliable streams,
+          and TLS wraps it all in secrecy. Encapsulate, subnet, route and congest — interactively.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">54</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">83</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#7dd3e0">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · A PACKET’S JOURNEY</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>hop by hop</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated packet travelling across a network topology"></canvas>
+          <p class="lab-note">One packet, five routers: each hop reads the destination, picks the next hop, forwards. <strong class="text-soft">Routing is this dot, at planetary scale, billions of times a second</strong> — Unit 3 draws the map.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">Wire to world.</span></h2>
+          <p class="section-lead">Layers &amp; encodings → frames &amp; windows → addressing &amp; routing → reliable streams &amp; congestion → applications &amp; encryption → IPv6, CDNs, wireless and SDN. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u1">
+            <span class="rm-num">01</span><h3>OSI, TCP/IP &amp; Physical Layer</h3><p>Encapsulation stacks and line codes that move bits.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>Data Link Layer</h3><p>Framing, stuffing, sliding windows, CSMA/CD &amp; CA.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u3">
+            <span class="rm-num">03</span><h3>Network Layer</h3><p>IPv4/subnetting, NAT, routing algorithms &amp; ICMP.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u4">
+            <span class="rm-num">04</span><h3>Transport Layer</h3><p>UDP vs TCP: reliability, windows, congestion sawtooth.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>Application Layer &amp; Security</h3><p>DNS/HTTP/email, TLS handshake, ciphers &amp; avalanche.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>Advanced Networks</h3><p>IPv6, CDNs, wireless LANs, SDN &amp; latency budgets.</p>
+            <span class="rm-meta">8 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="Networks units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 OSI/Physical</a>
+          <a href="#u2" data-spy="2">U2 Data Link</a>
+          <a href="#u3" data-spy="3">U3 Network</a>
+          <a href="#u4" data-spy="4">U4 Transport</a>
+          <a href="#u5" data-spy="5">U5 App/Security</a>
+          <a href="#u6" data-spy="6">U6 Advanced</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 83 topics… e.g. subnet, congestion, TLS" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “TCP”, “Dijkstra” or “IPv6”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#7dd3e0" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">OSI, TCP/IP &amp; Physical Layer<br><span class="text-accent">bits to stacks.</span></h2>
+          <p class="section-lead">Layers hide complexity: each adds a header (and trailer) to the payload above, each peer layer talks to its counterpart. The physical layer then encodes bits as voltages with clocks to recover — NRZ lies about long runs; Manchester pays double rate for honesty.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · OSI ENCAPSULATION</span></div>
+            <h3 class="lab-title">Headers grow the packet</h3>
+            <canvas id="u1Cv" class="cv cv--med" aria-label="Protocol stack showing header growth per layer"></canvas>
+            <div class="seg-row" role="group" aria-label="Layer">
+              <button type="button" class="seg-btn is-on" data-layer="7">7 Application</button>
+              <button type="button" class="seg-btn" data-layer="6">6 Presentation</button>
+              <button type="button" class="seg-btn" data-layer="5">5 Session</button>
+              <button type="button" class="seg-btn" data-layer="4">4 Transport</button>
+              <button type="button" class="seg-btn" data-layer="3">3 Network</button>
+              <button type="button" class="seg-btn" data-layer="2">2 Data Link</button>
+              <button type="button" class="seg-btn" data-layer="1">1 Physical</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">PDU name</span><span class="readout-value readout-value--sm" id="u1Pdu">Data</span></div>
+              <div class="readout"><span class="readout-label">Added</span><span class="readout-value readout-value--sm" id="u1Added">—</span></div>
+            </div>
+            <p class="lab-note" id="u1Note">Sender descends adding headers; receiver ascends stripping them. TCP/IP merges 7–5 and 6–7 into Application; the wire only ever sees frames of bits — encapsulation is why Wireshark shows nested parses.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · LINE CODING</span></div>
+            <h3 class="lab-title">Same bits, different honesty</h3>
+            <canvas id="u1bCv" class="cv cv--sm" aria-label="Waveforms for NRZ, Manchester and differential Manchester encodings"></canvas>
+            <div class="seg-row" role="group" aria-label="Encoding">
+              <button type="button" class="seg-btn is-on" data-enc="nrz">NRZ</button>
+              <button type="button" class="seg-btn" data-enc="man">Manchester</button>
+              <button type="button" class="seg-btn" data-enc="dman">Diff. Manchester</button>
+              <button type="button" class="seg-btn" data-enc="mlt">MLT-3</button>
+            </div>
+            <div class="verdict" id="u1bOut">NRZ: 1=high, 0=low — long runs starve clock recovery.</div>
+            <p class="lab-note">Pattern 10110010 shown. Manchester guarantees a mid-bit transition (self-clocking, 2× baud) — 10BASE-T. Differential Manchester (Token Ring) encodes in transitions. MLT-3 (100BASE-TX) cycles +V/0/−V/0… spectrally compact.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">frame = H+data+T per layer</span>
+          <span class="formula-chip">baud vs bps (multi-level)</span>
+          <span class="formula-chip">Manchester = XOR with clock</span>
+          <span class="formula-chip">Nyquist: 2·log₂M·B bps</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why Ethernet still uses Manchester’s grandchildren:</strong> 1000BASE-T uses PAM-5 with trellis coding; the self-clocking lesson from this lab is permanent, the alphabet evolved.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f08ac0" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Data Link Layer<br><span class="text-accent">frames, windows, manners.</span></h2>
+          <p class="section-lead">The link layer frames bit streams (flags + stuffing so payloads can’t fake flags), detects errors (CRC), and pipelines frames with sliding windows. Shared media add access etiquette: listen before talking (CSMA/CD) or back off politely (CSMA/CA).</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BIT STUFFING (HDLC)</span></div>
+            <h3 class="lab-title">Five 1s? Insert a 0 — always</h3>
+            <canvas id="u2Cv" class="cv cv--sm" aria-label="Framed bit stream with stuffed zero bits highlighted"></canvas>
+            <div class="gate-pad" id="stuffBits"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Payload</span><span class="readout-value readout-value--sm" id="stuffIn">—</span></div>
+              <div class="readout"><span class="readout-label">On wire (stuffed)</span><span class="readout-value readout-value--sm" id="stuffOut">—</span></div>
+            </div>
+            <p class="lab-note">Flag 01111110 (six 1s) brackets frames; after five consecutive payload 1s the sender inserts 0 — receiver deletes it. Toggle bits to force stuffing (try five 1s in a row; six 1s of payload would otherwise counterfeit a flag).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SLIDING WINDOW (GO-BACK-N)</span></div>
+            <h3 class="lab-title">Window W: pipeline or stall</h3>
+            <canvas id="u2bCv" class="cv cv--sm" aria-label="Sender window frames and cumulative ACKs over time"></canvas>
+            <div class="ctl"><label for="gbnW">Window size W <output id="gbnWVal">3</output></label>
+              <input type="range" id="gbnW" min="1" max="5" step="1" value="3"></div>
+            <div class="ctl"><label for="gbnDrop">Frame lost (0=none) <output id="gbnDropVal">none</output></label>
+              <input type="range" id="gbnDrop" min="0" max="6" step="1" value="0"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Frames resent</span><span class="readout-value" id="gbnResent">0</span></div>
+              <div class="readout"><span class="readout-label">Efficiency note</span><span class="readout-value readout-value--sm" id="gbnEff">pipelined</span></div>
+            </div>
+            <p class="lab-note">Sender may have W unacked frames out. Receiver accepts in-order only, ACKs cumulatively; a loss forces resending the whole window tail (Go-Back-N). Selective Repeat (bigger buffers) resends only the hole — window size multiplies throughput until bandwidth-delay product fills.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">flag 01111110 · stuff after 11111</span>
+          <span class="formula-chip">utilisation = 1/(1+2a), a=T<sub>p</sub>/T<sub>f</sub></span>
+          <span class="formula-chip">CRC: remainder of mod-2 division</span>
+          <span class="formula-chip">GBN window ≤ 2<sup>n</sup>−1</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — Wi-Fi’s CA manners:</strong> CSMA/CA + ACK + RTS/CTS (hidden-terminal fix) is this unit polite-scale: listen, backoff randomly, confirm receipt — because radios can’t detect collisions while transmitting.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#b49ae0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Network Layer<br><span class="text-accent">addresses find the world.</span></h2>
+          <p class="section-lead">IP addresses split into network+host by prefix masks; subnetting carves ranges. Routers forward by longest-prefix match along computed shortest paths (Dijkstra/Bellman–Ford/OSPF/BGP at scale). NAT stretches IPv4; ICMP reports back.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SUBNET CALCULATOR</span></div>
+            <h3 class="lab-title">/26 carves 64 addresses</h3>
+            <canvas id="u3Cv" class="cv cv--med" aria-label="Address range bar showing network broadcast and usable hosts"></canvas>
+            <div class="ctl"><label for="subPrefix">Prefix /n <output id="subPrefixVal">/26</output></label>
+              <input type="range" id="subPrefix" min="24" max="30" step="1" value="26"></div>
+            <div class="ctl"><label for="subHost">Host address (last octet) <output id="subHostVal">130</output></label>
+              <input type="range" id="subHost" min="0" max="255" step="1" value="130"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Network</span><span class="readout-value readout-value--sm" id="subNet">192.168.1.128</span></div>
+              <div class="readout"><span class="readout-label">Broadcast</span><span class="readout-value readout-value--sm" id="subBc">192.168.1.191</span></div>
+              <div class="readout"><span class="readout-label">Usable hosts</span><span class="readout-value" id="subHosts">62</span></div>
+              <div class="readout"><span class="readout-label">Mask</span><span class="readout-value readout-value--sm" id="subMask">255.255.255.192</span></div>
+            </div>
+            <p class="lab-note">Base network 192.168.1.0. Block size=2^{32−n}. Host 130 lands in the .128/26 subnet: usable .129–.190. /31 &amp; /32 point-to-point/host routes break the −2 rule (RFC 3021); VLSM sizes subnets to need.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SHORTEST PATH (DIJKSTRA)</span></div>
+            <h3 class="lab-title">Greedy distances find the route</h3>
+            <canvas id="u3bCv" class="cv cv--med" aria-label="Network graph with shortest path highlighted"></canvas>
+            <div class="seg-row" role="group" aria-label="Destination">
+              <button type="button" class="seg-btn is-on" data-dest="E">→ E</button>
+              <button type="button" class="seg-btn" data-dest="F">→ F</button>
+              <button type="button" class="seg-btn" data-dest="D">→ D</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Path A → dest</span><span class="readout-value readout-value--sm" id="routePath">—</span></div>
+              <div class="readout"><span class="readout-label">Cost</span><span class="readout-value" id="routeCost">—</span></div>
+            </div>
+            <p class="lab-note">Dijkstra settles nearest unsettled node each round (bold path A→…). OSPF floods link-state and runs this per router; RIP’s Bellman–Ford counts hops instead (max 15!). Pick destination and compare greedy vs naive hop-count.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">block = 2^{32−n}</span>
+          <span class="formula-chip">hosts = 2^{32−n} − 2</span>
+          <span class="formula-chip">longest-prefix match</span>
+          <span class="formula-chip">cost = Σ link weights</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — every ping:</strong> traceroute reveals this lab’s paths hop by hop via TTL expiry + ICMP Time Exceeded replies — Dijkstra you can watch from your laptop.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#7de0a3" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Transport Layer<br><span class="text-accent">reliability, negotiated per flow.</span></h2>
+          <p class="section-lead">UDP fires datagrams (DNS, QUIC foundations, games); TCP builds a reliable ordered byte stream: handshake, sequence/ACK, sliding window, retransmission — and congestion control that probes bandwidth by sawtooth.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TCP CONGESTION SAWTOOTH (AIMD)</span></div>
+            <h3 class="lab-title">Slow start, then saw</h3>
+            <canvas id="u4Cv" class="cv cv--med" aria-label="Congestion window growth and loss sawtooth"></canvas>
+            <div class="ctl"><label for="tcpLoss">Loss point (max cwnd) <output id="tcpLossVal">24 pkts</output></label>
+              <input type="range" id="tcpLoss" min="8" max="40" step="1" value="24"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Mean cwnd</span><span class="readout-value" id="tcpMean">—</span></div>
+              <div class="readout"><span class="readout-label">Throughput ∝</span><span class="readout-value readout-value--sm" id="tcpThr">mean/RTT</span></div>
+            </div>
+            <p class="lab-note">Slow-start doubles per RTT until loss (cwnd halves — AIMD: additive +1/RTT, multiplicative ×½). Sawtooth average ≈ ¾·W<sub>max</sub>. CUBIC/BBR modernise the climb; the sawtooth fairness logic (equal RTTs ⇒ equal shares) remains.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · STOP-AND-WAIT vs PIPELINING</span></div>
+            <h3 class="lab-title">Waiting wastes the pipe</h3>
+            <canvas id="u4bCv" class="cv cv--sm" aria-label="Stop-and-wait timeline showing idle gaps"></canvas>
+            <div class="ctl"><label for="swRtt">RTT / frame time ratio <output id="swRttVal">4.0</output></label>
+              <input type="range" id="swRtt" min="0.5" max="10" step="0.5" value="4"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">SW utilisation 1/(1+ratio)</span><span class="readout-value" id="swUtil">20%</span></div>
+              <div class="readout"><span class="readout-label">Window to fill pipe</span><span class="readout-value" id="swWin">≥ 1+ratio</span></div>
+            </div>
+            <p class="lab-note">Stop-and-wait idles during every RTT: utilisation 1/(1+2a). Sliding windows (U2 GBN, TCP) fill the bandwidth-delay product — satellite links (RTT 500 ms) need huge windows or throughput collapses.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">3-way handshake SYN/SYNACK/ACK</span>
+          <span class="formula-chip">AIMD: +1/RTT · ×½ on loss</span>
+          <span class="formula-chip">U<sub>SW</sub> = 1/(1+2a)</span>
+          <span class="formula-chip">BDP = bandwidth × RTT</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — bufferbloat:</strong> oversized router buffers hide loss from AIMD → latency balloons while throughput looks fine (CoDel/CAKE fq_codel answer, U6). The sawtooth lab’s hidden cost is queueing delay.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Application Layer &amp; Security<br><span class="text-accent">names, pages, secrets.</span></h2>
+          <p class="section-lead">DNS translates names hierarchically, HTTP moves resources statelessly, email/SMTP relays with store-and-forward. Security wraps transports: TLS handshakes agree keys (asymmetric) then bulk-encrypt (symmetric); hashes fingerprint everything.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TLS 1.3 HANDSHAKE STEPPER</span></div>
+            <h3 class="lab-title">Agree keys, then encrypt everything</h3>
+            <canvas id="u5Cv" class="cv cv--med" aria-label="TLS handshake message sequence between client and server"></canvas>
+            <div class="btn-row"><button type="button" class="btn btn--primary btn--sm" id="tlsStep" style="margin-top:0">Next handshake step →</button>
+              <button type="button" class="seg-btn seg-btn--mini" id="tlsReset">Restart</button></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Step</span><span class="readout-value readout-value--sm" id="tlsStepLab">0 / 6</span></div>
+              <div class="readout"><span class="readout-label">State</span><span class="readout-value readout-value--sm" id="tlsState">idle</span></div>
+            </div>
+            <p class="lab-note" id="tlsNote">ClientHello (ciphers + key share) → ServerHello (its share; both derive secrets) → Certificate+Finished (signed proof) → client Finished → encrypted HTTP. 1-RTT now (0-RTT resumption replays risk). Asymmetric crypto only bootstraps; AES-GCM bulk-flies.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · AVALANCHE EFFECT (HASH)</span></div>
+            <h3 class="lab-title">One flipped input bit, half the output flips</h3>
+            <canvas id="u5bCv" class="cv cv--sm" aria-label="Hash output bits before and after a single input bit flip"></canvas>
+            <div class="ctl"><label for="avIn">Input byte <output id="avInVal">0x41</output></label>
+              <input type="range" id="avIn" min="0" max="255" step="1" value="65"></div>
+            <div class="ctl"><label for="avFlip">Flip input bit <output id="avFlipVal">bit 0</output></label>
+              <input type="range" id="avFlip" min="0" max="7" step="1" value="0"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Output bits flipped</span><span class="readout-value" id="avCount">—</span></div>
+              <div class="readout"><span class="readout-label">Ideal avalanche</span><span class="readout-value">≈50%</span></div>
+            </div>
+            <p class="lab-note">Toy hash (multiply-xorshift mixer — real SHA-256 shown conceptually): good diffusion ⇒ ~half output bits change per input-bit flip. Avalanche is why password hashes (bcrypt/argon2), MACs and block ciphers resist pattern attacks.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">DNS: recursive → authoritative</span>
+          <span class="formula-chip">TLS: DHE key + cert verify</span>
+          <span class="formula-chip">avalanche ≈ 50% bits</span>
+          <span class="formula-chip">HMAC = hash(k⊕opad‖H(k⊕ipad‖m))</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — zero-trust browsing:</strong> certificate pinning, HSTS, OCSP stapling are this handshake’s trust machinery under attack — the lab’s step 3 (verify chain) is where browsers earn their padlock.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Advanced Networks<br><span class="text-accent">scale, speed and software control.</span></h2>
+          <p class="section-lead">IPv6 restores end-to-end addressing (128-bit, SLAAC, extension headers); CDNs cache at the edge shaving RTT; wireless LANs contend with CSMA/CA; SDN centralises control so networks programme like software. Latency budgets tie it all: propagation is physics.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · LATENCY WATERFALL BUDGET</span></div>
+            <h3 class="lab-title">Where do milliseconds go?</h3>
+            <canvas id="u6Cv" class="cv cv--med" aria-label="Stacked latency budget bars for processing serialisation propagation and queueing"></canvas>
+            <div class="ctl"><label for="latDist">Distance <output id="latDistVal">3000 km</output></label>
+              <input type="range" id="latDist" min="100" max="12000" step="100" value="3000"></div>
+            <div class="ctl"><label for="latRate">Link rate <output id="latRateVal">100 Mb/s</output></label>
+              <input type="range" id="latRate" min="1" max="1000" step="1" value="100"></div>
+            <div class="ctl"><label for="latHops">Router hops <output id="latHopsVal">10</output></label>
+              <input type="range" id="latHops" min="1" max="20" step="1" value="10"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Propagation (5µs/km)</span><span class="readout-value" id="latProp">—</span></div>
+              <div class="readout"><span class="readout-label">Serialisation 1500B</span><span class="readout-value" id="latSer">—</span></div>
+              <div class="readout"><span class="readout-label">Processing/queue</span><span class="readout-value" id="latProc">—</span></div>
+              <div class="readout"><span class="readout-label">One-way total</span><span class="readout-value" id="latTot">—</span></div>
+            </div>
+            <p class="lab-note">Light in fibre ≈200,000 km/s ⇒ 5 µs/km floor — distance dominates at range (transatlantic ~70 ms RTT floor). Serialisation (1500 B at 1 Mb/s = 12 ms!) dominates slow links. CDN edge points attack the propagation term directly.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · WI-FI CSMA/CA BACKOFF</span></div>
+            <h3 class="lab-title">Listen, wait randomly, talk, ACK</h3>
+            <canvas id="u6bCv" class="cv cv--sm" aria-label="Backoff countdown race among three stations"></canvas>
+            <div class="btn-row"><button type="button" class="btn btn--primary btn--sm" id="caRun" style="margin-top:0">Run contention round</button></div>
+            <div class="verdict" id="caOut">Press run: three stations draw backoff slots; smallest wins the channel — collisions avoided by randomisation.</div>
+            <p class="lab-note">Radios can’t hear collisions (half-duplex), so 802.11 listens first (carrier sense), waits DIFS, counts down a random backoff frozen while busy, then sends + waits ACK. Exponential backoff inflation under load is the fairness engine.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">prop = distance/2×10⁸</span>
+          <span class="formula-chip">serial = bits/rate</span>
+          <span class="formula-chip">IPv6: 128-bit · SLAAC</span>
+          <span class="formula-chip">BDP links U4 windows</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why everything is moving to QUIC/HTTP3:</strong> TCP’s head-of-line blocking hurts multiplexed web streams; QUIC (UDP + streams + TLS1.3 integrated) fixes ordering per-stream. The stack keeps recompiling itself — the layers remain.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Encapsulation builds bits → frames pipeline them → addressing routes them → TCP makes them reliable &amp; fair → applications name &amp; secure them → advanced mechanisms scale them planet-wide. The Internet is this page, running.</p>
+          <p class="journey-sign">No single layer is clever. The stack is.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Computer Networks<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="networks.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

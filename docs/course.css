@@ -1,0 +1,83 @@
+/* ============================================
+   Shared course-page extras for the newer subjects
+   (Signals … Networks). Builds on styles.css + ptsp.css.
+   ============================================ */
+.cv--tall { height: 330px; }
+.cv--warp { height: 330px; }
+.lab-card .sf-table { margin-top: 14px; }
+.formula-strip--inline { margin: 18px 0 0; }
+.lab-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--paper-muted); }
+.lab-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.lab-legend .swatch { display: inline-block; width: 16px; height: 3px; margin-right: 6px; vertical-align: 3px; border-radius: 2px; }
+
+/* LED / bit rows (Digital, Embedded, VLSI, Networks) */
+.leds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.led {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 11px; color: var(--paper-dim);
+  background: rgba(255,255,255,0.02); transition: all var(--transition);
+}
+.led.is-on {
+  background: var(--unit, var(--amber)); color: #171208; font-weight: 700;
+  border-color: var(--unit, var(--amber));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--unit, var(--amber)) 55%, transparent);
+}
+.led.is-bad.is-on { background: #e07a6a; border-color: #e07a6a; box-shadow: 0 0 18px rgba(224,122,106,0.5); }
+.led-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8277; margin-top: 10px; }
+
+/* Gate / toggle pad */
+.gate-pad { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.toggle-btn {
+  font-family: var(--mono); font-size: 12px; color: var(--paper-muted);
+  border: 1px solid var(--line-strong); border-radius: 8px; padding: 9px 16px;
+  background: rgba(255,255,255,0.02); transition: all var(--transition);
+}
+.toggle-btn:hover { color: var(--paper); border-color: var(--unit, var(--amber)); }
+.toggle-btn.is-on { color: #171208; background: var(--unit, var(--amber)); border-color: var(--unit, var(--amber)); font-weight: 700; }
+
+/* Code blocks (Embedded, VLSI, Networks) */
+.codeblock {
+  margin-top: 14px; border: 1px solid var(--line); border-radius: 6px;
+  background: #0a0f16; padding: 16px 18px; overflow-x: auto;
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.75; color: #d8d0c2;
+  white-space: pre;
+}
+.codeblock .cm { color: #7c7568; }
+.codeblock .hl { color: var(--unit, var(--amber-soft)); font-weight: 700; }
+.codeblock .ok { color: #9fdcc2; }
+.txt-in {
+  width: 100%; background: #131a23; color: var(--paper); border: 1px solid var(--line-strong);
+  border-radius: 4px; padding: 10px 12px; font-family: var(--mono); font-size: 13px;
+}
+.txt-in:focus-visible { outline: 2px solid var(--unit, var(--amber)); outline-offset: 2px; }
+
+/* Clickable K-map / grid cells */
+.cell-grid { display: grid; gap: 6px; margin-top: 14px; }
+.cell-btn {
+  font-family: var(--mono); font-size: 13px; font-weight: 700; padding: 12px 0;
+  border: 1px solid var(--line-strong); border-radius: 6px; color: var(--paper-dim);
+  background: rgba(255,255,255,0.02); transition: all var(--transition);
+}
+.cell-btn:hover { border-color: var(--unit, var(--amber)); color: var(--paper); }
+.cell-btn.is-on { background: var(--unit, var(--amber)); color: #171208; border-color: var(--unit, var(--amber)); }
+.cell-btn.is-dc { border-style: dashed; color: var(--paper-muted); }
+.cell-btn.is-dc.is-on { background: color-mix(in srgb, var(--unit, var(--amber)) 45%, transparent); }
+
+/* Statement chips under labs */
+.verdict {
+  margin-top: 14px; padding: 12px 16px; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--unit) 40%, transparent);
+  background: color-mix(in srgb, var(--unit) 8%, transparent);
+  font-size: 13.5px; line-height: 1.7; color: #ece4d4;
+}
+.verdict.is-bad { border-color: rgba(224,122,106,0.5); background: rgba(224,122,106,0.08); }
+.verdict strong { color: var(--unit, var(--amber-soft)); }
+.verdict.is-bad strong { color: #f0937d; }
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+@media (max-width: 720px) {
+  .cv--tall, .cv--warp { height: 250px; }
+  .led { width: 30px; height: 30px; }
+}

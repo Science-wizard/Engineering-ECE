@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Signals & Systems — an interactive visual guide to six units: signal basics, LTI systems & convolution, Fourier series, Fourier transform, Laplace transform, and DTFT/DFT & sampling.">
+  <title>Signals &amp; Systems — the language of ECE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-signals" style="--unit:#7dd3e0">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · Signal Basics</a>
+    <a href="#u2">Unit 2 · LTI &amp; Convolution</a>
+    <a href="#u3">Unit 3 · Fourier Series</a>
+    <a href="#u4">Unit 4 · Fourier Transform</a>
+    <a href="#u5">Unit 5 · Laplace Transform</a>
+    <a href="#u6">Unit 6 · Sampling &amp; DFT</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="Signals & Systems introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Every signal is a story</span>
+          <span class="hero-title-line hero-title-line--accent">written in waves.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Signals &amp; Systems</strong> is the grammar of all ECE: a voltage trace, a voice,
+          a radar echo — each a <em>signal</em> meeting a <em>system</em>. Here you build signals,
+          fold and slide them through convolution, slice them into harmonics, and sample them —
+          every idea as a lab you can drive.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">54</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">89</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#7dd3e0">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · THREE SINES, ONE SIGNAL</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>sum of harmonics</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated signal formed by summing three sinusoids, with their individual spectra"></canvas>
+          <p class="lab-note">One wiggly curve (cyan) is secretly just three pure tones added together. That is the whole subject in one picture: <strong class="text-soft">decompose → understand → recompose</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">One flowing story.</span></h2>
+          <p class="section-lead">Meet the signals, push them through systems, then take them apart in frequency — series, transform, Laplace — and finally sample them into the discrete world every chip lives in. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u1">
+            <span class="rm-num">01</span><h3>Signal Basics</h3><p>Classification, energy &amp; power, impulses — and the shift/scale/fold toolkit.</p>
+            <span class="rm-meta">8 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>LTI Systems &amp; Convolution</h3><p>Linearity, causality, stability — and the flip-slide-multiply-add machine.</p>
+            <span class="rm-meta">10 hrs · 16 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/16</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u3">
+            <span class="rm-num">03</span><h3>Fourier Series</h3><p>Periodic signals as harmonic stacks — Gibbs phenomenon included.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u4">
+            <span class="rm-num">04</span><h3>Fourier Transform</h3><p>One pulse ↔ one sinc: the uncertainty principle you can see.</p>
+            <span class="rm-meta">10 hrs · 16 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/16</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u5">
+            <span class="rm-num">05</span><h3>Laplace Transform</h3><p>Poles, ROC and stability — systems as fractions (with CVTT).</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>Sampling, DTFT &amp; DFT</h3><p>Nyquist, aliasing, leakage — bridges to DSP and every ADC.</p>
+            <span class="rm-meta">8 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/15</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="Signals units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Basics</a>
+          <a href="#u2" data-spy="2">U2 Convolution</a>
+          <a href="#u3" data-spy="3">U3 Fourier Series</a>
+          <a href="#u4" data-spy="4">U4 Fourier Transform</a>
+          <a href="#u5" data-spy="5">U5 Laplace</a>
+          <a href="#u6" data-spy="6">U6 Sampling</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 89 topics… e.g. Gibbs, aliasing, ROC" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “convolution”, “Nyquist” or “Parseval”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#7dd3e0" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Signal Basics<br><span class="text-accent">meet the waveforms.</span></h2>
+          <p class="section-lead">A signal is a function that carries information: x(t) for continuous time, x[n] for discrete. Before any analysis, learn to <em>name</em> them — periodic or not, energetic or powerful, even or odd — and to reshape them with shifts, scalings and folds. These four moves never leave you.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SIGNAL CLASSIFIER</span></div>
+            <h3 class="lab-title">Energy, power, and even/odd parts</h3>
+            <canvas id="u1Cv" class="cv cv--med" aria-label="Selected signal with its even and odd decompositions"></canvas>
+            <div class="seg-row" role="group" aria-label="Signal type">
+              <button type="button" class="seg-btn is-on" data-sigfn="sine">sin(ωt)</button>
+              <button type="button" class="seg-btn" data-sigfn="exp">e<sup>−at</sup>u(t)</button>
+              <button type="button" class="seg-btn" data-sigfn="step">u(t)</button>
+              <button type="button" class="seg-btn" data-sigfn="pulse">rect(t)</button>
+              <button type="button" class="seg-btn" data-sigfn="ramp">t·u(t)</button>
+            </div>
+            <div class="ctl"><label for="sigA">Amplitude A <output id="sigAVal">1.0</output></label>
+              <input type="range" id="sigA" min="0.2" max="2" step="0.1" value="1"></div>
+            <div class="ctl"><label for="sigW"><span id="sigWLabel">Frequency ω</span> <output id="sigWVal">2.0</output></label>
+              <input type="range" id="sigW" min="0.2" max="4" step="0.1" value="2"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Energy ∫x²dt</span><span class="readout-value" id="u1Energy">—</span></div>
+              <div class="readout"><span class="readout-label">Avg power</span><span class="readout-value" id="u1Power">—</span></div>
+              <div class="readout"><span class="readout-label">Class</span><span class="readout-value readout-value--sm" id="u1Class">—</span></div>
+              <div class="readout"><span class="readout-label">Even share</span><span class="readout-value" id="u1EvenShare">—</span></div>
+            </div>
+            <p class="lab-note">Every signal splits into an even part x<sub>e</sub>(t)=(x(t)+x(−t))/2 (dashed) and an odd part (dotted) — the energies of the parts add exactly. A decaying exponential is an <em>energy</em> signal (finite energy, zero power); a sine is <em>power</em> (finite power, infinite energy).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TIME OPERATIONS</span>
+              <button type="button" class="toggle-btn seg-btn--mini" id="u1bFold" aria-pressed="false">Fold −t</button></div>
+            <h3 class="lab-title">Shift, stretch, fold — one pulse</h3>
+            <canvas id="u1bCv" class="cv cv--sm" aria-label="A triangular pulse being shifted, scaled in time and folded"></canvas>
+            <div class="ctl"><label for="u1bShift">Shift t₀ <output id="u1bShiftVal">0.0</output></label>
+              <input type="range" id="u1bShift" min="-3" max="3" step="0.1" value="0"></div>
+            <div class="ctl"><label for="u1bScale">Time scale a <output id="u1bScaleVal">1.0</output></label>
+              <input type="range" id="u1bScale" min="0.25" max="3" step="0.05" value="1"></div>
+            <div class="ctl"><label for="u1bAmp">Amplitude A <output id="u1bAmpVal">1.0</output></label>
+              <input type="range" id="u1bAmp" min="0.3" max="2" step="0.1" value="1"></div>
+            <div class="verdict" id="u1bFormula">x(t) — the original pulse.</div>
+            <p class="lab-note">Read the formula inside-out: x(at−t₀) first <em>scales</em> time by a (a&gt;1 compresses), then shifts. Folding (−t) flips left↔right. This is exactly the flip-and-slide you will do by hand in convolution (Unit 2).</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">E = ∫₋∞^∞ |x(t)|²dt · P = lim<sub>T→∞</sub> (1/2T)∫<sub>−T</sub><sup>T</sup>|x|²dt</span>
+          <span class="formula-chip">x<sub>e</sub>(t) = (x(t)+x(−t))/2</span>
+          <span class="formula-chip">x<sub>o</sub>(t) = (x(t)−x(−t))/2</span>
+          <span class="formula-chip">δ(t) = du/dt · u(t) = ∫₋∞<sup>t</sup> δ</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why classification matters:</strong> energy signals (one pulse, one click) are measured by energy; power signals (radio carriers, mains hum) by average power. Filtering, sampling and modulation theory all start by asking which kind you hold.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">LTI Systems &amp; Convolution<br><span class="text-accent">the machine everything is.</span></h2>
+          <p class="section-lead">A system transforms input to output. When it is <em>linear</em> and <em>time-invariant</em>, one test signal — the impulse — describes it completely: convolve input with h(t) and the output falls out. This single machine powers filters, channels, control loops: all of ECE.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · CONVOLUTION MACHINE</span></div>
+            <h3 class="lab-title">Flip, slide, multiply, add</h3>
+            <canvas id="convCv" class="cv cv--med" aria-label="Graphical convolution: input pulse and flipped, slid impulse response with overlap shaded"></canvas>
+            <div class="ctl"><label for="convT">Evaluate y(t₀) at t₀ <output id="convTVal">0.8</output></label>
+              <input type="range" id="convT" min="-0.5" max="2.5" step="0.05" value="0.8"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">y(t₀) = ∫x(τ)h(t₀−τ)dτ</span><span class="readout-value" id="convY">—</span></div>
+              <div class="readout"><span class="readout-label">Overlap width</span><span class="readout-value" id="convOv">—</span></div>
+            </div>
+            <p class="lab-note">x(τ) is a unit rectangle on [0,1]; h is a decaying exponential. Flip h, slide it to t₀, shade the overlap with x, integrate — that area <em>is</em> y(t₀). Slide t₀ outside [0, 2.5] and the overlap vanishes: the output is zero there too.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · IMPULSE &amp; STEP RESPONSE</span></div>
+            <h3 class="lab-title">One system, two fingerprints</h3>
+            <canvas id="sysCv" class="cv cv--med" aria-label="Step response and impulse response of the selected system"></canvas>
+            <div class="seg-row" role="group" aria-label="System">
+              <button type="button" class="seg-btn is-on" data-sysfn="rc">RC low-pass (CT)</button>
+              <button type="button" class="seg-btn" data-sysfn="fir">Moving average (DT)</button>
+              <button type="button" class="seg-btn" data-sysfn="iir">Leaky integrator (DT)</button>
+            </div>
+            <div class="ctl"><label for="sysP"><span id="sysPLabel">Time constant τ</span> <output id="sysPVal">0.8</output></label>
+              <input type="range" id="sysP" min="0.2" max="3" step="0.1" value="0.8"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">h(t) / h[n]</span><span class="readout-value readout-value--sm" id="sysH">—</span></div>
+              <div class="readout"><span class="readout-label">Step settles to</span><span class="readout-value" id="sysSettle">—</span></div>
+            </div>
+            <p class="lab-note" id="sysNote">For the RC system h(t)=(1/τ)e<sup>−t/τ</sup>u(t) and the step response is its running integral. The area under h = DC gain — the step response’s final value.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">y(t) = ∫₋∞^∞ x(τ)h(t−τ)dτ</span>
+          <span class="formula-chip">y[n] = Σ<sub>k</sub> x[k]h[n−k]</span>
+          <span class="formula-chip">s(t) = ∫₋∞<sup>t</sup> h(τ)dτ</span>
+          <span class="formula-chip">DC gain = ∫ h(t)dt</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — every filter is convolution:</strong> an RC circuit, a FIR chip, a room’s echo — all compute the same integral. “Filter design” means choosing h(t) so the convolution does what you want: smooth, sharpen, delay, or reject.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#b49ae0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Fourier Series<br><span class="text-accent">periodic = stack of sines.</span></h2>
+          <p class="section-lead">Any (reasonably behaved) periodic signal is a sum of harmonics — pure sinusoids at integer multiples of the fundamental. Fourier’s gamble: complicated waves are just simple ones added together. The partial sums below prove it live, Gibbs overshoot and all.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FOURIER SYNTHESIS</span></div>
+            <h3 class="lab-title">Add harmonics, build a square wave</h3>
+            <canvas id="fsCv" class="cv cv--med" aria-label="Partial Fourier sum converging to the selected periodic waveform, overshooting near jumps"></canvas>
+            <div class="seg-row" role="group" aria-label="Waveform">
+              <button type="button" class="seg-btn is-on" data-fsfn="square">Square wave</button>
+              <button type="button" class="seg-btn" data-fsfn="saw">Sawtooth</button>
+              <button type="button" class="seg-btn" data-fsfn="tri">Triangle</button>
+            </div>
+            <div class="ctl"><label for="fsN">Harmonics N <output id="fsNVal">5</output></label>
+              <input type="range" id="fsN" min="1" max="31" step="2" value="5"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Gibbs overshoot</span><span class="readout-value" id="fsGibbs">—</span></div>
+              <div class="readout"><span class="readout-label">Error vs ideal</span><span class="readout-value" id="fsErr">—</span></div>
+            </div>
+            <p class="lab-note">Near a jump the partial sum overshoots — Gibbs phenomenon. More harmonics squeeze the ringing tighter and the overshoot settles toward ≈9% of the jump height, but it never disappears. Triangle waves (only odd harmonics, alternating signs) converge smoothly: no jumps, no Gibbs.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SYMMETRY → SPECTRUM</span></div>
+            <h3 class="lab-title">Which harmonics survive?</h3>
+            <canvas id="fsbCv" class="cv cv--med" aria-label="Harmonic magnitude spectrum showing missing harmonics due to symmetry"></canvas>
+            <div class="seg-row" role="group" aria-label="Waveform symmetry">
+              <button type="button" class="seg-btn is-on" data-fsb="even">Even square wave</button>
+              <button type="button" class="seg-btn" data-fsb="odd">Odd sawtooth</button>
+              <button type="button" class="seg-btn" data-fsb="half">Half-wave symmetry</button>
+            </div>
+            <div class="verdict" id="fsbVerdict">Even ⇒ cosine terms only. Odd ⇒ sine terms only.</div>
+            <p class="lab-note">Symmetry kills coefficients before you integrate: even signals have no sin(kω₀t) terms, odd signals none of the cosines, and half-wave symmetric signals have <em>no even harmonics at all</em> — bars at k=2,4,6… are exactly zero.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">x(t) = Σ<sub>k</sub> C<sub>k</sub>e<sup>jkω₀t</sup></span>
+          <span class="formula-chip">C<sub>k</sub> = (1/T)∫<sub>T</sub> x(t)e<sup>−jkω₀t</sup>dt</span>
+          <span class="formula-chip">ω₀ = 2π/T</span>
+          <span class="formula-chip">(1/T)∫|x|² = Σ|C<sub>k</sub>|² (Parseval)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — harmonic distortion:</strong> an audio amp or power inverter fed a “pure” sine comes out with measured harmonics at 2f, 3f, 5f… This unit’s spectrum bars <em>are</em> the THD meter reading.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#7de0a3" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Fourier Transform<br><span class="text-accent">aperiodic signals, in frequency.</span></h2>
+          <p class="section-lead">Let the period stretch to infinity and the line spectrum becomes a continuous curve: X(jω) — how much of each frequency the signal contains. The great duality appears instantly: squeeze a pulse in time and its spectrum spreads; convolution there, multiplication here.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TIME ↔ FREQUENCY DUALITY</span></div>
+            <h3 class="lab-title">Narrow pulse, wide spectrum</h3>
+            <canvas id="ftCv" class="cv cv--med" aria-label="Pulse in time (top) and its magnitude spectrum (bottom)"></canvas>
+            <div class="seg-row" role="group" aria-label="Pulse shape">
+              <button type="button" class="seg-btn is-on" data-ftfn="rect">Rectangular</button>
+              <button type="button" class="seg-btn" data-ftfn="gauss">Gaussian</button>
+              <button type="button" class="seg-btn" data-ftfn="exp">Exponential</button>
+            </div>
+            <div class="ctl"><label for="ftW"><span id="ftWLabel">Pulse width τ</span> <output id="ftWVal">1.0</output></label>
+              <input type="range" id="ftW" min="0.2" max="3" step="0.1" value="1"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">First null / 3dB width Δf</span><span class="readout-value" id="ftNull">—</span></div>
+              <div class="readout"><span class="readout-label">Δt · Δf product</span><span class="readout-value" id="ftProd">—</span></div>
+            </div>
+            <p class="lab-note">Rectangular pulse ↔ sinc spectrum: its first null sits at f=1/τ, so Δt·Δf=1 always. Halve the pulse and the spectrum doubles in width — the uncertainty principle, visible. The Gaussian is its own transform’s shape and has no sidelobes at all.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · IDEAL LOW-PASS FILTER</span></div>
+            <h3 class="lab-title">Keep 1 Hz, kill 3 Hz</h3>
+            <canvas id="filtCv" class="cv cv--med" aria-label="Two-sine input and the output of an ideal low-pass filter as cutoff varies"></canvas>
+            <div class="ctl"><label for="filtFc">Cutoff f<sub>c</sub> <output id="filtFcVal">2.0 Hz</output></label>
+              <input type="range" id="filtFc" min="0.4" max="4.5" step="0.1" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">1 Hz component</span><span class="readout-value" id="filtPass1">—</span></div>
+              <div class="readout"><span class="readout-label">3 Hz component</span><span class="readout-value" id="filtPass3">—</span></div>
+            </div>
+            <p class="lab-note">In frequency (Unit 4’s FFT view), filtering is just multiplication: H(f)=1 inside ±f<sub>c</sub>, 0 outside. Each sine either passes untouched or vanishes entirely — no partial credit. Real filters soften the cliff, and pay for it in ringing (Gibbs, again).</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">X(jω) = ∫₋∞^∞ x(t)e<sup>−jωt</sup>dt</span>
+          <span class="formula-chip">x(t) = (1/2π)∫ X(jω)e<sup>jωt</sup>dω</span>
+          <span class="formula-chip">rect(t/τ) ⟷ τ·sinc(fτ)</span>
+          <span class="formula-chip">∫|x|²dt = ∫|X|²df (Parseval)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — pulse bandwidth:</strong> a τ-wide digital pulse needs ≈1/τ Hz of channel bandwidth. That one reciprocal rule sizes oscilloscope probes, Ethernet channels and radar pulses alike.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Laplace Transform<br><span class="text-accent">systems as fractions.</span></h2>
+          <p class="section-lead">Fourier asks “what frequencies?”; Laplace adds “how fast does it decay?” — s = σ+jω probes the signal with exponentially weighted sinusoids. Poles, ROC and the jω-axis then decide stability and causality at a glance. (Full treatment: the CVTT page.)</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · POLES, ROC &amp; X(s) PROBE</span></div>
+            <h3 class="lab-title">Same formula, different ROC, different signal</h3>
+            <canvas id="lapCv" class="cv cv--med" aria-label="S-plane with poles, shaded ROC, and a movable probe point"></canvas>
+            <div class="seg-row" role="group" aria-label="Signal">
+              <button type="button" class="seg-btn is-on" data-lapsig2="exp">e<sup>−1.5t</sup>u(t)</button>
+              <button type="button" class="seg-btn" data-lapsig2="dampedcos">e<sup>−1.5t</sup>cos3t·u(t)</button>
+              <button type="button" class="seg-btn" data-lapsig2="left">−e<sup>−1.5t</sup>u(−t)</button>
+              <button type="button" class="seg-btn" data-lapsig2="step">u(t)</button>
+            </div>
+            <div class="ctl"><label for="lapSigma2">Probe σ <output id="lapSigma2Val">0.5</output></label>
+              <input type="range" id="lapSigma2" min="-3" max="2" step="0.1" value="0.5"></div>
+            <div class="ctl"><label for="lapOm2">Probe ω <output id="lapOm2Val">0.0</output></label>
+              <input type="range" id="lapOm2" min="-5" max="5" step="0.25" value="0"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">|X(σ+jω)|</span><span class="readout-value" id="lapMag2">—</span></div>
+              <div class="readout"><span class="readout-label">∠X</span><span class="readout-value" id="lapPhase2">—</span></div>
+              <div class="readout"><span class="readout-label">In ROC?</span><span class="readout-value" id="lapInRoc2">—</span></div>
+            </div>
+            <p class="lab-note" id="lapFormula2">—</p>
+            <p class="lab-note" id="lapRocNote2">—</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · POLES → STEP RESPONSE</span></div>
+            <h3 class="lab-title">ζ and ω<sub>n</sub>: the system’s personality</h3>
+            <canvas id="stabCv" class="cv cv--med" aria-label="Step response of a second-order system for varying damping"></canvas>
+            <div class="ctl"><label for="stabZeta">Damping ζ <output id="stabZetaVal">0.4</output></label>
+              <input type="range" id="stabZeta" min="-0.4" max="1.6" step="0.05" value="0.4"></div>
+            <div class="ctl"><label for="stabWn">Natural freq ω<sub>n</sub> <output id="stabWnVal">2.0</output></label>
+              <input type="range" id="stabWn" min="0.5" max="4" step="0.1" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Overshoot</span><span class="readout-value" id="stabOS">—</span></div>
+              <div class="readout"><span class="readout-label">Verdict</span><span class="readout-value readout-value--sm" id="stabVerdict">—</span></div>
+            </div>
+            <p class="lab-note">H(s)=ω<sub>n</sub>²/(s²+2ζω<sub>n</sub>s+ω<sub>n</sub>²). ζ&gt;1: sluggish crawl. ζ=1: fastest no-overshoot. 0&lt;ζ&lt;1: ringing with overshoot e<sup>−πζ/√(1−ζ²)</sup>. ζ&lt;0: poles cross into the right half-plane — the response explodes: instability.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">X(s) = ∫ x(t)e<sup>−st</sup>dt, s=σ+jω</span>
+          <span class="formula-chip">H(s) = Y(s)/X(s)</span>
+          <span class="formula-chip">stable ⟺ ROC ⊇ jω-axis</span>
+          <span class="formula-chip">causal ⟺ ROC right of all poles</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — filter &amp; control design:</strong> choose poles, choose behaviour. Butterworth filters, servo loops and power-supply compensation are all pole-placement problems first, circuit problems second. Control Systems (later) lives here.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Sampling, DTFT &amp; DFT<br><span class="text-accent">into the discrete world.</span></h2>
+          <p class="section-lead">Sample faster than twice the highest frequency and the continuous world is captured perfectly — sample slower and frequencies impersonate lower ones (aliasing). The DFT then measures spectra of finite sequences; the FFT makes it fast. Every ADC, radio and audio effect begins here.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SAMPLING &amp; ALIASING</span></div>
+            <h3 class="lab-title">When samples lie about frequency</h3>
+            <canvas id="sampCv" class="cv cv--med" aria-label="Continuous sine with its samples; aliased frequency shown when undersampled"></canvas>
+            <div class="ctl"><label for="sampF">Signal frequency f <output id="sampFVal">3 Hz</output></label>
+              <input type="range" id="sampF" min="0.5" max="18" step="0.5" value="3"></div>
+            <div class="ctl"><label for="sampFs">Sampling rate f<sub>s</sub> <output id="sampFsVal">10 Hz</output></label>
+              <input type="range" id="sampFs" min="4" max="40" step="1" value="10"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Aliased freq f′</span><span class="readout-value" id="sampAlias">—</span></div>
+              <div class="readout"><span class="readout-label">Nyquist verdict</span><span class="readout-value readout-value--sm" id="sampNyq">—</span></div>
+            </div>
+            <p class="lab-note">Pink dot = every sample. While f &lt; f<sub>s</sub>/2 the samples still trace the true sine (reconstructible by sinc interpolation). Push f past f<sub>s</sub>/2 and the samples trace a <em>different, lower</em> sine — aliasing. No later processing can undo it: hence anti-alias filters before every ADC.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · DFT MAGNITUDE &amp; LEAKAGE</span></div>
+            <h3 class="lab-title">Bins, leakage and windows</h3>
+            <canvas id="dftCv" class="cv cv--med" aria-label="DFT magnitude spectrum bars for the selected sequence"></canvas>
+            <div class="seg-row" role="group" aria-label="Sequence">
+              <button type="button" class="seg-btn is-on" data-dftfn="bin">Sine exactly on a bin</button>
+              <button type="button" class="seg-btn" data-dftfn="offbin">Sine between bins</button>
+              <button type="button" class="seg-btn" data-dftfn="pulse">Short pulse</button>
+              <button type="button" class="seg-btn" data-dftfn="impulse">Impulse</button>
+            </div>
+            <div class="ctl"><label for="dftN">DFT size N <output id="dftNVal">32</output></label>
+              <input type="range" id="dftN" min="8" max="64" step="8" value="32"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Peak bin k*</span><span class="readout-value" id="dftPeak">—</span></div>
+              <div class="readout"><span class="readout-label">Spectral character</span><span class="readout-value readout-value--sm" id="dftChar">—</span></div>
+            </div>
+            <p class="lab-note">A sine landing exactly on a DFT bin gives one clean spike. Between bins its energy <em>leaks</em> into every bin (rectangular-window sidelobes) — windowing (DSP subject) trades a wider main lobe for far lower leakage. A short pulse spreads energy over all bins: time-narrow ⇔ frequency-wide, again.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">f<sub>s</sub> &gt; 2f<sub>max</sub> (Nyquist)</span>
+          <span class="formula-chip">DTFT: X(e<sup>jω</sup>) = Σ x[n]e<sup>−jωn</sup></span>
+          <span class="formula-chip">DFT: X[k] = Σ<sub>n</sub> x[n]e<sup>−j2πkn/N</sup></span>
+          <span class="formula-chip">Δf = f<sub>s</sub>/N per bin</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the ADC chain:</strong> anti-alias filter → sample at f<sub>s</sub> &gt; 2f<sub>max</sub> → DFT/FFT measures the spectrum. Phone audio (44.1 kHz), software radio and medical imaging all run this exact pipeline.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Signals get classified → pushed through LTI systems by convolution → taken apart harmonically (series) and spectrally (transform) → described by poles (Laplace) → sampled into sequences the digital world can hold. Every later subject — DSP, communications, control — is this page, specialised.</p>
+          <p class="journey-sign">Time tells you <em>when</em>. Frequency tells you <em>what</em>. Great engineers keep both eyes open.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Signals &amp; Systems<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="signals.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

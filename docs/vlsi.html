@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VLSI & Chip Design — interactive labs on CMOS fabrication, inverter design & noise margins, adders & multipliers, flip-flops & SRAM, the design flow & Verilog, and scaling, physical design & DFT/scan testing.">
+  <title>VLSI &amp; Chip Design — universes on silicon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-vlsi" style="--unit:#f08a5c">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · CMOS &amp; Fabrication</a>
+    <a href="#u2">Unit 2 · Logic Families</a>
+    <a href="#u3">Unit 3 · Combinational VLSI</a>
+    <a href="#u4">Unit 4 · Sequential &amp; Memory</a>
+    <a href="#u5">Unit 5 · Flow &amp; HDL</a>
+    <a href="#u6">Unit 6 · Scaling &amp; Testing</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="VLSI introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">An entire computer,</span>
+          <span class="hero-title-line hero-title-line--accent">etched in sand.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">VLSI &amp; Chip Design</strong> is Digital logic (the earlier subject) dropped into
+          silicon: fabrication steps that build transistors, CMOS gates whose sizing sets speed and margins,
+          pipelines of registers, and a design flow from Verilog text to tested metal. Step through the fab,
+          size an inverter, shift a scan chain — live.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">56</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">84</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#f08a5c">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · A LAYOUT BEING DRAWN</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>polysilicon routing</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated chip layout polygons being routed"></canvas>
+          <p class="lab-note">Diffusion islands, poly gates, metal wires — layers drawn and stacked until a circuit exists. <strong class="text-soft">Unit 1 walks the fab that makes these layers; Unit 6 routes them.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">Sand to system.</span></h2>
+          <p class="section-lead">Make transistors → wire them into gates → build datapaths → add memory &amp; clocks → describe in HDL &amp; synthesise → scale, place, route and test it. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u1">
+            <span class="rm-num">01</span><h3>CMOS &amp; Fabrication</h3><p>Oxidation to metallisation; twin wells, thresholds, C–V physics.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>CMOS Logic Families</h3><p>Inverter VTC, sizing for margins, NAND/NOR networks, power.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u3">
+            <span class="rm-num">03</span><h3>Combinational VLSI Design</h3><p>Fast adders, multipliers, mux trees — delay-optimised datapaths.</p>
+            <span class="rm-meta">10 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u4">
+            <span class="rm-num">04</span><h3>Sequential VLSI &amp; Memory</h3><p>Master–slave DFFs, setup/hold, SRAM/DRAM cells in silicon.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u5">
+            <span class="rm-num">05</span><h3>Design Flow &amp; HDL</h3><p>Spec→RTL→synthesis→DFT→P&amp;R→signoff; Verilog simulated live.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u6">
+            <span class="rm-num">06</span><h3>Scaling, Physical Design &amp; Testing</h3><p>Dennard’s end, placement/routing, scan chains &amp; ATPG.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="VLSI units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Fabrication</a>
+          <a href="#u2" data-spy="2">U2 Logic</a>
+          <a href="#u3" data-spy="3">U3 Datapaths</a>
+          <a href="#u4" data-spy="4">U4 Sequential</a>
+          <a href="#u5" data-spy="5">U5 Flow/HDL</a>
+          <a href="#u6" data-spy="6">U6 Scaling/Test</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 84 topics… e.g. noise margin, scan, Dennard" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “inverter”, “SRAM” or “synthesis”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#f08a5c" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">CMOS &amp; Fabrication<br><span class="text-accent">build the switch first.</span></h2>
+          <p class="section-lead">A CMOS process grows transistors in layers — oxide, wells, gates, diffusion, metal — each patterned by photolithography on wafers. Devices U4 gave the equations; this unit makes them physical, with n-well/p-well wells hosting complementary pairs.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FABRICATION FLOW STEPPER</span>
+              <button type="button" class="seg-btn seg-btn--mini" id="fabReset">Restart wafer</button></div>
+            <h3 class="lab-title">Eight steps to a transistor (simplified CMOS)</h3>
+            <canvas id="fabCv" class="cv cv--med" aria-label="Cross-section evolving through fabrication steps"></canvas>
+            <div class="btn-row"><button type="button" class="btn btn--primary btn--sm" id="fabStep" style="margin-top:0">Next fab step →</button></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Step</span><span class="readout-value readout-value--sm" id="fabStepLab">0 / 8</span></div>
+              <div class="readout"><span class="readout-label">What happened</span><span class="readout-value readout-value--sm" id="fabWhat">bare wafer</span></div>
+            </div>
+            <p class="lab-note" id="fabNote">Press Next: each step adds one layer of the cross-section (p-substrate, n-well, field oxide, gate oxide+poly, source/drain implants, contacts, metal). Real flows run 300–800 steps with lithography/etch/clean between — the stepper compresses the idea.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · MOS C–V &amp; OXIDE CAPACITANCE</span></div>
+            <h3 class="lab-title">C<sub>ox</sub> halves when oxide doubles</h3>
+            <canvas id="u1bCv" class="cv cv--sm" aria-label="MOS capacitance versus gate voltage showing accumulation depletion inversion"></canvas>
+            <div class="ctl"><label for="toxSlider">Oxide thickness t<sub>ox</sub> <output id="toxVal">3 nm</output></label>
+              <input type="range" id="toxSlider" min="1" max="10" step="0.5" value="3"></div>
+            <div class="ctl"><label for="vgSlider">Gate voltage V<sub>G</sub> <output id="vgVal">0.5 V</output></label>
+              <input type="range" id="vgSlider" min="-1.5" max="1.8" step="0.1" value="0.5"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">C<sub>ox</sub></span><span class="readout-value readout-value--sm" id="coxVal">—</span></div>
+              <div class="readout"><span class="readout-label">Region</span><span class="readout-value readout-value--sm" id="coxRegion">—</span></div>
+              <div class="readout"><span class="readout-label">Drive ∝ C<sub>ox</sub></span><span class="readout-value readout-value--sm" id="coxDrive">—</span></div>
+              <div class="readout"><span class="readout-label">Leakage trend</span><span class="readout-value readout-value--sm" id="coxLeak">—</span></div>
+            </div>
+            <p class="lab-note">C<sub>ox</sub>=ε<sub>ox</sub>/t<sub>ox</sub>: thin oxide = strong gate control (more drive per volt) but tunnelling leakage up exponentially — high-κ dielectrics (HfO₂) broke the trade in the 2000s. C–V dips through depletion between accumulation and inversion plateaus.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">C<sub>ox</sub> = ε<sub>ox</sub>/t<sub>ox</sub></span>
+          <span class="formula-chip">λ = 193 nm ArF lithography</span>
+          <span class="formula-chip">tunnelling ∝ e<sup>−t<sub>ox</sub></sup></span>
+          <span class="formula-chip">V<sub>th</sub> via doping &amp; t<sub>ox</sub></span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why “7 nm” is marketing:</strong> node names no longer equal any physical dimension (gate lengths stopped shrinking with labels decades ago). Density &amp; interconnect pitch are the honest metrics — Unit 6 scaling lab.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">CMOS Logic Families<br><span class="text-accent">dual networks, complementary truth.</span></h2>
+          <p class="section-lead">Every static CMOS gate pairs a PMOS pull-up network (dual of the function) with an NMOS pull-down (the function itself): exactly one network conducts per input — zero static power, rail-to-rail swing. Sizing the two networks sets speed, switching threshold and noise margins.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · INVERTER TRANSFER CURVE</span></div>
+            <h3 class="lab-title">Sizing moves V<sub>M</sub> and the margins</h3>
+            <canvas id="u2Cv" class="cv cv--med" aria-label="Inverter voltage transfer characteristic with noise margins"></canvas>
+            <div class="ctl"><label for="invRatio">Size ratio β<sub>p</sub>/β<sub>n</sub> (W<sub>p</sub>/W<sub>n</sub>) <output id="invRatioVal">2.0</output></label>
+              <input type="range" id="invRatio" min="0.5" max="4" step="0.25" value="2"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">V<sub>M</sub> (switching th.)</span><span class="readout-value" id="invVm">—</span></div>
+              <div class="readout"><span class="readout-label">NM<sub>L</sub></span><span class="readout-value" id="invNml">—</span></div>
+              <div class="readout"><span class="readout-label">NM<sub>H</sub></span><span class="readout-value" id="invNmH">—</span></div>
+              <div class="readout"><span class="readout-label">Balanced?</span><span class="readout-value readout-value--sm" id="invBal">—</span></div>
+            </div>
+            <p class="lab-note">V<sub>DD</sub>=1.8 V, V<sub>tn</sub>=|V<sub>tp</sub>|=0.4 V model. Ratio 2 (μ<sub>n</sub>≈2μ<sub>p</sub>) centres V<sub>M</sub>≈V<sub>DD</sub>/2 with equal margins ≈0.65 V. Skew it and one margin starves — noise-margin budgeting is sizing with consequences.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · NAND / NOR NETWORKS</span></div>
+            <h3 class="lab-title">One network conducts, the other rests</h3>
+            <canvas id="u2bCv" class="cv cv--med" aria-label="Transistor network diagram with conducting path highlighted"></canvas>
+            <div class="seg-row" role="group" aria-label="Gate">
+              <button type="button" class="seg-btn is-on" data-cgate="nand">2-in NAND</button>
+              <button type="button" class="seg-btn" data-cgate="nor">2-in NOR</button>
+              <button type="button" class="seg-btn" data-cgate="inv">Inverter</button>
+            </div>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="cgA" aria-pressed="false">A = 0</button>
+              <button type="button" class="toggle-btn" id="cgB" aria-pressed="false">B = 0</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Output Y</span><span class="readout-value" id="cgY">1</span></div>
+              <div class="readout"><span class="readout-label">Conducting network</span><span class="readout-value readout-value--sm" id="cgNet">PUN (PMOS)</span></div>
+            </div>
+            <p class="lab-note">NAND: NMOS series (both on ⇒ pull down), PMOS parallel (either on ⇒ pull up). NOR swaps series/parallel. Series stacks weaken drive (need wider devices +0.2 V effective V<sub>th</sub> per stack) — why NAND beats NOR in speed per area.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">V<sub>M</sub> ≈ (V<sub>DD</sub>−|V<sub>tp</sub>|+V<sub>tn</sub>√r)/(1+√r), r=β<sub>p</sub>/β<sub>n</sub></span>
+          <span class="formula-chip">NM<sub>L</sub>=V<sub>IL</sub>−0 · NM<sub>H</sub>=V<sub>DD</sub>−V<sub>IH</sub></span>
+          <span class="formula-chip">P<sub>dyn</sub>=αCV²f</span>
+          <span class="formula-chip">stack: V<sub>th,eff</sub> ↑ per series device</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — standard-cell libraries:</strong> every gate is characterised over sizing corners (LVT/SVT/HVT flavours) with these VTC/noise-margin numbers baked in. Synthesis (U5) picks cells from these tables.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#7dd3e0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Combinational VLSI Design<br><span class="text-accent">datapaths at the speed of wires.</span></h2>
+          <p class="section-lead">Adders and multipliers dominate arithmetic delay. Ripple chains are simple but slow; carry-lookahead and prefix networks compute carries in log-depth parallel logic; array/Booth multipliers trade partial-product rows for speed. Architecture = delay equation made flesh.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ADDER DELAY ARCHITECTURES</span></div>
+            <h3 class="lab-title">Linear vs logarithmic carry delay</h3>
+            <canvas id="u3Cv" class="cv cv--med" aria-label="Delay comparison bars for ripple carry lookahead and prefix adders"></canvas>
+            <div class="seg-row" role="group" aria-label="Architecture">
+              <button type="button" class="seg-btn is-on" data-addarch="ripple">Ripple-carry</button>
+              <button type="button" class="seg-btn" data-addarch="cla">Carry-lookahead</button>
+              <button type="button" class="seg-btn" data-addarch="prefix">Prefix (Kogge–Stone)</button>
+            </div>
+            <div class="ctl"><label for="addWidth">Operand width <output id="addWidthVal">32 bits</output></label>
+              <input type="range" id="addWidth" min="4" max="64" step="4" value="32"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Logic levels (crit. path)</span><span class="readout-value" id="addLevels">—</span></div>
+              <div class="readout"><span class="readout-label">Relative delay</span><span class="readout-value" id="addRel">—</span></div>
+            </div>
+            <p class="lab-note">Ripple: 2N levels. CLA 4-bit groups: ~2·(N/4)+3. Prefix tree: 2·log₂N+2 levels but O(N log N) wires — the 64-bit ALU adder in every core. Delay curves cross near 16 bits: below that, ripple wins on area.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · ARRAY MULTIPLIER</span></div>
+            <h3 class="lab-title">Partial products, summed in rows</h3>
+            <canvas id="u3bCv" class="cv cv--sm" aria-label="Partial product rows of a 4x4 multiplier"></canvas>
+            <div class="ctl"><label for="mulA">Multiplicand A <output id="mulAVal">11</output></label>
+              <input type="range" id="mulA" min="0" max="15" step="1" value="11"></div>
+            <div class="ctl"><label for="mulB">Multiplier B <output id="mulBVal">13</output></label>
+              <input type="range" id="mulB" min="0" max="15" step="1" value="13"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Product A×B</span><span class="readout-value" id="mulProd">—</span></div>
+              <div class="readout"><span class="readout-label">Partial products</span><span class="readout-value readout-value--sm" id="mulPP">—</span></div>
+            </div>
+            <p class="lab-note">Row i = A·bᵢ shifted by i; carry-save adder trees sum rows in log depth (Wallace) vs ripple array O(N²) delay. Booth recoding halves rows (signed digits −1,0,+1) — the digital twin of the Devanagari trick.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">ripple: 2N levels</span>
+          <span class="formula-chip">prefix: 2·log₂N levels</span>
+          <span class="formula-chip">carry-save: depth log<sub>3/2</sub>(rows)</span>
+          <span class="formula-chip">P = Σ A·bᵢ·2ⁱ</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the ALU in your phone:</strong> 64-bit prefix adder + fused multiply-add (FMA) units are this unit cageless. Every DSP MAC (DSP U6) leans on both.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#b49ae0" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Sequential VLSI &amp; Memory<br><span class="text-accent">bits that hold still, on command.</span></h2>
+          <p class="section-lead">Master–slave D flip-flops sample cleanly at clock edges (Digital U4’s concept, transistor-level here) with setup/hold windows guarding metastability. SRAM cells latch bits in cross-coupled inverters; DRAM trades refresh for density.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · MASTER–SLAVE DFF TIMING</span></div>
+            <h3 class="lab-title">Two latches take turns</h3>
+            <canvas id="u4Cv" class="cv cv--med" aria-label="Waveforms of clock, D, master Q and slave Q"></canvas>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="dffD" aria-pressed="false">D = 0 (next bit)</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary btn--sm" id="dffClk" style="margin-top:0">Clock pulse ↑↓</button>
+              <button type="button" class="seg-btn seg-btn--mini" id="dffReset">Clear history</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Q (slave out)</span><span class="readout-value" id="dffQ">0</span></div>
+              <div class="readout"><span class="readout-label">Setup window check</span><span class="readout-value readout-value--sm" id="dffSetup">D stable before ↑ ✓</span></div>
+            </div>
+            <p class="lab-note">Master latch transparent while CLK low (Qm follows D), slave transparent while CLK high (Q follows Qm) — overlap never both: Q changes only just after the rising edge, value sampled a setup-time earlier. Toggle D mid-low-phase then clock: Qm captured it.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SRAM 6T CELL</span></div>
+            <h3 class="lab-title">Two inverters holding hands</h3>
+            <canvas id="u4bCv" class="cv cv--sm" aria-label="SRAM bitcell schematic with stored state"></canvas>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="sramData" aria-pressed="false">Write data = 0</button>
+              <button type="button" class="toggle-btn" id="sramWL" aria-pressed="false">Wordline = 0</button>
+            </div>
+            <div class="btn-row"><button type="button" class="seg-btn seg-btn--mini" id="sramWrite">Write cycle (pulse WL)</button></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Stored Q / Q̄</span><span class="readout-value" id="sramQ">0 / 1</span></div>
+              <div class="readout"><span class="readout-label">BL / BL̄ driven</span><span class="readout-value readout-value--sm" id="sramBL">0 / 1</span></div>
+            </div>
+            <p class="lab-note">Cross-coupled inverters latch one bit (static, no refresh — caches/register files). Access transistors (WL) overpower the weaker latch on write; on read, the bitline differential (BL−BL̄) tips a sense amplifier. Hold/read stability vs writability trade by transistor sizing ratios.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">t<sub>setup</sub>+t<sub>cq</sub>+t<sub>comb</sub> ≤ T<sub>clk</sub></span>
+          <span class="formula-chip">SRAM cell: 6T bistable</span>
+          <span class="formula-chip">DRAM: 1T1C + refresh ~ms</span>
+          <span class="formula-chip">metastability τ resolution</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why clocks set chip speed:</strong> the setup+logic+clock-to-Q sum across a register-to-register path IS the frequency ceiling (static timing analysis, U6). Every GHz number starts as this unit’s inequality.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#7de0a3" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Design Flow &amp; HDL<br><span class="text-accent">text in, silicon out.</span></h2>
+          <p class="section-lead">The ASIC/FPGA flow: spec → RTL (Verilog/VHDL) → simulation → synthesis to gates → DFT insertion → physical design (floorplan/place/route) → timing/power signoff → tapeout. Each stage’s output is the next’s input — and its bugs’ hiding place.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · DESIGN FLOW MAP</span></div>
+            <h3 class="lab-title">Seven gates from idea to chip</h3>
+            <canvas id="u5Cv" class="cv cv--sm" aria-label="Pipeline of design flow stages"></canvas>
+            <div class="seg-row" role="group" aria-label="Flow stage">
+              <button type="button" class="seg-btn is-on" data-flow="spec">1 Spec</button>
+              <button type="button" class="seg-btn" data-flow="rtl">2 RTL</button>
+              <button type="button" class="seg-btn" data-flow="synth">3 Synthesis</button>
+              <button type="button" class="seg-btn" data-flow="dft">4 DFT</button>
+              <button type="button" class="seg-btn" data-flow="pnr">5 Place&Route</button>
+              <button type="button" class="seg-btn" data-flow="signoff">6 Signoff</button>
+              <button type="button" class="seg-btn" data-flow="tapeout">7 Tapeout</button>
+            </div>
+            <div class="verdict" id="flowVerdict">Spec: interfaces, clocks, power budget, performance targets — ambiguous specs cost the most silicon.</div>
+            <p class="lab-note">Click stages: tools progress left→right; verification loops back from every stage. Fritz: most respins trace to spec/RTL mismatches caught cheapest at stage 2 — hence simulation-first culture (next lab).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · VERILOG MINI-SIMULATOR</span></div>
+            <h3 class="lab-title">assign reacts now; always@posedge waits</h3>
+            <div class="codeblock" id="vlogCode">module demo(input a, b, clk);
+  assign y = a &amp; ~b;
+  reg q;
+  always @(posedge clk) q &lt;= a;
+endmodule</div>
+            <canvas id="u5bCv" class="cv cv--sm" style="margin-top:14px" aria-label="Simulated waveforms of a, b, clk, y and q"></canvas>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="vlA" aria-pressed="false">a = 0</button>
+              <button type="button" class="toggle-btn" id="vlB" aria-pressed="false">b = 0</button>
+              <button type="button" class="btn btn--primary btn--sm" id="vlClk" style="margin-top:0">Pulse clk ↑</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">y = a &amp; ~b (assign, now)</span><span class="readout-value" id="vlY">0</span></div>
+              <div class="readout"><span class="readout-label">q (posedge register)</span><span class="readout-value" id="vlQ">0</span></div>
+            </div>
+            <p class="lab-note">Toggle a/b: y follows instantly (combinational). q updates ONLY on the clk pulse, capturing a at that instant (sequential, non-blocking ≤). Blocking = in always assigns variables now; ≤ schedules updates at time-step end — the #1 Verilog interview trap.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">assign = combinational</span>
+          <span class="formula-chip">always @(posedge) q &lt;= d</span>
+          <span class="formula-chip">synthesis: RTL → netlist</span>
+          <span class="formula-chip">STA: setup/hold signoff</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — FPGA today:</strong> the same flow targets FPGA fabrics in minutes (no fab): soft processors, DSP accelerators (DSP U6), SDR prototypes (Comms) all start as this lab’s module.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08ac0" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Scaling, Physical Design &amp; Testing<br><span class="text-accent">smaller, denser, provable.</span></h2>
+          <p class="section-lead">Dennard scaling kept power density constant for 30 years — then leakage ended it (Moore continues, clocks plateaued). Physical design places/routes billions of cells under timing/power/thermal closure, and scan/BIST prove the result before it ships.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TECHNOLOGY SCALING (DENNARD)</span></div>
+            <h3 class="lab-title">Shrinkage used to be free performance</h3>
+            <canvas id="u6Cv" class="cv cv--med" aria-label="Relative density delay and power versus feature size"></canvas>
+            <div class="ctl"><label for="scaleNode">Feature size <output id="scaleNodeVal">28 nm</output></label>
+              <input type="range" id="scaleNode" min="0" max="4" step="1" value="2"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Transistors/mm²</span><span class="readout-value readout-value--sm" id="scaleDens">—</span></div>
+              <div class="readout"><span class="readout-label">Delay (rel.)</span><span class="readout-value" id="scaleDelay">—</span></div>
+              <div class="readout"><span class="readout-label">Power density</span><span class="readout-value readout-value--sm" id="scalePow">—</span></div>
+              <div class="readout"><span class="readout-label">Era</span><span class="readout-value readout-value--sm" id="scaleEra">Dennard holds</span></div>
+            </div>
+            <p class="lab-note">Ideal Dennard (κ=0.7/gen): density ×2, delay ×0.7, power density const. κ broke ~90 nm: V<sub>th</sub> floors vs leakage ⇒ dark silicon — only part of the chip can power on at full speed. Multicore/heterogeneous architectures are the workaround.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SCAN CHAIN (DFT)</span></div>
+            <h3 class="lab-title">Shift patterns in, shift results out</h3>
+            <canvas id="u6bCv" class="cv cv--sm" aria-label="Scan flip-flop chain with shift and capture modes"></canvas>
+            <div class="seg-row" role="group" aria-label="Mode">
+              <button type="button" class="seg-btn is-on" data-scan="shift">Shift mode</button>
+              <button type="button" class="seg-btn" data-scan="capture">Capture mode</button>
+            </div>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="scanIn" aria-pressed="false">SI = 0</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary btn--sm" id="scanClk" style="margin-top:0">Shift/Capture clk</button>
+              <button type="button" class="seg-btn seg-btn--mini" id="scanReset">Reset chain</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Chain state Q5..Q0</span><span class="readout-value readout-value--sm" id="scanState">000000</span></div>
+              <div class="readout"><span class="readout-label">Scan-out SO</span><span class="readout-value" id="scanOut">0</span></div>
+            </div>
+            <p class="lab-note">Mux per FF selects functional D or previous scan Q. Shift: test pattern walks in. Capture: one functional clock snapshots circuit state (incl. fault signatures). Shift out &amp; compare (ATPG patterns): manufacturing test without probing internal nodes — the reason chips are testable at all.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">density ×2/gen · delay ×0.7</span>
+          <span class="formula-chip">P<sub>dyn</sub> = αCV²f</span>
+          <span class="formula-chip">scan: shift→capture→shift-out</span>
+          <span class="formula-chip">fault coverage target &gt;99%</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — yield economics:</strong> scan coverage, timing closure and power integrity decide whether a wafer yields good die or expensive sand. Test/DFT is designed in from stage 4 of the flow (U5), not bolted on.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Fab makes transistors → CMOS networks make gates → datapaths make arithmetic fast → registers/memory make it stateful → HDL/flow make it designable → scaling/P&amp;R/test make it shippable. A modern SoC is this page at 10¹⁰ transistors.</p>
+          <p class="journey-sign">Software describes it. VLSI decides if it can exist at 3 GHz, in 5 watts, for a dollar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">VLSI &amp; Chip Design<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="vlsi.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

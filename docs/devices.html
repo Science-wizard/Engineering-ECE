@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Electronic Devices & Circuits — interactive labs on semiconductor physics, diodes & rectifiers, BJT characteristics, MOSFET curves, amplifier biasing, and op-amp/oscillator circuits.">
+  <title>Electronic Devices &amp; Circuits — the atoms of every circuit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-devices" style="--unit:#f08ac0">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · Semiconductors</a>
+    <a href="#u2">Unit 2 · Diodes</a>
+    <a href="#u3">Unit 3 · BJT</a>
+    <a href="#u4">Unit 4 · MOSFET</a>
+    <a href="#u5">Unit 5 · Amplifiers</a>
+    <a href="#u6">Unit 6 · Op-Amp &amp; Oscillators</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="Electronic Devices introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">The atoms of</span>
+          <span class="hero-title-line hero-title-line--accent">every circuit.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Electronic Devices &amp; Circuits</strong> starts below the circuit diagram — with
+          electrons, holes and band diagrams — and climbs to working amplifiers. Drag doping, temperature
+          and bias sliders; watch curves bend, Q-points slide, and oscillators decide to sing.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">56</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">86</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#f08ac0">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · I–V CURVES THAT NEVER LIE</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>sweeping bias</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated diode and transistor characteristic curves with a moving operating point"></canvas>
+          <p class="lab-note">Every device in electronics is, at heart, a curve: current versus voltage. Move the operating point along it and <strong class="text-soft">small signals become slopes</strong> — the one idea behind every amplifier below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">From atoms to amplifiers.</span></h2>
+          <p class="section-lead">Carriers and bands → the diode → bipolar transistors → MOSFETs → biased amplifier stages → op-amp circuits and oscillators. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u1">
+            <span class="rm-num">01</span><h3>Semiconductor Physics</h3><p>Electrons, holes, bands, doping — and the P–N junction’s built-in wall.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>Diodes &amp; Rectifiers</h3><p>Shockley’s equation, Zener breakdown, and turning AC into DC.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u3">
+            <span class="rm-num">03</span><h3>Bipolar Junction Transistor</h3><p>Current gain β, output characteristics, hybrid-π small signals.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u4">
+            <span class="rm-num">04</span><h3>MOSFET</h3><p>Threshold, triode vs saturation, transconductance — the CMOS atom.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u5">
+            <span class="rm-num">05</span><h3>Amplifier Biasing &amp; Frequency Response</h3><p>Q-points, load lines, clipping — and where bandwidth goes.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>Op-Amps, Feedback &amp; Oscillators</h3><p>Gain by resistor ratio, Barkhausen criterion, timers that blink.</p>
+            <span class="rm-meta">8 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="Devices units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Physics</a>
+          <a href="#u2" data-spy="2">U2 Diodes</a>
+          <a href="#u3" data-spy="3">U3 BJT</a>
+          <a href="#u4" data-spy="4">U4 MOSFET</a>
+          <a href="#u5" data-spy="5">U5 Amplifiers</a>
+          <a href="#u6" data-spy="6">U6 Op-Amp/Osc</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 86 topics… e.g. threshold, load line, Zener" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “β”, “saturation” or “gm”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#f08ac0" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Semiconductor Physics<br><span class="text-accent">electrons with options.</span></h2>
+          <p class="section-lead">Silicon’s valence band is full, its conduction band almost empty — and temperature, light and doping decide how many electrons make the jump. Electrons moving one way are holes moving the other. From these carriers everything else follows.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · INTRINSIC CARRIERS vs TEMPERATURE</span></div>
+            <h3 class="lab-title">nᵢ explodes with heat</h3>
+            <canvas id="u1Cv" class="cv cv--med" aria-label="Intrinsic carrier concentration versus temperature for silicon and germanium on a logarithmic scale"></canvas>
+            <div class="ctl"><label for="u1Temp">Temperature <output id="u1TempVal">300 K</output></label>
+              <input type="range" id="u1Temp" min="200" max="600" step="5" value="300"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">nᵢ (Si)</span><span class="readout-value readout-value--sm" id="u1NiSi">—</span></div>
+              <div class="readout"><span class="readout-label">nᵢ (Ge)</span><span class="readout-value readout-value--sm" id="u1NiGe">—</span></div>
+              <div class="readout"><span class="readout-label">Eg (Si)</span><span class="readout-value readout-value--sm" id="u1Eg">—</span></div>
+              <div class="readout"><span class="readout-label">Regime</span><span class="readout-value readout-value--sm" id="u1Regime">—</span></div>
+            </div>
+            <p class="lab-note">nᵢ ∝ T<sup>3/2</sup>·e<sup>−Eg/2kT</sup>: double the absolute temperature and carriers multiply astronomically. Silicon (1.1 eV) stays usable far hotter than germanium (0.66 eV) because its nᵢ at 300 K (10¹⁰/cm³) starts 1000× lower.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · P–N JUNCTION ENERGETICS</span></div>
+            <h3 class="lab-title">Doping builds a wall (V<sub>bi</sub>)</h3>
+            <canvas id="u1bCv" class="cv cv--med" aria-label="Energy band diagram of a P-N junction showing built-in potential"></canvas>
+            <div class="ctl"><label for="u1Na">Acceptor N<sub>A</sub> <output id="u1NaVal">10¹⁷ /cm³</output></label>
+              <input type="range" id="u1Na" min="15" max="19" step="0.5" value="17"></div>
+            <div class="ctl"><label for="u1Nd">Donor N<sub>D</sub> <output id="u1NdVal">10¹⁷ /cm³</output></label>
+              <input type="range" id="u1Nd" min="15" max="19" step="0.5" value="17"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Built-in V<sub>bi</sub> = V<sub>T</sub>·ln(N<sub>A</sub>N<sub>D</sub>/nᵢ²)</span><span class="readout-value" id="u1Vbi">—</span></div>
+              <div class="readout"><span class="readout-label">Depletion width W</span><span class="readout-value" id="u1W">—</span></div>
+            </div>
+            <p class="lab-note">More doping ⇒ larger V<sub>bi</sub> (logarithmically) but narrower depletion layer (∝1/√N). Heavily doped junctions become tunnel (Zener) diodes; lightly doped ones make wide, high-voltage junctions.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">nᵢ² = n·p (mass action)</span>
+          <span class="formula-chip">V<sub>T</sub> = kT/q ≈ 26 mV @300K</span>
+          <span class="formula-chip">V<sub>bi</sub> = V<sub>T</sub> ln(N<sub>A</sub>N<sub>D</sub>/nᵢ²)</span>
+          <span class="formula-chip">W ∝ √(2ε(V<sub>bi</sub>−V)/q · (1/N<sub>A</sub>+1/N<sub>D</sub>))</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why your phone heats up:</strong> leakage current ∝ nᵢ². At high temperature intrinsic carriers swamp doped carriers, devices leak, and chips throttle. Thermal design starts from this exponential.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Diodes &amp; Rectifiers<br><span class="text-accent">a one-way street for current.</span></h2>
+          <p class="section-lead">Forward-bias a junction and current explodes exponentially; reverse it and only a trickle flows — until breakdown. That asymmetry, Shockley’s equation, is the first device law, and rectifiers cash it in as AC→DC conversion.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SHOCKLEY I–V</span></div>
+            <h3 class="lab-title">Every 60 mV, ×10 current</h3>
+            <canvas id="u2Cv" class="cv cv--med" aria-label="Diode forward current versus voltage on a logarithmic scale"></canvas>
+            <div class="ctl"><label for="u2Is">Saturation current I<sub>s</sub> <output id="u2IsVal">10⁻¹⁴ A</output></label>
+              <input type="range" id="u2Is" min="-16" max="-10" step="1" value="-14"></div>
+            <div class="ctl"><label for="u2Temp">Temperature <output id="u2TempVal">300 K</output></label>
+              <input type="range" id="u2Temp" min="250" max="400" step="5" value="300"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">V<sub>f</sub> @ 1 mA</span><span class="readout-value" id="u2Vf">—</span></div>
+              <div class="readout"><span class="readout-label">Slope (mV/decade)</span><span class="readout-value" id="u2Slope">—</span></div>
+              <div class="readout"><span class="readout-label">r<sub>d</sub> @ 1 mA</span><span class="readout-value readout-value--sm" id="u2Rd">—</span></div>
+              <div class="readout"><span class="readout-label">Tempco ≈</span><span class="readout-value readout-value--sm" id="u2Tc">−2 mV/K</span></div>
+            </div>
+            <p class="lab-note">I = I<sub>s</sub>(e<sup>V/ηV<sub>T</sub></sup>−1): on a log scale it is a straight line rising one decade per ≈60 mV at 300 K. Silicon knees near 0.7 V at mA currents; the “knee” is just where microamp trickle becomes milliamp flood.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · RECTIFIERS</span></div>
+            <h3 class="lab-title">AC in, bumpy DC out</h3>
+            <canvas id="u2bCv" class="cv cv--med" aria-label="Rectified output waveforms for half-wave, full-wave and bridge rectifiers"></canvas>
+            <div class="seg-row" role="group" aria-label="Rectifier type">
+              <button type="button" class="seg-btn is-on" data-rect="half">Half-wave</button>
+              <button type="button" class="seg-btn" data-rect="full">Full-wave</button>
+              <button type="button" class="seg-btn" data-rect="bridge">Bridge</button>
+            </div>
+            <div class="ctl"><label for="rectVp">Peak input V<sub>p</sub> <output id="rectVpVal">12 V</output></label>
+              <input type="range" id="rectVp" min="3" max="24" step="1" value="12"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">V<sub>dc</sub> (avg)</span><span class="readout-value" id="rectVdc">—</span></div>
+              <div class="readout"><span class="readout-label">V<sub>rms</sub></span><span class="readout-value" id="rectVrms">—</span></div>
+              <div class="readout"><span class="readout-label">Ripple freq</span><span class="readout-value" id="rectRip">—</span></div>
+              <div class="readout"><span class="readout-label">Diode drop loss</span><span class="readout-value readout-value--sm" id="rectDrop">—</span></div>
+            </div>
+            <p class="lab-note">Half-wave keeps alternate humps: V<sub>dc</sub>=V<sub>p</sub>/π. Full-wave/bridge fold both humps up: V<sub>dc</sub>=2V<sub>p</sub>/π at twice the ripple frequency — easier to filter for the same capacitor. Bridge pays with two diode drops (1.4 V).</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">I = I<sub>s</sub>(e<sup>V/ηV<sub>T</sub></sup> − 1)</span>
+          <span class="formula-chip">r<sub>d</sub> = ηV<sub>T</sub>/I</span>
+          <span class="formula-chip">V<sub>dc</sub> half = V<sub>p</sub>/π · full = 2V<sub>p</sub>/π</span>
+          <span class="formula-chip">PIV<sub>bridge</sub> = V<sub>p</sub></span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — every wall adapter:</strong> transformer → bridge rectifier → capacitor filter → regulator is this unit plus Unit 6’s op-amp/regulator thinking. The diode drops and ripple frequency here set the capacitor size (and cost) there.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#7dd3e0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Bipolar Junction Transistor<br><span class="text-accent">a small current, in command.</span></h2>
+          <p class="section-lead">A thin base lets most emitter electrons sail through to the collector: a milliamp of base current commands a β-times larger collector current. Output characteristics, load lines and the hybrid-π model turn that physics into amplifier design.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · OUTPUT CHARACTERISTICS &amp; LOAD LINE</span></div>
+            <h3 class="lab-title">Where the load line meets the curves</h3>
+            <canvas id="u3Cv" class="cv cv--med" aria-label="BJT collector characteristics with load line and Q-point"></canvas>
+            <div class="ctl"><label for="u3Ib">Base current I<sub>B</sub> <output id="u3IbVal">40 µA</output></label>
+              <input type="range" id="u3Ib" min="0" max="100" step="5" value="40"></div>
+            <div class="ctl"><label for="u3Rc">Collector resistor R<sub>C</sub> <output id="u3RcVal">2 kΩ</output></label>
+              <input type="range" id="u3Rc" min="0.5" max="5" step="0.25" value="2"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">I<sub>C</sub> at Q</span><span class="readout-value" id="u3Ic">—</span></div>
+              <div class="readout"><span class="readout-label">V<sub>CE</sub> at Q</span><span class="readout-value" id="u3Vce">—</span></div>
+              <div class="readout"><span class="readout-label">Region</span><span class="readout-value readout-value--sm" id="u3Region">—</span></div>
+              <div class="readout"><span class="readout-label">β used</span><span class="readout-value" id="u3Beta">100</span></div>
+            </div>
+            <p class="lab-note">Family curves: I<sub>C</sub> vs V<sub>CE</sub> for each I<sub>B</sub>. The load line V<sub>CE</sub>=V<sub>CC</sub>−I<sub>C</sub>R<sub>C</sub> (V<sub>CC</sub>=12 V) intersects the active curve at Q. Push I<sub>B</sub> until Q hits the saturation knee — collector current can rise no further.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · INPUT CHARACTERISTICS &amp; HYBRID-π</span></div>
+            <h3 class="lab-title">β and g<sub>m</sub>: the small-signal duo</h3>
+            <canvas id="u3bCv" class="cv cv--sm" aria-label="Base-emitter input characteristics for several collector voltages"></canvas>
+            <div class="ctl"><label for="u3IcQ">Collector current I<sub>C</sub> <output id="u3IcQVal">2.0 mA</output></label>
+              <input type="range" id="u3IcQ" min="0.1" max="10" step="0.1" value="2"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub></span><span class="readout-value" id="u3Gm">—</span></div>
+              <div class="readout"><span class="readout-label">r<sub>π</sub> = β/g<sub>m</sub></span><span class="readout-value" id="u3Rpi">—</span></div>
+              <div class="readout"><span class="readout-label">r<sub>o</sub> ≈ V<sub>A</sub>/I<sub>C</sub></span><span class="readout-value" id="u3Ro">—</span></div>
+              <div class="readout"><span class="readout-label">Gain g<sub>m</sub>·(R<sub>C</sub>‖r<sub>o</sub>)</span><span class="readout-value readout-value--sm" id="u3Gain">—</span></div>
+            </div>
+            <p class="lab-note">Input curves are just the base-emitter diode (Unit 2) shifted by Early effect. Small-signal: g<sub>m</sub> grows with I<sub>C</sub>, r<sub>π</sub>=β/g<sub>m</sub> shrinks — bias current buys gain and costs power, the eternal trade.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">I<sub>C</sub> = β·I<sub>B</sub> · I<sub>E</sub> = (β+1)I<sub>B</sub></span>
+          <span class="formula-chip">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub></span>
+          <span class="formula-chip">r<sub>π</sub> = β/g<sub>m</sub> · r<sub>o</sub> = V<sub>A</sub>/I<sub>C</sub></span>
+          <span class="formula-chip">A<sub>v</sub> = −g<sub>m</sub>(R<sub>C</sub>‖r<sub>o</sub>)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why BJTs still run RF front ends:</strong> g<sub>m</sub>=I<sub>C</sub>/V<sub>T</sub> is unbeatable per milliamp at low current (exponential vs MOSFET square law). LNAs and bipolar op-amp input stages exploit exactly this.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#b49ae0" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">MOSFET<br><span class="text-accent">voltage in command, no current needed.</span></h2>
+          <p class="section-lead">Gate voltage bends bands and summons an inversion channel; drain current then flows through a resistance the gate controls. No gate current, square-law saturation, and scaling to billions per chip — the device that ate electronics.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · DRAIN CHARACTERISTICS</span></div>
+            <h3 class="lab-title">Triode below the parabola, saturation above</h3>
+            <canvas id="u4Cv" class="cv cv--med" aria-label="MOSFET drain current families with saturation boundary"></canvas>
+            <div class="ctl"><label for="u4Vgs">Gate voltage V<sub>GS</sub> <output id="u4VgsVal">2.5 V</output></label>
+              <input type="range" id="u4Vgs" min="0" max="4" step="0.1" value="2.5"></div>
+            <div class="ctl"><label for="u4Vth">Threshold V<sub>th</sub> <output id="u4VthVal">0.8 V</output></label>
+              <input type="range" id="u4Vth" min="0.3" max="1.5" step="0.1" value="0.8"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Region @ V<sub>DS</sub>=2V</span><span class="readout-value readout-value--sm" id="u4Region">—</span></div>
+              <div class="readout"><span class="readout-label">I<sub>D,sat</sub> formula</span><span class="readout-value readout-value--sm" id="u4Idsat">—</span></div>
+              <div class="readout"><span class="readout-label">g<sub>m</sub> (sat)</span><span class="readout-value" id="u4Gm">—</span></div>
+              <div class="readout"><span class="readout-label">V<sub>ov</sub>=V<sub>GS</sub>−V<sub>th</sub></span><span class="readout-value" id="u4Vov">—</span></div>
+            </div>
+            <p class="lab-note">For V<sub>DS</sub>&lt;V<sub>ov</sub>: triode — the channel is a gate-controlled resistor, I<sub>D</sub>≈k[(V<sub>ov</sub>V<sub>DS</sub>)−V²<sub>DS</sub>/2]. Beyond pinch-off: saturation, I<sub>D</sub>=(k/2)V²<sub>ov</sub> nearly flat — current-source behaviour for amplifiers and digital switches alike.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · TRANSFER CURVE &amp; SUBTHRESHOLD</span></div>
+            <h3 class="lab-title">√I<sub>D</sub> is a straight line (above V<sub>th</sub>)</h3>
+            <canvas id="u4bCv" class="cv cv--sm" aria-label="Drain current versus gate voltage showing subthreshold and square-law regions"></canvas>
+            <div class="ctl"><label for="u4k">k = μC<sub>ox</sub>(W/L) <output id="u4kVal">0.4 mA/V²</output></label>
+              <input type="range" id="u4k" min="0.1" max="1.2" step="0.05" value="0.4"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">I<sub>D</sub> @ V<sub>GS</sub>=2V<sub>th</sub></span><span class="readout-value" id="u4IdVal">—</span></div>
+              <div class="readout"><span class="readout-label">g<sub>m</sub>/I<sub>D</sub> efficiency</span><span class="readout-value readout-value--sm" id="u4Eff">—</span></div>
+            </div>
+            <p class="lab-note">Below V<sub>th</sub> the “off” transistor still leaks exponentially (subthreshold slope ~60–90 mV/decade) — the standby-power battle of every chip (VLSI). Above V<sub>th</sub>: square law, g<sub>m</sub>=k·V<sub>ov</sub>=2I<sub>D</sub>/V<sub>ov</sub>.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">I<sub>D,sat</sub> = (k/2)(V<sub>GS</sub>−V<sub>th</sub>)²</span>
+          <span class="formula-chip">g<sub>m</sub> = k·V<sub>ov</sub> = 2I<sub>D</sub>/V<sub>ov</sub></span>
+          <span class="formula-chip">r<sub>o</sub> = 1/(λI<sub>D</sub>)</span>
+          <span class="formula-chip">V<sub>th</sub> = V<sub>T0</sub> + γ(√(2φ<sub>F</sub>+V<sub>SB</sub>)−…)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — CMOS digital logic:</strong> V<sub>GS</sub>&gt;V<sub>th</sub> passes current, below it nearly none — an almost-free switch. Billions of them toggling is VLSI; the threshold voltage here is the whole power budget there.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#7de0a3" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Amplifier Biasing &amp; Frequency Response<br><span class="text-accent">park the Q-point, mind the bandwidth.</span></h2>
+          <p class="section-lead">A transistor amplifies only around its bias point Q: too low and signal clips at cutoff, too high at saturation. Bias networks park Q mid-load-line stably; coupling and load capacitors then limit bandwidth at both ends.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · CE BIAS &amp; CLIPPING</span></div>
+            <h3 class="lab-title">Slide R<sub>C</sub>: watch Q walk into clipping</h3>
+            <canvas id="u5Cv" class="cv cv--med" aria-label="Output characteristics with load line, Q point and signal swing"></canvas>
+            <div class="ctl"><label for="u5Rc">Collector resistor R<sub>C</sub> <output id="u5RcVal">2 kΩ</output></label>
+              <input type="range" id="u5Rc" min="0.5" max="6" step="0.25" value="2"></div>
+            <div class="ctl"><label for="u5Vin">Signal amplitude (via ΔI<sub>B</sub>) <output id="u5VinVal">20 µA</output></label>
+              <input type="range" id="u5Vin" min="5" max="60" step="5" value="20"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Q: I<sub>C</sub></span><span class="readout-value" id="u5Ic">—</span></div>
+              <div class="readout"><span class="readout-label">Q: V<sub>CE</sub></span><span class="readout-value" id="u5Vce">—</span></div>
+              <div class="readout"><span class="readout-label">Output swing pk–pk</span><span class="readout-value readout-value--sm" id="u5Swing">—</span></div>
+              <div class="readout"><span class="readout-label">Verdict</span><span class="readout-value readout-value--sm" id="u5Verdict">—</span></div>
+            </div>
+            <p class="lab-note">I<sub>B</sub> is fixed at 40 µA here (β=100 ⇒ I<sub>CQ</sub>=4 mA). The signal swings I<sub>B</sub> ±Δ; R<sub>C</sub> converts that to output voltage along the load line. Large R<sub>C</sub> ⇒ Q near saturation ⇒ positive half-clipping; small ⇒ cutoff clipping.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BANDWIDTH: f<sub>L</sub> AND f<sub>H</sub></span></div>
+            <h3 class="lab-title">Capacitors fence both ends</h3>
+            <canvas id="u4bCv2" class="cv cv--sm" aria-label="Amplifier magnitude response versus frequency with low and high cutoffs"></canvas>
+            <div class="ctl"><label for="u5C1">Coupling cap C<sub>1</sub> <output id="u5C1Val">10 µF</output></label>
+              <input type="range" id="u5C1" min="1" max="50" step="1" value="10"></div>
+            <div class="ctl"><label for="u5CL">Load cap C<sub>L</sub> <output id="u5CLVal">50 pF</output></label>
+              <input type="range" id="u5CL" min="10" max="300" step="10" value="50"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">f<sub>L</sub> (low corner)</span><span class="readout-value" id="u5FL">—</span></div>
+              <div class="readout"><span class="readout-label">f<sub>H</sub> (high corner)</span><span class="readout-value" id="u5FH">—</span></div>
+              <div class="readout"><span class="readout-label">Midband gain</span><span class="readout-value" id="u5Gain">−100</span></div>
+            </div>
+            <p class="lab-note">Coupling caps are open circuits at DC and shorts at midband — below f<sub>L</sub>=1/(2πR<sub>in</sub>C<sub>1</sub>) gain falls 20 dB/decade. Load/stray caps shunt highs: above f<sub>H</sub>≈1/(2πR<sub>out</sub>C<sub>L</sub>) gain falls again (Miller effect multiplies C<sub>gd</sub> by gain). Audio wants 20 Hz–20 kHz inside the fence.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">V<sub>CC</sub> = I<sub>C</sub>R<sub>C</sub> + V<sub>CE</sub> (load line)</span>
+          <span class="formula-chip">f<sub>L</sub> = 1/(2πR C<sub>coupling</sub>)</span>
+          <span class="formula-chip">f<sub>H</sub> ≈ 1/(2πR<sub>out</sub>C<sub>L</sub>)</span>
+          <span class="formula-chip">BW = f<sub>H</sub> − f<sub>L</sub> · gain–BW product const</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — the mic preamp:</strong> bias sets distortion, C<sub>1</sub> fences out rumble below 20 Hz, C<sub>L</sub> must stay small to keep highs past 20 kHz. Every audio stage, IF strip and sensor front-end is budgeted exactly here.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">Op-Amps, Feedback &amp; Oscillators<br><span class="text-accent">gain by ratio, singing by feedback.</span></h2>
+          <p class="section-lead">An op-amp with two resistors is a precision gain block: A=1+R<sub>f</sub>/R<sub>1</sub>, until saturation clips it. Close the loop with the right phase and gain, and the same feedback sings — Barkhausen’s criterion powers every clock and carrier source.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · NON-INVERTING AMPLIFIER</span></div>
+            <h3 class="lab-title">Gain = resistor ratio (until ±V<sub>sat</sub>)</h3>
+            <canvas id="u6Cv" class="cv cv--med" aria-label="Input and output sinusoids of a non-inverting op-amp amplifier with clipping"></canvas>
+            <div class="ctl"><label for="u6R1">R<sub>1</sub> <output id="u6R1Val">1 kΩ</output></label>
+              <input type="range" id="u6R1" min="0.5" max="10" step="0.5" value="1"></div>
+            <div class="ctl"><label for="u6Rf">R<sub>f</sub> <output id="u6RfVal">9 kΩ</output></label>
+              <input type="range" id="u6Rf" min="0.5" max="47" step="0.5" value="9"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Gain 1+R<sub>f</sub>/R<sub>1</sub></span><span class="readout-value" id="u6Gain">—</span></div>
+              <div class="readout"><span class="readout-label">Output peak</span><span class="readout-value" id="u6Vout">—</span></div>
+              <div class="readout"><span class="readout-label">Clipping?</span><span class="readout-value readout-value--sm" id="u6Clip">—</span></div>
+              <div class="readout"><span class="readout-label">Supply ±15 V, sat ±13 V</span><span class="readout-value readout-value--sm" id="u6Sat">±13 V</span></div>
+            </div>
+            <p class="lab-note">The golden rules (V<sub>+</sub>≡V<sub>−</sub>, no input current) make gain depend only on the ratio — set by two 1% resistors, stable over temperature and device swaps. Push gain×input past the rails and the output clips flat at ±13 V.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · BARKHAUSEN OSCILLATOR</span></div>
+            <h3 class="lab-title">Loop gain ≥ 1 at 0° phase ⇒ it sings</h3>
+            <canvas id="u6bCv" class="cv cv--med" aria-label="Oscillator amplitude envelope growing, decaying or stabilising by loop gain"></canvas>
+            <div class="ctl"><label for="u6Loop">Loop gain |Aβ| <output id="u6LoopVal">1.05</output></label>
+              <input type="range" id="u6Loop" min="0.7" max="1.4" step="0.01" value="1.05"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Envelope behaviour</span><span class="readout-value readout-value--sm" id="u6Env">—</span></div>
+              <div class="readout"><span class="readout-label">Amplitude law</span><span class="readout-value readout-value--sm" id="u6Law">A(t) ∝ |Aβ|<sup>t/T</sup></span></div>
+            </div>
+            <p class="lab-note">Each trip round the loop multiplies amplitude by |Aβ|. &lt;1: dies. &gt;1: grows until nonlinearity trims gain to exactly 1 — steady oscillation. The LC/RC network chooses the frequency where phase totals 360°.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">A<sub>v</sub> = 1 + R<sub>f</sub>/R<sub>1</sub> (non-inv)</span>
+          <span class="formula-chip">A<sub>v</sub> = −R<sub>f</sub>/R<sub>1</sub> (inverting)</span>
+          <span class="formula-chip">oscillate ⟺ |Aβ|=1, ∠Aβ=2πn</span>
+          <span class="formula-chip">f<sub>Wien</sub> = 1/(2πRC)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — clocks and carriers:</strong> Wien-bridge and crystal oscillators are this lab with a frequency-selective β. Every UART baud clock, radio LO and ADC sampling clock is Barkhausen, made precise.</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Carriers appear with temperature and doping → junctions rectify and amplify via terminal currents → MOSFETs switch with voltage alone → biasing parks operating points → op-amps and feedback turn devices into instruments. From atoms to audio.</p>
+          <p class="journey-sign">A device curve is a promise. Biasing is keeping it — in the region where the promise is linear.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Electronic Devices &amp; Circuits<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="devices.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

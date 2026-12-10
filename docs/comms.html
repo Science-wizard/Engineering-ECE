@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Communication Systems — interactive labs on link budgets & noise, AM/FM modulation, digital constellations & BER, multiplexing & spread spectrum, Shannon capacity & Hamming codes, and OFDM/MIMO.">
+  <title>Communication Systems — messages that survive the channel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="subjects.css">
+</head>
+<body class="page-comms" style="--unit:#f08ac0">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Engineering home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ENGINEERING</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="ece.html">ECE</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
+      <a href="#u1">Units</a>
+      <a href="#quiz">Self-check</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="ece.html">Explore ECE</a>
+    <div data-subject-mobile></div>
+    <a href="#u1">Unit 1 · Link &amp; Noise</a>
+    <a href="#u2">Unit 2 · Analog Modulation</a>
+    <a href="#u3">Unit 3 · Digital Modulation</a>
+    <a href="#u4">Unit 4 · Multiple Access</a>
+    <a href="#u5">Unit 5 · Capacity &amp; Coding</a>
+    <a href="#u6">Unit 6 · OFDM &amp; MIMO</a>
+  </nav>
+
+  <main id="top">
+    <section class="ptsp-hero" aria-label="Communication Systems introduction">
+      <div class="ptsp-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ECE · Core Subject</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Messages, surviving</span>
+          <span class="hero-title-line hero-title-line--accent">noise and distance.</span>
+        </h1>
+        <p class="hero-lead">
+          <strong class="text-soft">Communication Systems</strong> is Signals (waves) + PTSP (probability of error) +
+          EM (antennas), assembled into links that work. Budget a link in dB, modulate AM/FM, scatter
+          constellations under noise, spread the spectrum, code against errors — every stage simulated.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#u1"><span>Start Unit 1</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#roadmap">See the roadmap &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-value">6</span><span class="stat-label">units</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">55</span><span class="stat-label">lecture hours</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat"><span class="stat-value">83</span><span class="stat-label">topics, all covered</span></div>
+        </div>
+      </div>
+      <div class="ptsp-hero-visual">
+        <div class="lab-card hero-lab" style="--unit:#f08ac0">
+          <div class="lab-top">
+            <span class="lab-pill">LIVE · CONSTELLATION IN NOISE</span>
+            <span class="signal-live"><span class="signal-live-dot"></span>decision regions</span>
+          </div>
+          <canvas id="heroCv" class="cv cv--hero" aria-label="Animated QPSK constellation with noisy received symbols"></canvas>
+          <p class="lab-note">Four intended points (bright), hundreds of noisy arrivals (faint). The receiver guesses the nearest intended point — errors happen only when noise carries a symbol across a boundary. <strong class="text-soft">Unit 3 prices those errors exactly.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ptsp-roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>The roadmap</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="roadmap-heading">Six units.<br><span class="text-accent">From watts to bits.</span></h2>
+          <p class="section-lead">Link budgets &amp; noise floors → analog modulation → digital constellations &amp; BER → sharing the medium → capacity &amp; error-control coding → OFDM/MIMO modern air interfaces. Tick topics off as you master them; progress is saved on this device.</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card reveal" style="--unit:#f08ac0" href="#u1">
+            <span class="rm-num">01</span><h3>Communication Basics &amp; Noise</h3><p>Friis, FSPL, kTB floors, SNR/E<sub>b</sub>/N₀ — budgets in dB.</p>
+            <span class="rm-meta">9 hrs · 14 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="1"></span></span><span class="rm-count" data-count="1">0/14</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f0a45c" href="#u2">
+            <span class="rm-num">02</span><h3>Analog Modulation</h3><p>AM/DSB/SSB, FM/PM, Carson bandwidth, superheterodyne.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="2"></span></span><span class="rm-count" data-count="2">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7dd3e0" href="#u3">
+            <span class="rm-num">03</span><h3>Digital Modulation</h3><p>BPSK/QPSK/M-PSK/QAM, matched filters, eye diagrams, BER.</p>
+            <span class="rm-meta">10 hrs · 15 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="3"></span></span><span class="rm-count" data-count="3">0/15</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#b49ae0" href="#u4">
+            <span class="rm-num">04</span><h3>Multiplexing &amp; Spread Spectrum</h3><p>FDM/TDM, FDMA/TDMA/CDMA, processing gain.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="4"></span></span><span class="rm-count" data-count="4">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#7de0a3" href="#u5">
+            <span class="rm-num">05</span><h3>Capacity, Source &amp; Channel Coding</h3><p>Shannon–Hartley, Huffman, Hamming — correct one flipped bit.</p>
+            <span class="rm-meta">9 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="5"></span></span><span class="rm-count" data-count="5">0/13</span></span>
+          </a>
+          <a class="roadmap-card reveal" style="--unit:#f08a5c" href="#u6">
+            <span class="rm-num">06</span><h3>OFDM, MIMO &amp; Modern Air Interfaces</h3><p>Subcarriers, cyclic prefix, spatial multiplexing, 5G shape.</p>
+            <span class="rm-meta">8 hrs · 13 topics</span>
+            <span class="rm-prog"><span class="rm-bar"><span class="rm-fill" data-fill="6"></span></span><span class="rm-count" data-count="6">0/13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ptsp-sticky" role="navigation" aria-label="Comms units and topic search">
+      <div class="ptsp-sticky-inner">
+        <div class="unit-tabs">
+          <a href="#u1" data-spy="1">U1 Link/Noise</a>
+          <a href="#u2" data-spy="2">U2 Analog Mod</a>
+          <a href="#u3" data-spy="3">U3 Digital Mod</a>
+          <a href="#u4" data-spy="4">U4 Multiple Access</a>
+          <a href="#u5" data-spy="5">U5 Capacity/Coding</a>
+          <a href="#u6" data-spy="6">U6 OFDM/MIMO</a>
+          <a href="#quiz" data-spy="quiz">Self-check</a>
+        </div>
+        <label class="topic-search">
+          <span class="sr-only">Search topics</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="topicSearch" type="search" placeholder="Search 83 topics… e.g. QPSK, Carson, Hamming" autocomplete="off">
+        </label>
+        <div class="overall-prog" title="Overall syllabus progress">
+          <span id="overallPct">0%</span>
+          <span class="overall-track"><span id="overallBar"></span></span>
+        </div>
+      </div>
+      <p class="search-empty" id="searchEmpty" hidden>No topic matches that search — try “Friis”, “eye diagram” or “OFDM”.</p>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section unit-section" id="u1" style="--unit:#f08ac0" aria-labelledby="u1-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 1 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u1-heading">Communication Basics &amp; Noise<br><span class="text-accent">every link is a budget.</span></h2>
+          <p class="section-lead">A communication link is an accounting exercise: transmit power plus antenna gains minus path loss and noise — in decibels. Thermal noise kTB sets the floor no amplifier can go below; SNR and E<sub>b</sub>/N₀ judge every waveform decision after.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · LINK BUDGET (FRIIS)</span></div>
+            <h3 class="lab-title">Watts in, whispers out — count the dB</h3>
+            <canvas id="u1Cv" class="cv cv--med" aria-label="Waterfall of transmit power through gains and free-space loss to received power"></canvas>
+            <div class="ctl"><label for="lbPt">Transmit power P<sub>t</sub> <output id="lbPtVal">30 dBm</output></label>
+              <input type="range" id="lbPt" min="0" max="50" step="1" value="30"></div>
+            <div class="ctl"><label for="lbDist">Distance <output id="lbDistVal">2 km</output></label>
+              <input type="range" id="lbDist" min="0.1" max="50" step="0.1" value="2"></div>
+            <div class="ctl"><label for="lbFreq">Carrier f <output id="lbFreqVal">2.4 GHz</output></label>
+              <input type="range" id="lbFreq" min="0.4" max="6" step="0.1" value="2.4"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">FSPL</span><span class="readout-value" id="lbFspl">—</span></div>
+              <div class="readout"><span class="readout-label">Received P<sub>r</sub></span><span class="readout-value" id="lbPr">—</span></div>
+              <div class="readout"><span class="readout-label">Noise (1 MHz)</span><span class="readout-value readout-value--sm" id="lbNoise">−114 dBm</span></div>
+              <div class="readout"><span class="readout-label">SNR</span><span class="readout-value" id="lbSnr">—</span></div>
+            </div>
+            <p class="lab-note">G<sub>t</sub>=G<sub>r</sub>=8 dBi fixed here. FSPL=20log₁₀(4πR/λ): double distance or frequency ⇒ −6 dB. At 50 km the received −100-ish dBm still clears a 1 MHz noise floor (−114 dBm) — margins are the product.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · THERMAL NOISE FLOOR</span></div>
+            <h3 class="lab-title">kTB: the universe’s quietest whisper</h3>
+            <canvas id="u1bCv" class="cv cv--sm" aria-label="Noise spectral density with channel bandwidth shading"></canvas>
+            <div class="ctl"><label for="nfB">Bandwidth B <output id="nfBVal">1 MHz</output></label>
+              <input type="range" id="nfB" min="1" max="100" step="1" value="1"></div>
+            <div class="ctl"><label for="nfT">Temperature T <output id="nfTVal">290 K</output></label>
+              <input type="range" id="nfT" min="4" max="400" step="2" value="290"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Noise power kTB</span><span class="readout-value" id="nfPow">—</span></div>
+              <div class="readout"><span class="readout-label">PSD</span><span class="readout-value readout-value--sm" id="nfPsd">−174 dBm/Hz</span></div>
+            </div>
+            <p class="lab-note">kT at 290 K ⇒ −174 dBm/Hz: widen B and total noise grows ∝B (easier to hear, harder to hide signal). Cryogenic receivers (radio astronomy, quantum) literally cool toward 4 K for this reason. Every dB of sensitivity costs temperature, gain or antenna area.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">P<sub>r</sub>=P<sub>t</sub>G<sub>t</sub>G<sub>r</sub>(λ/4πR)² Friis</span>
+          <span class="formula-chip">FSPL = 20log(4πR/λ)</span>
+          <span class="formula-chip">N = kTB · −174 dBm/Hz @290K</span>
+          <span class="formula-chip">SNR = P<sub>r</sub>/N · E<sub>b</sub>/N₀ = SNR·B/R<sub>b</sub></span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — satellite TV dish sizing:</strong> rain fade margins measured in dB steal directly from this budget. A 60 cm dish in monsoon country is a Units-1 decision, not an aesthetic one.</p>
+        <div class="topic-grid" data-unit="1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section unit-section" id="u2" style="--unit:#f0a45c" aria-labelledby="u2-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 2 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u2-heading">Analog Modulation<br><span class="text-accent">ride the message on a carrier.</span></h2>
+          <p class="section-lead">Modulation shifts a baseband message onto a carrier for efficient antennas and multiplexing. AM varies amplitude (simple envelope detection, power-hungry), FM varies frequency (noise-immune, bandwidth-hungry) — the eternal trade priced below.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · AMPLITUDE MODULATION</span></div>
+            <h3 class="lab-title">μ ≤ 1 or the envelope lies</h3>
+            <canvas id="u2Cv" class="cv cv--med" aria-label="AM waveform with message and carrier envelope"></canvas>
+            <div class="ctl"><label for="amMu">Modulation index μ <output id="amMuVal">0.70</output></label>
+              <input type="range" id="amMu" min="0.1" max="1.4" step="0.05" value="0.7"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Power efficiency μ²/(2+μ²)</span><span class="readout-value" id="amEff">—</span></div>
+              <div class="readout"><span class="readout-label">Bandwidth 2f<sub>m</sub></span><span class="readout-value" id="amBw">10 kHz</span></div>
+              <div class="readout"><span class="readout-label">Overmodulated?</span><span class="readout-value readout-value--sm" id="amOver">no</span></div>
+              <div class="readout"><span class="readout-label">Carrier power share</span><span class="readout-value" id="amCarr">—</span></div>
+            </div>
+            <p class="lab-note">s(t)=[1+μ·m(t)]·cos(ω<sub>c</sub>t): envelope detector recovers m(t) IF μ≤1. μ>1 clips the envelope through zero (pink fold) — unrecoverable distortion. Even μ=1 puts 2/3 of power in the useless carrier: AM’s original sin (SSB fixes it).</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FM &amp; CARSON’S RULE</span></div>
+            <h3 class="lab-title">β buys silence with bandwidth</h3>
+            <canvas id="u2bCv" class="cv cv--med" aria-label="FM waveform with instantaneous frequency trace"></canvas>
+            <div class="ctl"><label for="fmDev">Frequency deviation Δf <output id="fmDevVal">15 kHz</output></label>
+              <input type="range" id="fmDev" min="1" max="75" step="1" value="15"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Modulation index β=Δf/f<sub>m</sub></span><span class="readout-value" id="fmBeta">3.0</span></div>
+              <div class="readout"><span class="readout-label">Carson BW 2(Δf+f<sub>m</sub>)</span><span class="readout-value" id="fmBw">40 kHz</span></div>
+              <div class="readout"><span class="readout-label">Regime</span><span class="readout-value readout-value--sm" id="fmRegime">Wideband FM</span></div>
+              <div class="readout"><span class="readout-label">vs AM (10 kHz)</span><span class="readout-value" id="fmVs">4× BW</span></div>
+            </div>
+            <p class="lab-note">FM: f(t)=f<sub>c</sub>+Δf·m(t) (f<sub>m</sub>=5 kHz). β≪1 narrowband (AM-like BW); broadcast FM Δf=75 kHz, β=15 ⇒ 200 kHz channels trading spectrum for ~40 dB noise immunity via limiter-discriminator capture.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">AM: [1+μm(t)]cos ω<sub>c</sub>t</span>
+          <span class="formula-chip">η<sub>P</sub> = μ²/(2+μ²) ≤ 33%</span>
+          <span class="formula-chip">β = Δf/f<sub>m</sub></span>
+          <span class="formula-chip">BW<sub>FM</sub> ≈ 2(Δf+f<sub>m</sub>) Carson</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — why FM won radio:</strong> limiting kills AM noise (amplitude attacks become clipped away) — ignition static vanishes. Aircraft kept AM anyway: its failure mode (graceful fading) beats FM capture collapse for safety voice.</p>
+        <div class="topic-grid" data-unit="2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section unit-section" id="u3" style="--unit:#7dd3e0" aria-labelledby="u3-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 3 · 10 lecture hours</span></p>
+          <h2 class="section-title" id="u3-heading">Digital Modulation<br><span class="text-accent">constellations under fire.</span></h2>
+          <p class="section-lead">Send symbols, not waves: BPSK’s two points, QPSK’s four, 16-QAM’s grid. Gaussian noise scatters received points; the matched filter maximises distance; BER curves price every dB. Pulse shaping (raised cosine) tames ISI — the eye diagram judges it.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--main">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · CONSTELLATIONS &amp; BER</span></div>
+            <h3 class="lab-title">More bits per symbol, closer neighbours</h3>
+            <canvas id="u3Cv" class="cv cv--med" aria-label="Constellation scatter with AWGN at the selected Eb/N0"></canvas>
+            <div class="seg-row" role="group" aria-label="Modulation">
+              <button type="button" class="seg-btn is-on" data-mod="bpsk">BPSK</button>
+              <button type="button" class="seg-btn" data-mod="qpsk">QPSK</button>
+              <button type="button" class="seg-btn" data-mod="16qam">16-QAM</button>
+            </div>
+            <div class="ctl"><label for="modEb">E<sub>b</sub>/N₀ <output id="modEbVal">8 dB</output></label>
+              <input type="range" id="modEb" min="-2" max="16" step="0.5" value="8"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Bit rate factor</span><span class="readout-value" id="modRate">1 bit/sym</span></div>
+              <div class="readout"><span class="readout-label">P<sub>b</sub> (approx)</span><span class="readout-value readout-value--sm" id="modPb">—</span></div>
+              <div class="readout"><span class="readout-label">Symbol error est.</span><span class="readout-value readout-value--sm" id="modPs">—</span></div>
+              <div class="readout"><span class="readout-label">Spect. efficiency</span><span class="readout-value" id="modEff">1 b/s/Hz</span></div>
+            </div>
+            <p class="lab-note">BPSK/QPSK share P<sub>b</sub>=Q(√(2E<sub>b</sub>/N₀)) (PTSP U5 formula!) — QPSK doubles rate free (Gray-coded). 16-QAM crowds 16 points: same BER needs ~4 dB more. Adaptive modulation (WiFi/LTE) switches schemes to ride the SNR.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · EYE DIAGRAM &amp; ISI</span></div>
+            <h3 class="lab-title">Open eye, clear conscience</h3>
+            <canvas id="u3bCv" class="cv cv--sm" aria-label="Eye diagram formed by overlapping pulse traces"></canvas>
+            <div class="ctl"><label for="eyeBeta">Raised-cosine rolloff β <output id="eyeBetaVal">0.50</output></label>
+              <input type="range" id="eyeBeta" min="0" max="1" step="0.05" value="0.5"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Eye opening (est.)</span><span class="readout-value" id="eyeOpen">—</span></div>
+              <div class="readout"><span class="readout-label">Excess BW</span><span class="readout-value" id="eyeExc">50%</span></div>
+            </div>
+            <p class="lab-note">Overlapping symbol pulses form the eye: wide open at sampling instant ⇒ timing/amplitude margins healthy. β=0 (sinc) closes fastest with zero ISI at instants but infinite tails; β=1 opens the eye at 100% excess bandwidth cost. Equalisers (DSP) reopen closed eyes.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">P<sub>b</sub>=Q(√(2E<sub>b</sub>/N₀)) BPSK/QPSK</span>
+          <span class="formula-chip">D<sub>min</sub>² ∝ E<sub>s</sub>/M (M-ary crowding)</span>
+          <span class="formula-chip">matched filter: h(t)=s(T−t)</span>
+          <span class="formula-chip">RC bandwidth = (1+β)/2T</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — WiFi rate adaptation:</strong> your laptop drops 256-QAM→QPSK as you walk away — this lab’s P<sub>b</sub> curves with per-frame SNR estimates. The constellation scatter’s cloud size IS the rate table.</p>
+        <div class="topic-grid" data-unit="3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section unit-section" id="u4" style="--unit:#b49ae0" aria-labelledby="u4-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 4 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u4-heading">Multiplexing &amp; Multiple Access<br><span class="text-accent">share the spectrum, share the sky.</span></h2>
+          <p class="section-lead">One channel, many users: FDM splits frequency, TDM splits time, CDMA spreads codes. Guard bands/intervals buy isolation. Spread spectrum trades bandwidth for jam-resistance, multipath diversity and multiple-access interference averaged low.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · FDM vs TDMA</span></div>
+            <h3 class="lab-title">Slice frequency or slice time</h3>
+            <canvas id="u4Cv" class="cv cv--med" aria-label="Frequency-division and time-division multiplexing diagrams"></canvas>
+            <div class="seg-row" role="group" aria-label="Scheme">
+              <button type="button" class="seg-btn is-on" data-ma="fdm">FDM / FDMA</button>
+              <button type="button" class="seg-btn" data-ma="tdma">TDM / TDMA</button>
+            </div>
+            <div class="ctl"><label for="maGuard">Guard overhead <output id="maGuardVal">15%</output></label>
+              <input type="range" id="maGuard" min="0" max="40" step="5" value="15"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Efficiency</span><span class="readout-value" id="maEff">85%</span></div>
+              <div class="readout"><span class="readout-label">Per-user rate</span><span class="readout-value readout-value--sm" id="maRate">—</span></div>
+              <div class="readout"><span class="readout-label">Sync needed</span><span class="readout-value readout-value--sm" id="maSync">guard bands</span></div>
+            </div>
+            <p class="lab-note">FDM pays guard bands in frequency (filters imperfect); TDMA pays guard times + frame sync (clocks imperfect). 4 users shown. Modern systems hybridise: OFDMA (Unit 6) = tiny FDMA slices × TDMA frames.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SPREAD SPECTRUM (DSSS)</span></div>
+            <h3 class="lab-title">Chips buy processing gain</h3>
+            <canvas id="u4bCv" class="cv cv--sm" aria-label="Spreading data bits with a PN code and despreading correlation"></canvas>
+            <div class="ctl"><label for="ssChips">Chips per bit <output id="ssChipsVal">31</output></label>
+              <input type="range" id="ssChips" min="7" max="127" step="8" value="31"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Processing gain</span><span class="readout-value" id="ssGain">14.9 dB</span></div>
+              <div class="readout"><span class="readout-label">Jammer tolerance</span><span class="readout-value readout-value--sm" id="ssJam">≈ G<sub>p</sub></span></div>
+            </div>
+            <p class="lab-note">Multiply data bit by ±1 PN chips: bandwidth balloons ×N, desired signal despreads back coherently (peak), narrowband jammer spreads thin (floor). GPS lives here: signal 20 dB BELOW thermal noise, recovered by correlation. IS-95 CDMA multiple access = this, per user code.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">η = user/(user+guard)</span>
+          <span class="formula-chip">G<sub>p</sub> = R<sub>chip</sub>/R<sub>bit</sub> (dB: 10log)</span>
+          <span class="formula-chip">CDMA: near-far → power control</span>
+          <span class="formula-chip">reuse factor (cellular)</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — GPS below the noise:</strong> satellites whisper at −130 dBm (below the −174+60=−114 dBm floor in 1 MHz) — spread spectrum digs the signal out by correlation gain. Engineering audacity, standardised.</p>
+        <div class="topic-grid" data-unit="4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section unit-section" id="u5" style="--unit:#f08ac0" aria-labelledby="u5-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 5 · 9 lecture hours</span></p>
+          <h2 class="section-title" id="u5-heading">Capacity, Source &amp; Channel Coding<br><span class="text-accent">Shannon’s speed limit, Hamming’s spare tyre.</span></h2>
+          <p class="section-lead">Shannon–Hartley caps reliable rate at C=B·log₂(1+SNR). Source coding (Huffman) squeezes redundancy out; channel coding (Hamming, CRC, ECC) adds structured redundancy back — differently shaped, error-correcting. Two opposite arts, one budget.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · SHANNON–HARTLEY CAPACITY</span></div>
+            <h3 class="lab-title">Bandwidth buys bits logarithmically</h3>
+            <canvas id="u5Cv" class="cv cv--med" aria-label="Channel capacity versus bandwidth for several SNRs"></canvas>
+            <div class="ctl"><label for="capB">Bandwidth B <output id="capBVal">5 MHz</output></label>
+              <input type="range" id="capB" min="0.5" max="20" step="0.5" value="5"></div>
+            <div class="ctl"><label for="capSnr">SNR <output id="capSnrVal">10 dB</output></label>
+              <input type="range" id="capSnr" min="0" max="30" step="1" value="10"></div>
+            <div class="readout-grid readout-grid--4">
+              <div class="readout"><span class="readout-label">Capacity C</span><span class="readout-value" id="capC">—</span></div>
+              <div class="readout"><span class="readout-label">Spectral eff.</span><span class="readout-value" id="capEff">—</span></div>
+              <div class="readout"><span class="readout-label">Bits/s/Hz @0dB</span><span class="readout-value" id="cap0">1.00</span></div>
+              <div class="readout"><span class="readout-label">Verdict</span><span class="readout-value readout-value--sm" id="capVerdict">—</span></div>
+            </div>
+            <p class="lab-note">C=B·log₂(1+SNR): double B ⇒ double C (linear); double SNR ⇒ +1 bit/s/Hz only (log). LTE/WiFi rates hug this ceiling within coding gaps — the lab’s curves are the industry’s speed limit signs.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · HAMMING(7,4) ECC</span></div>
+            <h3 class="lab-title">Flip one bit — watch it self-heal</h3>
+            <canvas id="u5bCv" class="cv cv--sm" aria-label="Hamming codeword bits with parity and data positions"></canvas>
+            <div class="gate-pad">
+              <button type="button" class="toggle-btn" id="hamD1" aria-pressed="false">d1=0</button>
+              <button type="button" class="toggle-btn" id="hamD2" aria-pressed="false">d2=0</button>
+              <button type="button" class="toggle-btn" id="hamD3" aria-pressed="false">d3=0</button>
+              <button type="button" class="toggle-btn" id="hamD4" aria-pressed="false">d4=0</button>
+            </div>
+            <div class="ctl"><label for="hamFlip">Inject error at bit <output id="hamFlipVal">none</output></label>
+              <input type="range" id="hamFlip" min="0" max="7" step="1" value="0"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Syndrome (error position)</span><span class="readout-value" id="hamSyn">000 ✓ clean</span></div>
+              <div class="readout"><span class="readout-label">Decoded data</span><span class="readout-value readout-value--sm" id="hamDec">0000 ✓</span></div>
+            </div>
+            <p class="lab-note">Parity bits p1,p2,p4 (positions 1,2,4) guard overlapping subsets of the 7 bits. Syndrome binary = error address. Any single flip self-heals (SEC); double flips mislead (add overall parity → SECDED, railways/memory ECC). Set data, flip bit 5, watch the fix.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">C = B·log₂(1+SNR)</span>
+          <span class="formula-chip">spectral eff. = log₂(1+SNR)</span>
+          <span class="formula-chip">Hamming(7,4): 4 data + 3 parity</span>
+          <span class="formula-chip">d<sub>min</sub>=3 ⇒ correct 1</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — DRAM ECC:</strong> server memory is SECDED Hamming(72,64) live: single-bit cosmic-ray flips corrected invisibly, double-bit flagged. The lab’s 7,4 is its department-store miniature.</p>
+        <div class="topic-grid" data-unit="5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section unit-section" id="u6" style="--unit:#f08a5c" aria-labelledby="u6-heading">
+      <div class="section-inner">
+        <header class="unit-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Unit 6 · 8 lecture hours</span></p>
+          <h2 class="section-title" id="u6-heading">OFDM, MIMO &amp; Modern Air Interfaces<br><span class="text-accent">many carriers, many antennas.</span></h2>
+          <p class="section-lead">OFDM splits a fast stream into many slow subcarriers (FFT/IFFT pair) with a cyclic prefix swallowing multipath echoes. MIMO adds spatial streams: capacity multiplies by min(N<sub>t</sub>,N<sub>r</sub>) in rich scattering — Shannon’s log becomes linear in antennas.</p>
+        </header>
+
+        <div class="lab-grid lab-grid--2">
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · OFDM WAVEFORM &amp; CYCLIC PREFIX</span></div>
+            <h3 class="lab-title">Slow subcarriers dodge multipath</h3>
+            <canvas id="u6Cv" class="cv cv--med" aria-label="OFDM time waveform built from subcarriers with cyclic prefix shaded"></canvas>
+            <div class="seg-row" role="group" aria-label="Subcarriers">
+              <button type="button" class="seg-btn is-on" data-ofdm="4">N=4</button>
+              <button type="button" class="seg-btn" data-ofdm="8">N=8</button>
+              <button type="button" class="seg-btn" data-ofdm="16">N=16</button>
+            </div>
+            <div class="ctl"><label for="ofdmCp">Cyclic prefix length <output id="ofdmCpVal">25%</output></label>
+              <input type="range" id="ofdmCp" min="0" max="50" step="5" value="25"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Symbol duration ∝ N</span><span class="readout-value" id="ofdmSym">—</span></div>
+              <div class="readout"><span class="readout-label">CP overhead</span><span class="readout-value" id="ofdmOver">—</span></div>
+              <div class="readout"><span class="readout-label">ISI immunity</span><span class="readout-value readout-value--sm" id="ofdmIsi">CP ≥ delay spread</span></div>
+            </div>
+            <p class="lab-note">IFFT sums orthogonal subcarriers; CP copies the tail to the head turning linear convolution (multipath) into circular (per-subcarrier gain). Cost: CP fraction of throughput + high PAPR (peaks stress PAs). WiFi/LTE/5G/DVB all run this lab.</p>
+          </article>
+
+          <article class="lab-card reveal">
+            <div class="lab-top"><span class="lab-pill">LAB · MIMO CAPACITY SCALING</span></div>
+            <h3 class="lab-title">Antennas multiply what bandwidth logs</h3>
+            <canvas id="u6bCv" class="cv cv--med" aria-label="Capacity versus antenna count at fixed SNR"></canvas>
+            <div class="ctl"><label for="mimoNt">Transmit antennas N<sub>t</sub> <output id="mimoNtVal">2</output></label>
+              <input type="range" id="mimoNt" min="1" max="4" step="1" value="2"></div>
+            <div class="ctl"><label for="mimoNr">Receive antennas N<sub>r</sub> <output id="mimoNrVal">2</output></label>
+              <input type="range" id="mimoNr" min="1" max="4" step="1" value="2"></div>
+            <div class="ctl"><label for="mimoSnr">SNR <output id="mimoSnrVal">10 dB</output></label>
+              <input type="range" id="mimoSnr" min="0" max="25" step="1" value="10"></div>
+            <div class="readout-grid">
+              <div class="readout"><span class="readout-label">Streams (min)</span><span class="readout-value" id="mimoStreams">2</span></div>
+              <div class="readout"><span class="readout-label">Capacity (rich scat.)</span><span class="readout-value readout-value--sm" id="mimoCap">—</span></div>
+              <div class="readout"><span class="readout-label">vs SISO</span><span class="readout-value" id="mimoVs">—</span></div>
+            </div>
+            <p class="lab-note">C≈B·min(N<sub>t</sub>,N<sub>r</sub>)·log₂(1+SNR/N<sub>t</sub>) (i.i.d. Rayleigh approx): streams multiply rate until the smaller side caps it. Correlated channels (keyhole, LOS) collapse rank — scattering richness is the resource, antennas just harvest it.</p>
+          </article>
+        </div>
+
+        <div class="formula-strip reveal" aria-label="Key formulas">
+          <span class="formula-chip">OFDM: IFFT of subcarrier symbols</span>
+          <span class="formula-chip">CP ≥ max delay spread</span>
+          <span class="formula-chip">C<sub>MIMO</sub> ≈ B·min(N<sub>t</sub>,N<sub>r</sub>)log₂(1+SNR/N<sub>t</sub>)</span>
+          <span class="formula-chip">rank(H) caps streams</span>
+        </div>
+        <p class="app-spotlight reveal"><strong>Application — 5G NR:</strong> CP-OFDM downlink + DFT-s-OFDM uplink (PAPR-friendly), massive-MIMO panels with 64 elements: this unit’s two labs at production scale, plus beamforming (EM U6 arrays).</p>
+        <div class="topic-grid" data-unit="6"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--center">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span><span>Self-check</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="quiz-heading">Six units.<br><span class="text-accent">Six questions.</span></h2>
+          <p class="section-lead">One per unit — the idea each lab was built to teach. Click an answer to check yourself instantly.</p>
+        </div>
+        <div class="quiz-meta reveal">
+          <span>Score: <strong id="quizScore">0 / 6</strong></span>
+          <button type="button" class="seg-btn seg-btn--mini" id="quizReset">↻ Retry quiz</button>
+        </div>
+        <div class="quiz-grid" id="quizWrap"></div>
+
+        <div class="journey-strip reveal" aria-label="How the six units connect">
+          <h3 class="journey-title">The thread through all six</h3>
+          <p>Budgets prove the link closes → modulation puts bits on carriers → constellations price errors → multiple access shares the medium → capacity/coding push Shannon’s limit safely → OFDM/MIMO multiply the whole trick. A phone call is this page, packetised.</p>
+          <p class="journey-sign">The channel always wins fights of brute force. Communication is winning by agreement.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="footer-name">ENGINEERING</span>
+      </div>
+      <p class="footer-tagline">Understand the universe. Build what didn't exist.</p>
+      <p class="footer-note">Communication Systems<a class="footer-link" href="ptsp.html">PTSP</a><a class="footer-link" href="cvtt.html">CVTT</a><a class="footer-link" href="ece.html">Explore ECE</a><a class="footer-link" href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="subjects.js"></script>
+  <script src="labkit.js"></script>
+  <script src="comms.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>
