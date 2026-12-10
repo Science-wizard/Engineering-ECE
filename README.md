@@ -67,7 +67,9 @@ Then open http://127.0.0.1:8765/
 ### Adding a new ECE subject
 
 The dedicated Subjects page (`docs/subjects.html`) is the subject gateway: one click on a card takes you to that
-subject's page. The home page carries the Engineering story; a closing invitation band links to the gateway. To add a subject, create its page in `docs/` (following
+subject's page. The home page carries the Engineering story (no subject button in its hero);
+a separate header **Explore Subjects** button — present on every page — and a closing
+invitation band link to the gateway. To add a subject, create its page in `docs/` (following
 `ptsp.html` / `cvtt.html`, or the shared `labkit.js` + `course.js` pattern
 used by the ten newer subjects) and add **one entry** to the `SUBJECTS` registry
 in `docs/subjects.js` with `status: 'live'` and its `href`. The gateway grid,
