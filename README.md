@@ -26,10 +26,11 @@ That is why even a “small” project like this matters. A small project can be
 
 ## What you'll find
 
-The site has four parts:
+The site has five parts:
 
 - **The Engineering story** &mdash; a reflection on how curiosity becomes creation, and why engineering is such a beautiful hobby and discipline.
 - **Explore ECE** &mdash; a dedicated page on **Electronics & Communication Engineering**, the field that acts like the nervous system of modern civilization.
+- **Subjects — choose your subject** &mdash; a dedicated page (separate from the home story, like Explore ECE) gathering all twelve courses below: search/filter the grid, see how each subject page works, and follow a suggested learning path. The home page's closing invitation band links here.
 - **PTSP — Probability Theory &amp; Stochastic Processes** — an interactive course page covering all six units (probability, random variables, random vectors, random processes, stationarity &amp; correlation theory, and linear systems with random inputs): 96 syllabus topics with live labs — Bayes' theorem, entropy &amp; channel capacity, distribution playgrounds, the Central Limit Theorem, Shannon–Fano coding, Wiener–Khinchin, ergodicity, probability of error, an LTI-system simulator, and thermal/shot-noise calculations. Includes topic search and a persistent mastery checklist.
 - **CVTT — Complex Variables &amp; Transformation Techniques** — a second interactive course page, opening with a prologue on *why* complex numbers and this mathematics are essential in ECE (phasors &amp; AC, I/Q modulation geometry, transforms turning calculus into algebra, stability as pole geography) — then six chapters: complex differentiation, complex integration (Cauchy &amp; residues), conformal mapping (incl. a live Smith chart), Laplace transform, inverse Laplace transform, and Z &amp; inverse Z transforms. 61 topics with live labs throughout.
 - **The remaining ten subjects** — Signals &amp; Systems, Digital Electronics, Electronic Devices &amp; Circuits, Microprocessors &amp; Embedded Systems, EM Waves &amp; Antennas, Control Systems, DSP, VLSI, Communication Systems, and Computer Networks — each built in the same format: six units (~85 topics each), two hands-on labs per unit with the same visuals, topic search, a persistent mastery checklist and a six-question self-check. A shared engine (`labkit.js` + `course.js`) powers them all.
@@ -67,7 +68,8 @@ Then open http://127.0.0.1:8765/
 
 The dedicated Subjects page (`docs/subjects.html`) is the subject gateway: one click on a card takes you to that
 subject's page. The home page carries the Engineering story; a closing invitation band links to the gateway. To add a subject, create its page in `docs/` (following
-`ptsp.html` / `cvtt.html`) and add **one entry** to the `SUBJECTS` registry
+`ptsp.html` / `cvtt.html`, or the shared `labkit.js` + `course.js` pattern
+used by the ten newer subjects) and add **one entry** to the `SUBJECTS` registry
 in `docs/subjects.js` with `status: 'live'` and its `href`. The gateway grid,
 the header **Subjects** dropdown (present on every page), and the mobile menu
 all update automatically. Still-empty subjects can be listed with
@@ -79,6 +81,7 @@ all update automatically. Still-empty subjects can be listed with
 docs/
   index.html   # The main Engineering tribute
   ece.html     # The ECE deep-dive page
+  subjects.html # Dedicated 'Choose your subject' page (grid + how-it-works + learning path)
   ptsp.html    # PTSP interactive course (6 units, 96 topics, labs)
   styles.css   # Shared styles
   ptsp.css     # PTSP page styles (on top of styles.css)
@@ -95,7 +98,6 @@ docs/
   course.css   # Small lab extras (LEDs, code blocks, verdicts)
   <slug>.js    # Per-subject COURSE data (topics + quiz) and its labs
   subjects.js  # Subject registry: subjects-page gateway + header dropdown (add subjects here)
-  subjects.html # Dedicated 'Choose your subject' page (grid + how-it-works + learning path)
   subjects.css # Subject gateway & dropdown styles
 ```
 
