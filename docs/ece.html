@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="subjects.css">
 </head>
 <body class="page-ece">
   <!-- Ambient background layers -->
@@ -34,8 +35,10 @@
       <a href="#subjects">Subjects</a>
       <a href="#scope">Scope</a>
       <a href="#impact">Impact</a>
-      <a class="nav-link-ptsp" href="ptsp.html">PTSP</a>
-      <a class="nav-link-cvtt" href="cvtt.html">CVTT</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
     </nav>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span>
@@ -48,8 +51,7 @@
     <a href="#subjects">Subjects</a>
     <a href="#scope">Scope</a>
     <a href="#impact">Impact</a>
-    <a class="mobile-nav-ptsp" href="ptsp.html">PTSP — Probability &amp; Stochastic Processes &rarr;</a>
-    <a class="mobile-nav-cvtt" href="cvtt.html">CVTT — Complex Variables &amp; Transforms &rarr;</a>
+    <div data-subject-mobile></div>
   </nav>
 
   <main id="top">
@@ -542,5 +544,6 @@
   </footer>
 
   <script src="app.js"></script>
+  <script src="subjects.js"></script>
 </body>
 </html>

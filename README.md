@@ -62,6 +62,16 @@ python3 -m http.server 8765 --directory docs
 
 Then open http://127.0.0.1:8765/
 
+### Adding a new ECE subject
+
+The home page is a subject gateway: one click on a card takes you to that
+subject's page. To add a subject, create its page in `docs/` (following
+`ptsp.html` / `cvtt.html`) and add **one entry** to the `SUBJECTS` registry
+in `docs/subjects.js` with `status: 'live'` and its `href`. The gateway grid,
+the header **Subjects** dropdown (present on every page), and the mobile menu
+all update automatically. Still-empty subjects can be listed with
+`status: 'soon'` and `href` omitted.
+
 ## Project structure
 
 ```text
@@ -78,6 +88,8 @@ docs/
   cvtt.css     # CVTT page styles (on top of styles.css + ptsp.css)
   cvtt.js      # CVTT topic explorer, progress, search, quiz
   cvtt-labs.js # CVTT interactive labs & simulators
+  subjects.js  # Subject registry: home gateway + header dropdown (add subjects here)
+  subjects.css # Subject gateway & dropdown styles
 ```
 
 ---

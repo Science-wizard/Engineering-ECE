@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ptsp.css">
+  <link rel="stylesheet" href="subjects.css">
 </head>
 <body class="page-ptsp">
   <div class="bg-grid" aria-hidden="true"></div>
@@ -31,8 +32,10 @@
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="ece.html">ECE</a>
-      <a class="nav-link-ptsp" href="#top">PTSP</a>
-      <a class="nav-link-cvtt" href="cvtt.html">CVTT</a>
+      <div class="nav-subjects">
+        <button type="button" class="nav-subjects-btn" aria-haspopup="true" aria-expanded="false">Subjects <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="subjects-menu" hidden><div data-subject-menu></div></div>
+      </div>
       <a href="#u1">Units</a>
       <a href="#quiz">Self-check</a>
     </nav>
@@ -44,8 +47,7 @@
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <a href="index.html">Home</a>
     <a href="ece.html">Explore ECE</a>
-    <a class="mobile-nav-ptsp" href="#top">PTSP — Probability &amp; Stochastic Processes</a>
-    <a class="mobile-nav-cvtt" href="cvtt.html">CVTT — Complex Variables &amp; Transforms</a>
+    <div data-subject-mobile></div>
     <a href="#u1">Unit 1 · Probability</a>
     <a href="#u2">Unit 2 · Random Variables</a>
     <a href="#u3">Unit 3 · Random Vectors</a>
@@ -652,6 +654,7 @@
   </footer>
 
   <script src="app.js"></script>
+  <script src="subjects.js"></script>
   <script src="ptsp.js"></script>
   <script src="ptsp-labs.js"></script>
 </body>
